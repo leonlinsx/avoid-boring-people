@@ -156,6 +156,12 @@
       "captured_at": "2026-11-28T12:22:11.313915+00:00",
       "followers_count": 0,
       "media_count": 48
+    },
+    "20261128T203451Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-11-28T20:34:52.339682+00:00",
+      "followers_count": 0,
+      "media_count": 49
     }
   },
   "auto_canary_media_id": "18111970808338846",
@@ -3490,7 +3496,7 @@
     "followers_count": 0,
     "media_count": 48
   },
-  "last_measurement_at": "2026-11-28T12:22:11.069699+00:00",
+  "last_measurement_at": "2026-11-28T20:34:51.198117+00:00",
   "last_published_at": "2026-11-28T16:54:01.554023+00:00",
   "last_quota": {
     "limit": 50,
@@ -3514,10 +3520,10 @@
     }
   },
   "measurement_health": {
-    "attempted": 0,
-    "checked_at": "2026-11-28T12:22:11.069699+00:00",
+    "attempted": 2,
+    "checked_at": "2026-11-28T20:34:51.198117+00:00",
     "failures": [],
-    "new_snapshots": 0,
+    "new_snapshots": 2,
     "remaining_due": 0,
     "status": "healthy"
   },
@@ -4062,6 +4068,36 @@
       "published_at": "2026-11-21T16:23:07.244273+00:00",
       "window": "48h"
     },
+    "abp002-19-standard-7d": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 172.19668657805553,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-11-28T20:34:55.315954+00:00",
+      "concept_id": "abp002-19-standard",
+      "media_id": "18164761231500665",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 4668,
+        "likes": 0,
+        "reach": 30,
+        "reels_skip_rate": 72.7,
+        "saved": 0,
+        "shares": 0,
+        "views": 36
+      },
+      "published_at": "2026-11-21T16:23:07.244273+00:00",
+      "window": "7d"
+    },
     "abp002-20-24h": {
       "account": "avoidboringpeople",
       "actual_age_hours": 33.41981673944444,
@@ -4211,6 +4247,36 @@
       },
       "published_at": "2026-11-26T02:51:31.232520+00:00",
       "window": "48h"
+    },
+    "abpa-b85359c8303c5ff82bea4dc0-24h": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 28.556998065,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-11-28T20:34:52.476063+00:00",
+      "concept_id": "abpa-b85359c8303c5ff82bea4dc0",
+      "media_id": "17993826945118782",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 0,
+        "likes": 0,
+        "reach": 0,
+        "reels_skip_rate": 0,
+        "saved": 0,
+        "shares": 0,
+        "views": 0
+      },
+      "published_at": "2026-11-27T16:01:27.283029+00:00",
+      "window": "24h"
     }
   },
   "operation_health": {
