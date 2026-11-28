@@ -1,0 +1,245 @@
+{
+  "base_head": "76143ff4ff2740607e66acabd61cf6ae155d8652",
+  "vectors": [
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 0,
+        "evidence": null,
+        "control": {
+          "structure": "question",
+          "layout": "cards",
+          "audience": "making_a_choice"
+        }
+      },
+      "sha256": "f7c61ee69bcfac003985a52bfba5508180303aa638a6760191d3a0e31a998c42"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 1,
+        "evidence": null,
+        "control": {
+          "structure": "question",
+          "layout": "cards",
+          "audience": "making_a_choice"
+        }
+      },
+      "sha256": "c6a67926e59dcf11c1b45eb9fc068b30687333348fe7a017b46a0a0b3c1f5b7c"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 0,
+        "evidence": null,
+        "control": {
+          "structure": "question",
+          "layout": "cards",
+          "audience": "reassessing_an_earlier_choice"
+        }
+      },
+      "sha256": "23521c4270baa34724e6810c074dfbae9e2eb7cd938f01e7c6c51970acb51cff"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 1,
+        "evidence": null,
+        "control": {
+          "structure": "question",
+          "layout": "cards",
+          "audience": "reassessing_an_earlier_choice"
+        }
+      },
+      "sha256": "ca4d9387d061744369f454f041389bf1b68114d6b346d46c51c9d4758a5d248f"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 0,
+        "evidence": null,
+        "control": {
+          "structure": "question",
+          "layout": "source_type",
+          "audience": "making_a_choice"
+        }
+      },
+      "sha256": "d2b76f2e933c3e3a44f3057da1d624650b6e3e994bbaac7ca2d18c481a7107b6"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 1,
+        "evidence": null,
+        "control": {
+          "structure": "question",
+          "layout": "source_type",
+          "audience": "making_a_choice"
+        }
+      },
+      "sha256": "463dab72e4e89d2e45b00c902fa4114f8c28b253ede93741b358df590523e189"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 0,
+        "evidence": null,
+        "control": {
+          "structure": "question",
+          "layout": "source_type",
+          "audience": "reassessing_an_earlier_choice"
+        }
+      },
+      "sha256": "bad50ed73b6fec3a931f791cc97004d485e7c5f79a3e497a2b5f92753ce5ab17"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 1,
+        "evidence": null,
+        "control": {
+          "structure": "question",
+          "layout": "source_type",
+          "audience": "reassessing_an_earlier_choice"
+        }
+      },
+      "sha256": "d40f75a9c5b56e83418f28cf23dd69312069df0a6dc480d780682f3b113079a8"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 0,
+        "evidence": null,
+        "control": {
+          "structure": "payoff",
+          "layout": "cards",
+          "audience": "making_a_choice"
+        }
+      },
+      "sha256": "38726ada731973babdbd07c9679e80e9ab838ee6152306b5b6163bba60761a62"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 1,
+        "evidence": null,
+        "control": {
+          "structure": "payoff",
+          "layout": "cards",
+          "audience": "making_a_choice"
+        }
+      },
+      "sha256": "b5c688a57ca9b9dd5288b010eacb6169a88893fe724ac50e19abb736ce509430"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 0,
+        "evidence": null,
+        "control": {
+          "structure": "payoff",
+          "layout": "cards",
+          "audience": "reassessing_an_earlier_choice"
+        }
+      },
+      "sha256": "47c4b00f91486c03296245d114eb07b8a4fc6a90ff9a305bb7c2124b9f442588"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 1,
+        "evidence": null,
+        "control": {
+          "structure": "payoff",
+          "layout": "cards",
+          "audience": "reassessing_an_earlier_choice"
+        }
+      },
+      "sha256": "f3e141d47d34f6a1e8b5b0398b02ec3942fa7475b225028465e99efeb8ecb28a"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 0,
+        "evidence": null,
+        "control": {
+          "structure": "payoff",
+          "layout": "source_type",
+          "audience": "making_a_choice"
+        }
+      },
+      "sha256": "7c53c9f4f9a6d26fa1546b76f393353627d84e00a0352fce128e6ba9118f9cfe"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 1,
+        "evidence": null,
+        "control": {
+          "structure": "payoff",
+          "layout": "source_type",
+          "audience": "making_a_choice"
+        }
+      },
+      "sha256": "a8162ea811ff073c6671c906d79b920f363b7bbd062aa90c6dd0de7324ae2517"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 0,
+        "evidence": null,
+        "control": {
+          "structure": "payoff",
+          "layout": "source_type",
+          "audience": "reassessing_an_earlier_choice"
+        }
+      },
+      "sha256": "cab771f9d839357a9031a396280563c0fff2d57f5e99b6adcd56535d1f00dac3"
+    },
+    {
+      "claim_id": "claim-e54e87db222ee4fe66d84d2b",
+      "config": {
+        "protocol": "ABP-CREATIVE-002",
+        "factor": "reflection",
+        "arm": 1,
+        "evidence": null,
+        "control": {
+          "structure": "payoff",
+          "layout": "source_type",
+          "audience": "reassessing_an_earlier_choice"
+        }
+      },
+      "sha256": "c17e89c8c479984c56a50106d419a46b04243cb81a31114cb20ac0ec180fbd91"
+    }
+  ]
+}

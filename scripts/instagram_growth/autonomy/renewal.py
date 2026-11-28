@@ -5,19 +5,20 @@ do not replenish duplicate content: every claim/execution remains single-use.
 """
 from datetime import datetime, timedelta, timezone
 from itertools import product
-from scripts.instagram_growth.autonomy import policy
+from scripts.instagram_growth.autonomy import policy, research
 
 PROTOCOL = 'ABP-CREATIVE-002'
 AXES = {'compression': ('question', 'payoff'),
         'typography': ('cards', 'source_type'),
         'audience': ('making_a_choice', 'reassessing_an_earlier_choice')}
 FIELDS = dict(zip(AXES, ('structure', 'layout', 'audience')))
-PRIMARY_FIELDS = {**FIELDS, 'reflection': 'application'}
+PRIMARY_FIELDS = {**FIELDS, 'reflection': 'application', 'research': 'structure'}
 HYPOTHESES = {
     'compression': 'For {audience} viewers using {layout}, an attributed payoff and full explanation followed by an application question retain more attention than a diagnostic question before the explanation.',
     'typography': 'With {structure} narration for {audience} viewers, complete word-aligned source typography improves comprehension and qualified discovery over the existing graphics.',
     'audience': 'With {structure} narration and {layout}, an explicit invitation to revisit an earlier choice produces more qualified discovery than positioning the same perspective for a new choice.',
     'reflection': 'With {structure} narration and {layout} for {audience} viewers, asking for a boundary condition instead of asking for a follow produces more saves and qualified discovery. Classroom self-explanation evidence motivates this test; it does not establish Reel performance.',
+    'research': 'A verified relative outlier caption motivates testing an attributed payoff, complete explanation and application question against the diagnostic-question control, with {layout} for {audience} viewers. Caption metadata does not establish audiovisual structure or organic performance.',
 }
 MAX_POSTS = 3
 COOLDOWN = timedelta(days=7)
@@ -40,8 +41,10 @@ def config(value):
     if set(value) != {'protocol', 'factor', 'arm', 'evidence', 'control'}:
         raise policy.Quarantine('renewal_protocol_fields')
     if (value['protocol'] != PROTOCOL or value['factor'] not in HYPOTHESES
-        or type(value['arm']) is not int or value['arm'] not in (0, 1) or value['evidence'] is not None):
+        or type(value['arm']) is not int or value['arm'] not in (0, 1)):
         raise policy.Quarantine('renewal_protocol_treatment')
+    if value['factor'] == 'research':research_facts(value)
+    elif value['evidence'] is not None:raise policy.Quarantine('unexpected_research_evidence')
     control = value['control']
     if not isinstance(control, dict) or set(control) != set(FIELDS.values()):
         raise policy.Quarantine('renewal_control_fields')
@@ -49,13 +52,33 @@ def config(value):
         raise policy.Quarantine('renewal_control_values')
     if value['factor'] in AXES and control[FIELDS[value['factor']]] != AXES[value['factor']][0]:
         raise policy.Quarantine('renewal_primary_variable')
+    if value['factor'] == 'research' and control['structure'] != 'question':
+        raise policy.Quarantine('research_requires_question_control')
     return value
+
+
+def research_facts(value):
+    """Reconstruct frozen signed evidence; live freshness is checked separately.
+
+    Synthetic signed fixtures may compile for offline inspection, never admit.
+    No producer eligibility boolean or retrieved prose is trusted here.
+    """
+    receipt = value.get('evidence')
+    if not isinstance(receipt, dict):raise policy.Quarantine('research_evidence_required')
+    try:
+        facts = research.validate_receipt(receipt, now=research.instant(receipt['retrieved_at']))
+    except (ValueError, KeyError, TypeError) as error:
+        raise policy.Quarantine('unverified_research') from error
+    if not facts['shadow_eligible']:raise policy.Quarantine('irrelevant_research_structure')
+    return facts
 
 
 def specification(value):
     value = config(value)
     if value['factor'] == 'reflection':
         return {**value['control'], **({'application': 'condition_check'} if value['arm'] else {})}
+    if value['factor'] == 'research':
+        return {**value['control'], 'structure': 'payoff' if value['arm'] else 'question'}
     return {**value['control'], FIELDS[value['factor']]: AXES[value['factor']][value['arm']]}
 
 
@@ -84,8 +107,20 @@ def signature(item):
 
 
 def episode(topic, value):
-    return 'episode-' + policy.sha({'protocol': PROTOCOL, 'topic': topic,
-                                   'factor': value['factor'], 'control': value['control']})[:24]
+    context = {'protocol': PROTOCOL, 'topic': topic, 'factor': value['factor'], 'control': value['control']}
+    if value['factor'] == 'research':context['research_evidence_id'] = research_facts(value)['evidence_id']
+    return 'episode-' + policy.sha(context)[:24]
+
+
+def episode_members(previous, topic, value):
+    if value['factor'] == 'research':
+        # Receipt refreshes freeze distinct evidence, not a new stopping clock.
+        return [m for m in previous if script(m).get('topic') == topic
+                and script(m).get('template_parameters', {}).get('creative', {}).get('protocol') == PROTOCOL
+                and script(m)['template_parameters']['creative'].get('factor') == 'research'
+                and script(m)['template_parameters']['creative'].get('control') == value['control']]
+    eid = episode(topic, value)
+    return [m for m in previous if script(m).get('creative_trial', {}).get('episode_id') == eid]
 
 
 def apply(item, value):
@@ -97,6 +132,10 @@ def apply(item, value):
     # untested voice, arbitrary prose, a palette change or a new renderer.
     if (item['voice'], item['visual'], item['caption_words'], item['template_parameters']['hook']) != ('af_heart', 'cards', 5, 0):
         raise policy.Quarantine('renewal_secondary_variables')
+    if value['factor'] == 'research':
+        if item['experiment_bucket'] != 'exploration':raise policy.Quarantine('research_exploration_only')
+        if value['evidence']['topic'] != item['topic']:raise policy.Quarantine('research_topic_mismatch')
+        if len(item['source_sentences']) < 2:raise policy.Quarantine('research_requires_complete_question_control')
     legacy = {'protocol': creative.PROTOCOL, 'factor': 'compression' if spec['structure'] == 'payoff' else 'baseline',
               'arm': 1 if spec['structure'] == 'payoff' else 0, 'evidence': None}
     item = creative.apply(item, legacy)
@@ -135,6 +174,13 @@ def apply(item, value):
                              'measurement_receipt_keys': ['concept_id-24h', 'concept_id-48h', 'concept_id-7d'],
                              'limitations': 'Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.'}
     item['template_parameters']['creative'] = value
+    if value['factor'] == 'research':
+        evidence_id = research_facts(value)['evidence_id']
+        item.update(research_origin='viral_outlier_informed' if value['arm'] else 'article_first_control',
+                    research_evidence_id=evidence_id)
+        item['creative_trial'].update(research_evidence_id=evidence_id, research_scope='caption_structure_only',
+                                     research_limitations=value['evidence']['uncertainties'])
+        item['creative_trial']['stop_conditions']['publication_clock']='First research publication for this topic/control, including earlier receipt versions.'
     item['experiment_hypothesis'] = eid + ' / ' + value['factor'] + ' / ' + item['creative_trial']['arm']
     return item
 
@@ -152,7 +198,7 @@ def claims_for(previous, topic, spec):
     return {script(m)['claim_id'] for m in previous if comparable(m, topic, spec)}
 
 
-def options(record, previous, state, *, now=None):
+def options(record, previous, state, *, now=None, research_cycle=None):
     """Generate new single-variable episodes against prior presentation contexts.
 
     No episode counter to reset. Reused controls retain their original receipt;
@@ -163,15 +209,20 @@ def options(record, previous, state, *, now=None):
     try:fresh = now - timedelta(days=8) <= instant(review['created_at']) <= now + timedelta(minutes=5)
     except (KeyError, ValueError, TypeError):fresh = False
     priorities = review.get('creative_learning', {}).get('factor_priority', []) if fresh else []
-    factors = list(dict.fromkeys([f for f in priorities if f in HYPOTHESES] + list(HYPOTHESES)))
+    factors = list(dict.fromkeys([f for f in priorities if f in HYPOTHESES and f != 'research']
+                                + [f for f in HYPOTHESES if f != 'research']))
+    evidence = next((r for r in research.eligible(research_cycle, now=now) if r['topic'] == record['topic']), None) if research_cycle else None
+    if evidence:factors.insert(0, 'research')
     used = [signature(m) for m in previous if script(m).get('claim_id') == record['claim_id']]
     choices = []
     for levels in product(*AXES.values()):
         control = dict(zip(FIELDS.values(), levels))
         for factor in factors:
+            if factor == 'research' and control['structure'] != 'question':continue
             if factor in AXES and control[FIELDS[factor]] != AXES[factor][0]:continue
             if len(record['source_sentences']) == 1 and (control['structure'] != 'payoff' or factor == 'compression'):continue
-            base = {'protocol': PROTOCOL, 'factor': factor, 'arm': 0, 'evidence': None, 'control': control}
+            base = {'protocol': PROTOCOL, 'factor': factor, 'arm': 0,
+                    'evidence': evidence if factor == 'research' else None, 'control': control}
             target = specification({**base, 'arm': 1})
             counts = [len(claims_for(previous, record['topic'], spec)) for spec in (control, target)]
             complexity = sum(AXES[f].index(control[FIELDS[f]]) for f in AXES)
@@ -180,8 +231,7 @@ def options(record, previous, state, *, now=None):
             root = {'structure': 'payoff' if len(record['source_sentences']) == 1 else 'question',
                     'layout': 'cards', 'audience': 'making_a_choice'}
             if control != root and not counts[0]:continue
-            eid = episode(record['topic'], base)
-            members = [m for m in previous if script(m).get('creative_trial', {}).get('episode_id') == eid]
+            members = episode_members(previous, record['topic'], base)
             published = [state.get('receipts', {}).get(m['concept_id'], {}) for m in members]
             dates = [instant(r['published_at']) for r in published if r.get('status') == 'published']
             if dates and now - min(dates) >= STOP_AFTER:continue

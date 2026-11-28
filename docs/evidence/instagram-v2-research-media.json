@@ -1,0 +1,49 @@
+{
+  "base_head": "76143ff4ff2740607e66acabd61cf6ae155d8652",
+  "mode": "OFFLINE_FAKE_PROVIDER_DISPOSABLE_SIGNING_KEY_CACHED_REAL_MEDIA",
+  "source_claim_id": "claim-e54e87db222ee4fe66d84d2b",
+  "concept_id": "abpa-ec53df7a9f0f2fec9876b6d9",
+  "video_sha256": "a1d250d961e525103558031b5ae46a54f11ece1364e54296c9b0655d8b25dda8",
+  "audio_sha256": "0704279cc31064f718d749f23f10033fc1cb40bce1ee83bf4c2a61fcd043abdb",
+  "research_scope": "caption_structure_only",
+  "quality": {
+    "status": "PASS",
+    "independent_asr_word_error_rate": 0.017241379310344827,
+    "qualifications_audible": true,
+    "duration_seconds": 21.633333,
+    "loudness_lufs": -16.38,
+    "true_peak_dbtp": -1.97,
+    "text_bounds": [
+      109,
+      292,
+      890,
+      1451
+    ],
+    "checks": [
+      "decode",
+      "ffprobe",
+      "faststart",
+      "source_anchor_and_hash",
+      "caption_exact_text_and_measured_word_timings",
+      "audio_clipping"
+    ],
+    "qa_digest": "86eea49786151d0ce31a0a0e343d8d2460aedce97448d71ae18a3284c7cd199c",
+    "render_seconds": 10.36157036300574,
+    "voice_seconds": 3.2853828399966005,
+    "voice_peak_allocated_mib": null,
+    "presenter_seconds": null,
+    "presenter_peak_allocated_mib": null
+  },
+  "evidence_source": "Synthetic authenticated adapter response, not a real creator or public research result.",
+  "checks": [
+    "real cached MP4 byte hash",
+    "complete ffmpeg decode",
+    "same independently reconstructed narration and graphics",
+    "canonical admission QA with real CTC/ASR",
+    "temporary signing and independent consumer verification"
+  ],
+  "production_signing": false,
+  "gpu_inference": false,
+  "uploaded": false,
+  "published": false
+}

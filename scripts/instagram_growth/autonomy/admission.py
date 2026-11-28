@@ -33,6 +33,8 @@ TYPE001_RUNTIME_DIGEST='15e5bf493c3abe9e65bbd1b07f6009b0664928034594afb8d6d04576
 # compatibility pair cannot authorize the new spoken reflection treatment.
 RENEWAL002_POLICY_DIGEST='a18aecd4607230152ddf1e716a142d6d3df8cac021eaddf06c9c4bb6366589e0'
 RENEWAL002_RUNTIME_DIGEST='c2ead784b68c25096c76d886672cae517da65de6820853d6138b573ccc3a0887'
+EDITORIAL002_POLICY_DIGEST='344f86f3b574486f65fc6a9c1f90cab7a8913651631148d6f20f7fe6249bc937'
+EDITORIAL002_RUNTIME_DIGEST='cc8784ffb2415a13bac4449fa808815446b045770861ab827f03d6b80b20737c'
 HISTORICAL_OWNED_TOPICS=('city','friendship','feedback','community','decision','process','creative ideas','learning','product')
 PORTRAIT_SHA='ed3d505c510944b7f4356f75a25df6e4804cf0b7d557598a74600ca74b492bbb'
 FLASH_REV='74d81686a7bd750b276ec1ade295bc4077c5868a'
@@ -185,6 +187,16 @@ def verify_manifest(item):
     # authorization just because its old presentation fields reconstruct.
     compatible=compatible and (item['script'].get('reference_index') is not None
                                or item['script'].get('topic') in HISTORICAL_OWNED_TOPICS)
+    # Frozen #166 reconstruction only. Its signatures cannot authorize V2
+    # research, even when a source/payoff execution shares the same identity.
+    prior_editorial=(admission.get('policy_digest')==EDITORIAL002_POLICY_DIGEST
+                     and admission.get('runtime_digest')==EDITORIAL002_RUNTIME_DIGEST
+                     and (treatment.get('protocol') in (None,'ABP-CREATIVE-001')
+                          or treatment.get('protocol')=='ABP-CREATIVE-002'
+                          and treatment.get('factor') in ('compression','typography','audience','reflection'))
+                     and (item['script'].get('reference_index') is not None
+                          or item['script'].get('topic') in (*HISTORICAL_OWNED_TOPICS,'relationships')))
+    compatible=compatible or prior_editorial
     if not compatible and admission['runtime_digest']!=runtime_digest():raise policy.Quarantine('stale_or_changed_auto_policy')
     if any(admission[k]!=v for k,v in evidence.items() if not (compatible and k=='policy_digest')):raise policy.Quarantine('stale_or_changed_auto_policy')
     for field in ('concept_id','claim_id','pair_id','pair_role','source_file','source_sha256','source_anchor','source_url','voice'):
