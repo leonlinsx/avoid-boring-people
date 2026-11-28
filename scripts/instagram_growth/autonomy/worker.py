@@ -160,13 +160,13 @@ def failed_concepts(root):
             ('Quarantine','ValueError','KeyError','CalledProcessError','TimeoutExpired')}
 
 
-def renewable_candidates(state,previous,*,now=None,rejected=(),claim_ids=None):
+def renewable_candidates(state,previous,*,now=None,rejected=(),claim_ids=None,research_cycle=None):
     now=now or datetime.now(timezone.utc)
     records,quarantined=policy.discover();slots=allocation.plan(40,state,now=now)
     if claim_ids is not None:records=[r for r in records if r['claim_id'] in claim_ids]
     from scripts.instagram_growth.autonomy import editorial
     records=editorial.order(records,previous)
-    seen=list(previous);result=[]
+    seen=list(previous);result=[];exploration_index=0
     for n,record in enumerate(records):
         slot=slots['slots'][n%len(slots['slots'])];bucket=slot['experiment_bucket']
         try:renewal.planning_spacing(record,seen,state,now=now)
@@ -188,6 +188,12 @@ def renewable_candidates(state,previous,*,now=None,rejected=(),claim_ids=None):
                 # Legacy evidence remains valid for its old production path;
                 # it cannot silently become evidence for a new V2 structure.
                 bucket='exploration';choices=renewal.options(record,seen,state,now=now)
+        if bucket=='exploration':
+            # At most half the existing exploration slots consider research.
+            # Unavailable/stale evidence returns exactly the article-first plan.
+            if research_cycle and exploration_index%2==1:
+                choices=renewal.options(record,seen,state,now=now,research_cycle=research_cycle)
+            exploration_index+=1
         reason='useful_treatments_saturated'
         for value in choices:
             try:
@@ -211,7 +217,7 @@ def renewable_candidates(state,previous,*,now=None,rejected=(),claim_ids=None):
 
 
 def candidates(state, previous,*,experiments=False,research_cycle=None,shadow=False,graphics_only=False,now=None,rejected=()):
-    if experiments and graphics_only and not shadow:return renewable_candidates(state,previous,now=now,rejected=rejected)
+    if experiments and graphics_only and not shadow:return renewable_candidates(state,previous,now=now,rejected=rejected,research_cycle=research_cycle)
     records,quarantined=policy.discover()
     # Round-robin articles instead of exhausting adjacent paragraphs of one essay.
     records.sort(key=lambda r:(sum(x['source_file']==r['source_file'] for x in previous),r['source_file'],r['claim_id']))
@@ -338,6 +344,12 @@ def main():
                     'version':editorial.VERSION,
                     'ordered_candidates':[{'claim_id':i['claim_id'],**editorial.evaluate(i)} for i in plan],
                     'policy':'Article/topic rotation first; heuristic merit breaks ties; factual admission unchanged.'}
+                routed=[i for i in plan if i.get('creative_trial',{}).get('factor')=='research']
+                factory['creative_supply']['research_routing']={
+                    'candidate_controls':sum(i['creative_trial']['arm']=='control' for i in routed),
+                    'candidate_treatments':sum(i['creative_trial']['arm']=='treatment' for i in routed),
+                    'evidence_ids':sorted({i['research_evidence_id'] for i in routed}),
+                    'policy':'Every second exploration slot may consider authenticated research; existing execution capacity and all gates remain authoritative.'}
             factory['research']={'status':cycle.get('status','fixture' if args.creative_shadow else 'disabled'),'cost_usd':cycle.get('cost_usd',0),
                                  'calls':cycle.get('calls',0),'receipts':len(cycle.get('receipts',[])),
                                  'actual_live_eligible':len(research.eligible(cycle)),'reason':cycle.get('reason'),

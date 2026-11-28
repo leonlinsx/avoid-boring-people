@@ -188,6 +188,10 @@ def renewable_results(rows,manifests,state,now):
         arms={}
         for arm,spec in specs.items():
             members=[m for m in manifests if r.comparable(m,item['topic'],spec)]
+            if trial['factor']=='research' and arm=='treatment':
+                # A pre-existing payoff is not a research-informed treatment.
+                # It still consumes execution capacity, but not this arm's data.
+                members=[m for m in members if r.script(m).get('creative_trial',{}).get('episode_id')==eid]
             ids={m['concept_id'] for m in members}
             receipts=[(name,state.get('receipts',{}).get(name,{})) for name in sorted(ids)]
             published=[(name,p) for name,p in receipts if p.get('status')=='published']
@@ -202,6 +206,9 @@ def renewable_results(rows,manifests,state,now):
                                           if name+'-'+window not in state.get('observations',{})]}
         dates=[r.instant(p['published_at']) for a in arms.values() for p in a['publication_receipts']
                if p['concept_id'] in {m['concept_id'] for m in manifests if r.script(m).get('creative_trial',{}).get('episode_id')==eid}]
+        if trial['factor']=='research':
+            dates=[r.instant(receipt['published_at']) for m in r.episode_members(manifests,item['topic'],value)
+                   if (receipt:=state.get('receipts',{}).get(m['concept_id'],{})).get('status')=='published']
         complete=all(a['published_claims']>=r.MAX_POSTS for a in arms.values())
         timed_out=bool(dates and now-min(dates)>=r.STOP_AFTER)
         result.append({'episode_id':eid,'protocol':r.PROTOCOL,'topic':item['topic'],'primary_variable':trial['primary_variable'],
@@ -210,6 +217,9 @@ def renewable_results(rows,manifests,state,now):
                        'status':'arm_complete' if complete else 'closed_incomplete_evidence' if timed_out else 'collecting_or_supply_limited',
                        'winner':None,'next_action':'Choose an unused supported contrast automatically; never replay the same claim/execution.',
                        'limitation':'Controls can be shared observations, not new independent replications. Follower attribution and qualified website outcomes remain unavailable.'})
+        if trial['factor']=='research':
+            result[-1].update(research_evidence_id=trial['research_evidence_id'],research_scope=trial['research_scope'],
+                              research_limitations=trial['research_limitations'])
     published=sorted(((queue.instant(p['published_at']),name) for name,p in state.get('receipts',{}).items()
                       if p.get('status')=='published'))
     meta={m['concept_id']:m for m in manifests};seen=set();new=0;reused=0;unknown=0

@@ -25,6 +25,7 @@ MAX_RECEIPTS=20
 
 
 def instant(value):
+    if not isinstance(value,str):raise ValueError('research timestamp requires text')
     d=datetime.fromisoformat(value.replace('Z','+00:00'))
     if d.utcoffset() is None:raise ValueError('research timestamp requires timezone')
     return d
@@ -179,7 +180,9 @@ def collect(root,creators,key,*,now=None,token=None,user_id=None):
 
 def eligible(result,*,now=None,shadow=False):
     accepted=[]
+    if not isinstance(result,dict) or not isinstance(result.get('receipts',[]),list):return accepted
     for receipt in result.get('receipts',[])[:MAX_RECEIPTS]:
+        if not isinstance(receipt,dict):continue
         try:
             facts=validate_receipt(receipt,now=now)
             if facts['shadow_eligible' if shadow else 'live_eligible']:accepted.append(receipt)
