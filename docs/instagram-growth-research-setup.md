@@ -96,7 +96,7 @@ import getpass, json, os, re
 from pathlib import Path
 path = Path.home() / '.config/abp-instagram/research-meta.json'
 token = getpass.getpass('Long-lived Facebook User token: ').strip()
-ig_id = input('Verified ABP Instagram User ID: ').strip()
+ig_id = getpass.getpass('Verified ABP Instagram User ID (hidden): ').strip()
 if not token or not re.fullmatch(r'[0-9]{5,32}', ig_id):
     raise SystemExit('Token and a verified numeric ABP IG User ID are required')
 path.parent.mkdir(parents=True, exist_ok=True)

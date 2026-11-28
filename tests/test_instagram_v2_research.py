@@ -244,3 +244,20 @@ def test_existing_launcher_injects_private_research_credential_only_into_worker(
         with pytest.raises(SystemExit,match='owner-only'):runpy.run_path('deploy/abp-instagram-auto.py',run_name='__main__')
         assert all(kind!='worker' for kind,_ in calls)
     assert all('ABP_RESEARCH_META_TOKEN' not in env for kind,env in calls if kind=='git')
+
+
+def test_owner_setup_snippet_saves_privately_without_overwriting_existing_credential(tmp_path,monkeypatch,capsys):
+    import getpass
+    text=Path('docs/instagram-growth-research-setup.md').read_text()
+    setup=text.split("python3 - <<'PY'\n",1)[1].split('\nPY\n',1)[0]
+    monkeypatch.setattr(Path,'home',lambda:tmp_path)
+    answers=iter(['fixture-setup-token','12345678']*2)
+    monkeypatch.setattr(getpass,'getpass',lambda _:next(answers))
+    exec(compile(setup,'owner-setup-guide','exec'),{})
+    secret=tmp_path/'.config/abp-instagram/research-meta.json'
+    assert secret.stat().st_mode&0o777==0o600
+    assert json.loads(secret.read_text())=={'token':'fixture-setup-token','user_id':'12345678'}
+    assert 'fixture-setup-token' not in capsys.readouterr().out
+    before=secret.read_bytes()
+    with pytest.raises(FileExistsError):exec(compile(setup,'owner-setup-guide','exec'),{})
+    assert secret.read_bytes()==before
