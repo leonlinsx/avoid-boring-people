@@ -190,7 +190,7 @@ def test_recovery_children_never_inherit_the_separate_research_credential(tmp_pa
     import os,sys
     from types import SimpleNamespace
     key=keys(tmp_path,monkeypatch);root=tmp_path/'state';config=tmp_path/'config.json'
-    config.write_text(json.dumps({'root':str(root),'enabled':True,'signing_key':str(key),'creative_experiments':True,'research_enabled':True,'research_creators':[],'validated_gpu_workload_digest':worker.gpu_workload_digest()}))
+    config.write_text(json.dumps({'root':str(root),'enabled':True,'signing_key':str(key),'creative_experiments':True,'research_enabled':True,'research_creators':[],'research_token_expires_at':'2027-01-27T18:52:12-05:00','validated_gpu_workload_digest':worker.gpu_workload_digest()}))
     monkeypatch.setenv('ABP_AUTO_CONFIG',str(config));monkeypatch.delenv('CREDENTIALS_DIRECTORY',raising=False)
     monkeypatch.setenv('ABP_RESEARCH_META_TOKEN','fixture-read-only');monkeypatch.setenv('ABP_RESEARCH_META_USER_ID','12345678')
     monkeypatch.setattr(worker.requests,'get',lambda *a,**k:SimpleNamespace(raise_for_status=lambda:None,json=lambda:{'account':'avoidboringpeople','auto_canary_verified':True,'receipts':{}}))
@@ -208,6 +208,15 @@ def test_recovery_children_never_inherit_the_separate_research_credential(tmp_pa
     monkeypatch.setattr(worker,'require_idle_gpu',lambda *a:pytest.fail('no eligible source, no GPU'))
     monkeypatch.setattr(sys,'argv',['worker','--limit','1']);worker.main()
     assert events==['recovery','research']
+    report = json.loads((root/'status.json').read_text())
+    assert report['research']['token_expires_at']=='2027-01-27T23:52:12+00:00'
+    assert 'fixture-read-only' not in json.dumps(report)
+
+
+@pytest.mark.parametrize('value', [None, 1801093932, 'secret-like-input', '2027-01-27T18:52:12'])
+def test_research_expiry_omits_invalid_or_timezone_free_metadata(value):
+    config = {'research_enabled':True,'research_token_expires_at':value}
+    assert worker.research_expiry(config,'fixture-read-only') is None
 
 
 def test_graphics_experiment_planning_never_reserves_a_presenter(monkeypatch):

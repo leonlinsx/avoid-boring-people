@@ -19,6 +19,20 @@ def write(path, value):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(value,indent=2)+'\n');tmp.replace(path)
 
 
+def research_expiry(config, token):
+    """Publish only a normalized timestamp from the private operator config."""
+    value = config.get('research_token_expires_at')
+    if not token or not config.get('research_enabled') or not isinstance(value, str):
+        return None
+    try:
+        expiry = datetime.fromisoformat(value)
+        if expiry.utcoffset() is not None:
+            return expiry.astimezone(timezone.utc).isoformat(timespec='seconds')
+    except (ValueError, OverflowError):
+        pass
+    return None
+
+
 def upload_request(manifest,video,factory):
     # JS JSON.stringify changes Python 0.0 to 0. Preserve exact signed bytes
     # rather than changing the established signature/canonicalization policy.
@@ -353,6 +367,7 @@ def main():
             factory['research']={'status':cycle.get('status','fixture' if args.creative_shadow else 'disabled'),'cost_usd':cycle.get('cost_usd',0),
                                  'calls':cycle.get('calls',0),'receipts':len(cycle.get('receipts',[])),
                                  'actual_live_eligible':len(research.eligible(cycle)),'reason':cycle.get('reason'),
+                                 'token_expires_at':None if args.creative_shadow else research_expiry(config,research_token),
                                  'fixture_is_not_live_evidence':args.creative_shadow}
         write(run/'source-quarantine.json',quarantined)
         (root/'admitted').mkdir(exist_ok=True);(root/'uploads').mkdir(exist_ok=True)
