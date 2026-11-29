@@ -126,8 +126,14 @@ Set only these research fields (replace the path/usernames with your own):
 }
 ```
 
-The path must be absolute and the credential file owner-only. The installed
-launcher reads it after its public Git operations, forwards the research token
+The path must be absolute and the credential file owner-only. The factory
+can also report the verified User-token expiry in weekly telemetry.
+Set `research_token_expires_at` in `auto.json` to the timezone-aware ISO timestamp
+shown by the token debugger, and update or remove that setting whenever the
+research credential changes. The report reflects operator-supplied metadata
+and the signed producer snapshot. It does not make extra Meta requests.
+
+The installed launcher reads the credential after its public Git operations, forwards the research token
 and IG ID to the worker, and the worker removes those variables before recovery,
 rendering, storage or other child processes. It does not forward the publishing
 credential. The stale installed launcher found during this verification was
