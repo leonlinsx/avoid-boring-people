@@ -5275,6 +5275,15 @@
         "visibility_caveat": "API media existence/ownership verified; algorithmic distribution and native Trial visibility require their own evidence"
       }
     },
+    "abpa-98fa23086f06aa209a66cbb8": {
+      "ai_generated": true,
+      "concept_id": "abpa-98fa23086f06aa209a66cbb8",
+      "created_at": "2026-11-29T13:19:37.436865+00:00",
+      "sha256": "20f40b8ff87077aa1b7a446c81db5bcdf8623e77529b8ea8fac3b4ae138e5abc",
+      "source_url": "https://leonlins.com/writing/keen",
+      "status": "reserved",
+      "trial": false
+    },
     "abpa-b85359c8303c5ff82bea4dc0": {
       "ai_generated": true,
       "auto_admission": {
