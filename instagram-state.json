@@ -5268,10 +5268,11 @@
     "abpa-43fdd2309415b4051e6a937f": {
       "ai_generated": true,
       "concept_id": "abpa-43fdd2309415b4051e6a937f",
+      "container_id": "18137907409753300",
       "created_at": "2026-11-29T21:44:54.420605+00:00",
       "sha256": "b2719645ab3027a421f7d9237c8a0a61ee1166de0ef33b4a32e4e25bc11ef247",
       "source_url": "https://leonlins.com/writing/keen",
-      "status": "reserved",
+      "status": "container_created",
       "trial": false
     },
     "abpa-755fd763356b77e90d04dc2d": {
