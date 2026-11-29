@@ -5261,6 +5261,15 @@
         "username": "avoidboringpeople",
         "visibility_caveat": "API media existence/ownership verified; algorithmic distribution and native Trial visibility require their own evidence"
       }
+    },
+    "abpa-bde585110f8fde134ec04eca": {
+      "ai_generated": true,
+      "concept_id": "abpa-bde585110f8fde134ec04eca",
+      "created_at": "2026-11-29T03:44:37.243386+00:00",
+      "sha256": "1d74f64cfe55a7fb5e21b33a1ebffaff5f5d626dfeffa6882b171d00f2617c48",
+      "source_url": "https://leonlins.com/writing/time_illusion",
+      "status": "reserved",
+      "trial": false
     }
   },
   "weekly_review": {
