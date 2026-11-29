@@ -3503,7 +3503,7 @@
     "media_count": 49
   },
   "last_measurement_at": "2026-11-29T01:39:36.047424+00:00",
-  "last_published_at": "2026-11-28T16:54:01.554023+00:00",
+  "last_published_at": "2026-11-29T03:45:48.358429+00:00",
   "last_quota": {
     "limit": 50,
     "usage": 2
@@ -5264,16 +5264,56 @@
     },
     "abpa-bde585110f8fde134ec04eca": {
       "ai_generated": true,
+      "auto_admission": {
+        "envelope_sha256": "1c6ceea797d25cbe0ba9c953b02f5790ccf71311a9603d0d57c2842d39313134",
+        "policy": "ABP-AUTO-OWNED-COMMENTARY-1"
+      },
       "concept_id": "abpa-bde585110f8fde134ec04eca",
       "container_id": "18137743630753300",
       "created_at": "2026-11-29T03:44:37.243386+00:00",
+      "initial_insights": {
+        "availability": {
+          "comments": "available",
+          "ig_reels_avg_watch_time": "available",
+          "likes": "available",
+          "reach": "available",
+          "reels_skip_rate": "available",
+          "saved": "available",
+          "shares": "available",
+          "views": "available"
+        },
+        "captured_at": "2026-11-29T03:45:50.623811+00:00",
+        "media_id": "17921485011541500",
+        "metrics": {
+          "comments": 0,
+          "follows": null,
+          "ig_reels_avg_watch_time": 0,
+          "likes": 0,
+          "reach": 0,
+          "reels_skip_rate": 0,
+          "saved": 0,
+          "shares": 0,
+          "views": 0
+        }
+      },
       "media_id": "17921485011541500",
       "permalink": "https://www.instagram.com/reel/DgT5MjgpGx0/",
       "published_at": "2026-11-29T03:45:48.358429+00:00",
       "sha256": "1d74f64cfe55a7fb5e21b33a1ebffaff5f5d626dfeffa6882b171d00f2617c48",
       "source_url": "https://leonlins.com/writing/time_illusion",
       "status": "published",
-      "trial": false
+      "trial": false,
+      "verified_media": {
+        "id": "17921485011541500",
+        "is_ai_generated": true,
+        "is_shared_to_feed": true,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgT5MjgpGx0/",
+        "timestamp": "2026-11-29T03:45:42+0000",
+        "username": "avoidboringpeople",
+        "visibility_caveat": "API media existence/ownership verified; algorithmic distribution and native Trial visibility require their own evidence"
+      }
     }
   },
   "weekly_review": {
