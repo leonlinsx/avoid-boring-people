@@ -3527,7 +3527,7 @@
     "media_count": 54
   },
   "last_measurement_at": "2026-11-30T10:36:21.013658+00:00",
-  "last_published_at": "2026-11-29T21:46:08.536483+00:00",
+  "last_published_at": "2026-11-30T15:22:57.863241+00:00",
   "last_quota": {
     "limit": 50,
     "usage": 2
@@ -5512,16 +5512,56 @@
     },
     "abpa-87f87c84f34ab44b8987695d": {
       "ai_generated": true,
+      "auto_admission": {
+        "envelope_sha256": "81b457d1ee301cdda542b2d6cee5963bbcea47c21736fded0d9d7c3776ed34ba",
+        "policy": "ABP-AUTO-OWNED-COMMENTARY-1"
+      },
       "concept_id": "abpa-87f87c84f34ab44b8987695d",
       "container_id": "18138043357753300",
       "created_at": "2026-11-30T15:21:32.836513+00:00",
+      "initial_insights": {
+        "availability": {
+          "comments": "available",
+          "ig_reels_avg_watch_time": "available",
+          "likes": "available",
+          "reach": "available",
+          "reels_skip_rate": "available",
+          "saved": "available",
+          "shares": "available",
+          "views": "available"
+        },
+        "captured_at": "2026-11-30T15:22:59.789985+00:00",
+        "media_id": "18015105815771519",
+        "metrics": {
+          "comments": 0,
+          "follows": null,
+          "ig_reels_avg_watch_time": 0,
+          "likes": 0,
+          "reach": 0,
+          "reels_skip_rate": 0,
+          "saved": 0,
+          "shares": 0,
+          "views": 0
+        }
+      },
       "media_id": "18015105815771519",
       "permalink": "https://www.instagram.com/reel/DgXt0JihWsU/",
       "published_at": "2026-11-30T15:22:57.863241+00:00",
       "sha256": "c6681ebd8e94f798023453d4ad4755aeab606eef16a8edea1abae212e4d2472d",
       "source_url": "https://leonlins.com/writing/her",
       "status": "published",
-      "trial": false
+      "trial": false,
+      "verified_media": {
+        "id": "18015105815771519",
+        "is_ai_generated": true,
+        "is_shared_to_feed": true,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgXt0JihWsU/",
+        "timestamp": "2026-11-30T15:22:56+0000",
+        "username": "avoidboringpeople",
+        "visibility_caveat": "API media existence/ownership verified; algorithmic distribution and native Trial visibility require their own evidence"
+      }
     },
     "abpa-973d2e169e179358776c057a": {
       "ai_generated": true,
