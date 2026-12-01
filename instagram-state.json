@@ -5524,7 +5524,7 @@
       "created_at": "2026-12-01T06:50:12.991937+00:00",
       "sha256": "c5e9638ab72cbf64159693be8b9a0b7e4ab8d404c24558f06e31ecd3f75cb84d",
       "source_url": "https://leonlins.com/writing/her",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-43fdd2309415b4051e6a937f": {
