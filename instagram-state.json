@@ -3538,15 +3538,15 @@
   },
   "last_account": {
     "account": "avoidboringpeople",
-    "captured_at": "2026-11-30T15:21:31.302648+00:00",
+    "captured_at": "2026-12-01T06:50:10.093660+00:00",
     "followers_count": 0,
-    "media_count": 54
+    "media_count": 55
   },
   "last_measurement_at": "2026-11-30T23:42:04.259783+00:00",
   "last_published_at": "2026-11-30T15:22:57.863241+00:00",
   "last_quota": {
     "limit": 50,
-    "usage": 2
+    "usage": 1
   },
   "legacy_manifests": {},
   "measurement_gaps": {
