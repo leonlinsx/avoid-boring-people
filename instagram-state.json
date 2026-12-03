@@ -5836,6 +5836,15 @@
         "visibility_caveat": "API media existence/ownership verified; algorithmic distribution and native Trial visibility require their own evidence"
       }
     },
+    "abpa-63d43de3e53fe505a692d762": {
+      "ai_generated": true,
+      "concept_id": "abpa-63d43de3e53fe505a692d762",
+      "created_at": "2026-12-03T04:57:53.359852+00:00",
+      "sha256": "232fe1f355fa3501b48f4fe0816b2b398430fc1b8184b206927acd78398179be",
+      "source_url": "https://leonlins.com/writing/her",
+      "status": "reserved",
+      "trial": false
+    },
     "abpa-755fd763356b77e90d04dc2d": {
       "ai_generated": true,
       "auto_admission": {
