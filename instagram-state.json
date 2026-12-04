@@ -5771,7 +5771,7 @@
       "created_at": "2026-12-04T05:55:50.858684+00:00",
       "sha256": "1961b31a8611f7e5a991d1a319953f50651feffcadb149e6cd0f7710c65c4adc",
       "source_url": "https://leonlins.com/writing/zipf",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-22a8714166833955f6a5740b": {
