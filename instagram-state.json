@@ -5767,10 +5767,11 @@
     "abpa-13053090d83866ba1384f645": {
       "ai_generated": true,
       "concept_id": "abpa-13053090d83866ba1384f645",
+      "container_id": "18138753265753300",
       "created_at": "2026-12-04T05:55:50.858684+00:00",
       "sha256": "1961b31a8611f7e5a991d1a319953f50651feffcadb149e6cd0f7710c65c4adc",
       "source_url": "https://leonlins.com/writing/zipf",
-      "status": "reserved",
+      "status": "container_created",
       "trial": false
     },
     "abpa-22a8714166833955f6a5740b": {
