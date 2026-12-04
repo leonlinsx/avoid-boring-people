@@ -5764,6 +5764,15 @@
         "visibility_caveat": "API media existence/ownership verified; algorithmic distribution and native Trial visibility require their own evidence"
       }
     },
+    "abpa-13053090d83866ba1384f645": {
+      "ai_generated": true,
+      "concept_id": "abpa-13053090d83866ba1384f645",
+      "created_at": "2026-12-04T05:55:50.858684+00:00",
+      "sha256": "1961b31a8611f7e5a991d1a319953f50651feffcadb149e6cd0f7710c65c4adc",
+      "source_url": "https://leonlins.com/writing/zipf",
+      "status": "reserved",
+      "trial": false
+    },
     "abpa-22a8714166833955f6a5740b": {
       "ai_generated": true,
       "auto_admission": {
