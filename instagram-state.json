@@ -6450,7 +6450,7 @@
       "created_at": "2026-12-04T14:46:19.146768+00:00",
       "sha256": "f5e41b0a1c4b7d30e4c58515ba2a0b3c55375679439b91c7ec8b814fee8dadd7",
       "source_url": "https://leonlins.com/writing/zipf",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     }
   }
