@@ -234,6 +234,12 @@
       "captured_at": "2026-12-04T17:26:00.630904+00:00",
       "followers_count": 0,
       "media_count": 60
+    },
+    "20261205T001113Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-05T00:11:14.000610+00:00",
+      "followers_count": 0,
+      "media_count": 61
     }
   },
   "archive_head": {
@@ -3572,7 +3578,7 @@
     "followers_count": 0,
     "media_count": 60
   },
-  "last_measurement_at": "2026-12-04T17:26:00.297389+00:00",
+  "last_measurement_at": "2026-12-05T00:11:13.697175+00:00",
   "last_published_at": "2026-12-04T22:31:06.345197+00:00",
   "last_quota": {
     "limit": 50,
@@ -3660,7 +3666,7 @@
   },
   "measurement_health": {
     "attempted": 1,
-    "checked_at": "2026-12-04T17:26:00.297389+00:00",
+    "checked_at": "2026-12-05T00:11:13.697175+00:00",
     "failures": [],
     "new_snapshots": 1,
     "remaining_due": 0,
@@ -4836,6 +4842,36 @@
       },
       "published_at": "2026-11-27T22:50:04.131280+00:00",
       "window": "48h"
+    },
+    "abpa-101484b319c52682a75bfdbe-7d": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 169.3527982986111,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-12-05T00:11:14.205155+00:00",
+      "concept_id": "abpa-101484b319c52682a75bfdbe",
+      "media_id": "18136744558780274",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 715,
+        "likes": 0,
+        "reach": 1,
+        "reels_skip_rate": 100,
+        "saved": 0,
+        "shares": 0,
+        "views": 1
+      },
+      "published_at": "2026-11-27T22:50:04.131280+00:00",
+      "window": "7d"
     },
     "abpa-22a8714166833955f6a5740b-24h": {
       "account": "avoidboringpeople",
