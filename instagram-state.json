@@ -6203,10 +6203,11 @@
     "abpa-3d099fa98baa7497804b9669": {
       "ai_generated": true,
       "concept_id": "abpa-3d099fa98baa7497804b9669",
+      "container_id": "18139085683753300",
       "created_at": "2026-12-05T22:17:55.346389+00:00",
       "sha256": "818dcc9976d68225b3bc76e88e94b2d964dc92dd1ed9799993024f22067aa915",
       "source_url": "https://leonlins.com/writing/data_landscape",
-      "status": "reserved",
+      "status": "container_created",
       "trial": false
     },
     "abpa-422593abdba47c2b0206f05e": {
