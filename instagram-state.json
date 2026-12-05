@@ -6669,9 +6669,12 @@
       "concept_id": "abpa-c8cebf2b996c63ce88458c5f",
       "container_id": "18139016203753300",
       "created_at": "2026-12-05T14:19:25.219524+00:00",
+      "media_id": "18080111444775139",
+      "permalink": "https://www.instagram.com/reel/DgkenaixFeP/",
+      "published_at": "2026-12-05T14:20:41.828927+00:00",
       "sha256": "9ed63480a0ce8925108d1eeb61f9be3f4a8dcc7a1b92ba94863f2f40b05b3d74",
       "source_url": "https://leonlins.com/writing/gatekeep",
-      "status": "publish_attempted",
+      "status": "published",
       "trial": false
     },
     "abpa-dba7c93f770d6f7da2eaa0b2": {
