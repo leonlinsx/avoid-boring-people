@@ -6671,7 +6671,7 @@
       "created_at": "2026-12-05T14:19:25.219524+00:00",
       "sha256": "9ed63480a0ce8925108d1eeb61f9be3f4a8dcc7a1b92ba94863f2f40b05b3d74",
       "source_url": "https://leonlins.com/writing/gatekeep",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-dba7c93f770d6f7da2eaa0b2": {
