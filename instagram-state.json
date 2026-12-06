@@ -5488,8 +5488,8 @@
       "error": null
     },
     "promotion": {
-      "checked_at": "2026-12-06T13:24:25.906103+00:00",
-      "consecutive_failures": 2,
+      "checked_at": "2026-12-06T21:50:28.132168+00:00",
+      "consecutive_failures": 3,
       "error": "Quarantine"
     },
     "publishing": {
