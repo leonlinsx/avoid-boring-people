@@ -264,6 +264,12 @@
       "captured_at": "2026-12-06T04:18:25.328120+00:00",
       "followers_count": 0,
       "media_count": 63
+    },
+    "20261206T135707Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-06T13:57:08.324169+00:00",
+      "followers_count": 0,
+      "media_count": 63
     }
   },
   "archive_head": {
@@ -3602,7 +3608,7 @@
     "followers_count": 0,
     "media_count": 62
   },
-  "last_measurement_at": "2026-12-06T04:18:24.977904+00:00",
+  "last_measurement_at": "2026-12-06T13:57:07.701289+00:00",
   "last_published_at": "2026-12-05T22:19:09.796934+00:00",
   "last_quota": {
     "limit": 50,
@@ -3616,6 +3622,13 @@
       "detected_at": "2026-11-27T11:25:48.152172+00:00",
       "reason": "age_window_missed",
       "window": "24h"
+    },
+    "abpa-13053090d83866ba1384f645-48h": {
+      "concept_id": "abpa-13053090d83866ba1384f645",
+      "deadline": "2026-12-06T11:57:05.960794+00:00",
+      "detected_at": "2026-12-06T13:57:07.701289+00:00",
+      "reason": "age_window_missed",
+      "window": "48h"
     },
     "abpa-22a8714166833955f6a5740b-48h": {
       "concept_id": "abpa-22a8714166833955f6a5740b",
@@ -3690,7 +3703,7 @@
   },
   "measurement_health": {
     "attempted": 1,
-    "checked_at": "2026-12-06T04:18:24.977904+00:00",
+    "checked_at": "2026-12-06T13:57:07.701289+00:00",
     "failures": [],
     "new_snapshots": 1,
     "remaining_due": 0,
@@ -5285,6 +5298,36 @@
         "views": 2
       },
       "published_at": "2026-11-27T05:02:10.839351+00:00",
+      "window": "7d"
+    },
+    "abpa-98fa23086f06aa209a66cbb8-7d": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 168.6052615811111,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-12-06T13:57:08.427986+00:00",
+      "concept_id": "abpa-98fa23086f06aa209a66cbb8",
+      "media_id": "18104463812548395",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 1196,
+        "likes": 0,
+        "reach": 13,
+        "reels_skip_rate": 91.7,
+        "saved": 0,
+        "shares": 0,
+        "views": 12
+      },
+      "published_at": "2026-11-29T13:20:49.486294+00:00",
       "window": "7d"
     },
     "abpa-b85359c8303c5ff82bea4dc0-24h": {
