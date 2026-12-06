@@ -5409,9 +5409,9 @@
       "error": null
     },
     "promotion": {
-      "checked_at": "2026-12-05T22:17:49.862129+00:00",
-      "consecutive_failures": 0,
-      "error": null
+      "checked_at": "2026-12-06T03:55:13.486014+00:00",
+      "consecutive_failures": 1,
+      "error": "Quarantine"
     },
     "publishing": {
       "checked_at": "2026-12-05T22:19:18.418145+00:00",
