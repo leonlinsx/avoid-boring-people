@@ -240,6 +240,12 @@
       "captured_at": "2026-12-08T05:26:31.066697+00:00",
       "followers_count": 0,
       "media_count": 65
+    },
+    "20261208T171134Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-08T17:11:35.046411+00:00",
+      "followers_count": 0,
+      "media_count": 65
     }
   },
   "archive_head": {
@@ -3578,7 +3584,7 @@
     "followers_count": 0,
     "media_count": 62
   },
-  "last_measurement_at": "2026-12-08T05:26:30.722799+00:00",
+  "last_measurement_at": "2026-12-08T17:11:34.105337+00:00",
   "last_published_at": "2026-12-05T22:19:09.796934+00:00",
   "last_quota": {
     "limit": 50,
@@ -3693,10 +3699,10 @@
     }
   },
   "measurement_health": {
-    "attempted": 0,
-    "checked_at": "2026-12-08T05:26:30.722799+00:00",
+    "attempted": 1,
+    "checked_at": "2026-12-08T17:11:34.105337+00:00",
     "failures": [],
-    "new_snapshots": 0,
+    "new_snapshots": 1,
     "remaining_due": 0,
     "status": "healthy"
   },
@@ -4450,6 +4456,36 @@
       },
       "published_at": "2026-12-01T06:51:24.646283+00:00",
       "window": "24h"
+    },
+    "abpa-22a8714166833955f6a5740b-7d": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 178.33632277527778,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-12-08T17:11:35.408274+00:00",
+      "concept_id": "abpa-22a8714166833955f6a5740b",
+      "media_id": "18249071665315653",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 1019,
+        "likes": 0,
+        "reach": 0,
+        "reels_skip_rate": 100,
+        "saved": 0,
+        "shares": 0,
+        "views": 1
+      },
+      "published_at": "2026-12-01T06:51:24.646283+00:00",
+      "window": "7d"
     },
     "abpa-3d099fa98baa7497804b9669-24h": {
       "account": "avoidboringpeople",
