@@ -57,7 +57,7 @@ async function scenario(name, supplied) {
       }
     }
     if(name==='bytes')objects.set(m.video_url,{data:Buffer.from('changed'),etag:'video'});
-    if(name==='cas')objects.set(feedUrl,{data:Buffer.from(stable(sign({artifact_type:'abp_auto_feed_v1',account:'avoidboringpeople',items:[]}))),etag:'old'});
+    if(['cas','weak_etag'].includes(name))objects.set(feedUrl,{data:Buffer.from(stable(sign({artifact_type:'abp_auto_feed_v1',account:'avoidboringpeople',items:[]}))),etag:'"old"'});
     class BlobNotFoundError extends Error {}
     const context = vm.createContext({Buffer,URL,Date,console:{log:line=>lines.push(line)},
       process:{argv:['node','storage','upload',input],env:{ABP_AUTO_CONFIG:config}},
@@ -98,13 +98,16 @@ async function scenario(name, supplied) {
         },
         get:async(url,options)=>{
           assert.equal(options.useCache,false);const row=objects.get(url);
-          return row?{statusCode:200,blob:{etag:row.etag,size:row.data.length},stream:{async *[Symbol.asyncIterator](){yield row.data;}}}:null;
+          if(!row)return null;
+          const weak=url===feedUrl&&(name==='weak_etag'||options.headers?.['accept-encoding']!=='identity');
+          return {statusCode:200,blob:{etag:weak?'W/'+row.etag:row.etag,size:row.data.length},stream:{async *[Symbol.asyncIterator](){yield row.data;}}};
         },
         del:async()=>assert.fail('No archive: no index can be deleted'),
         head:async url=>{if(!objects.has(url))throw new BlobNotFoundError();return {etag:objects.get(url).etag};},
         put:async(pathname,bytes,options)=>{
           const url=`https://${host}/${pathname}`;puts.push({url,options});
-          if(name==='cas'&&url===feedUrl){assert.equal(options.ifMatch,'old');throw Error('fixture CAS conflict');}
+          if(url===feedUrl&&objects.has(url))assert.equal(options.ifMatch,objects.get(url).etag);
+          if(name==='cas'&&url===feedUrl)throw Error('fixture CAS conflict');
           if(objects.has(url))assert.notEqual(options.allowOverwrite,false);
           objects.set(url,{data:Buffer.from(bytes),etag:String(puts.length)});return {url,etag:String(puts.length)};
         }},
@@ -131,7 +134,8 @@ async function scenario(name, supplied) {
       assert.equal(body.usage.feed_snapshot,undefined,'Do not recursively publish the local checkpoint');
       if(supplied?.output)await fs.writeFile(supplied.output,JSON.stringify({feed:objects.get(feedUrl).data.toString(),manifest:objects.get(body.items[0].url).data.toString()}));
     }else{
-      await assert.rejects(module.evaluate());assert.equal(lines.length,0);
+      const expected=name==='weak_etag'?/strong ETag/:name==='cas'?/fixture CAS conflict/:undefined;
+      await assert.rejects(module.evaluate(),expected);assert.equal(lines.length,0);
       if(['forged','paid','quota','budget','invalid_budget','byte_budget','metadata_headroom','bytes'].includes(name))assert.equal(puts.length,0);
       else if(!['cas','checkpoint_crash'].includes(name))assert.ok(puts.every(row=>row.url!==feedUrl),`${name}: failure must preserve the previous feed`);
       if(name==='checkpoint_crash'){
@@ -139,10 +143,10 @@ async function scenario(name, supplied) {
         assert.equal(JSON.parse(await fs.readFile(path.join(root,`usage-${new Date().toISOString().slice(0,7)}.json`),'utf8')).feed_snapshot,undefined);
       }
       if(name==='forged')assert.equal(requests,0);
-      if(name==='cas')assert.equal(objects.get(feedUrl).etag,'old');
+      if(['cas','weak_etag'].includes(name))assert.equal(objects.get(feedUrl).etag,'"old"');
     }
   }finally{await fs.rm(root,{recursive:true,force:true});}
 }
-for(const name of ['valid','forged','paid','quota','budget','invalid_budget','byte_budget','metadata_headroom','bytes','cas','stale_feed','checkpoint','stale_checkpoint','checkpoint_tamper','registry_forged','registry_hash','registry_duplicate','registry_overflow','recovery_budget','checkpoint_crash'])await scenario(name);
+for(const name of ['valid','forged','paid','quota','budget','invalid_budget','byte_budget','metadata_headroom','bytes','cas','weak_etag','stale_feed','checkpoint','stale_checkpoint','checkpoint_tamper','registry_forged','registry_hash','registry_duplicate','registry_overflow','recovery_budget','checkpoint_crash'])await scenario(name);
 if(process.argv[2])await scenario('valid',JSON.parse(await fs.readFile(process.argv[2],'utf8')));
 console.log('PASS: signed upload, immutable bytes, no-paid/budget gates and CAS conflict; provider I/O faked');

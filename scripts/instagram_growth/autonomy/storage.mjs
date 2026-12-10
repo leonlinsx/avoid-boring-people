@@ -133,7 +133,9 @@ const confirmation=await fetch(manifestUrl+'?v='+Date.now(),{redirect:'error',ca
 if(!confirmation.ok||sha(Buffer.from(await confirmation.arrayBuffer()))!==manifestHash)throw Error('Public manifest hash mismatch');
 const feedUrl=`https://${HOST}/instagram/reels/auto/feed.json`;
 async function origin(url,limit){
- const value=await get(url,{...auth,access:'public',useCache:false});
+ // The public CDN can return a weak ETag for compressed JSON. Read identity
+ // bytes so the same response can supply the strong validator used by CAS.
+ const value=await get(url,{...auth,access:'public',useCache:false,headers:{'accept-encoding':'identity'}});
  if(!value)return null;
  if(value.statusCode!==200||!value.blob.etag||value.blob.size>limit)throw Error('Invalid origin evidence');
  const chunks=[];let size=0;
@@ -172,6 +174,7 @@ if(!bootstrap){
 const legacy=authenticated(JSON.parse(bootstrap.bytes));
 if(legacy.artifact_type!=='abp_registry_bootstrap_v1'||legacy.account!=='avoidboringpeople'||!Array.isArray(legacy.items)||legacy.items.length>64)throw Error('Wrong immutable registry');
 const current=await origin(feedUrl,450000);
+if(current?.etag.startsWith('W/'))throw Error('Feed read lacks a strong ETag for conditional write');
 const old=current?authenticated(JSON.parse(current.bytes)):null,etag=current?.etag;
 if(old&&(old.artifact_type!=='abp_auto_feed_v1'||old.account!=='avoidboringpeople'||!Array.isArray(old.items)||old.items.length>64))throw Error('Wrong feed identity');
 const known=new Map();
