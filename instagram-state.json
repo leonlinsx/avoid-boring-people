@@ -258,6 +258,12 @@
       "captured_at": "2026-12-09T17:22:39.051220+00:00",
       "followers_count": 0,
       "media_count": 67
+    },
+    "20261210T070733Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-10T07:07:33.730929+00:00",
+      "followers_count": 0,
+      "media_count": 67
     }
   },
   "archive_head": {
@@ -3596,7 +3602,7 @@
     "followers_count": 0,
     "media_count": 62
   },
-  "last_measurement_at": "2026-12-09T17:22:38.631636+00:00",
+  "last_measurement_at": "2026-12-10T07:07:33.458062+00:00",
   "last_published_at": "2026-12-05T22:19:09.796934+00:00",
   "last_quota": {
     "limit": 50,
@@ -3712,7 +3718,7 @@
   },
   "measurement_health": {
     "attempted": 1,
-    "checked_at": "2026-12-09T17:22:38.631636+00:00",
+    "checked_at": "2026-12-10T07:07:33.458062+00:00",
     "failures": [],
     "new_snapshots": 1,
     "remaining_due": 0,
@@ -4768,6 +4774,36 @@
       },
       "published_at": "2026-12-03T04:59:06.367696+00:00",
       "window": "48h"
+    },
+    "abpa-63d43de3e53fe505a692d762-7d": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 170.14096121805554,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-12-10T07:07:33.828081+00:00",
+      "concept_id": "abpa-63d43de3e53fe505a692d762",
+      "media_id": "18036801545887998",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 950,
+        "likes": 0,
+        "reach": 43,
+        "reels_skip_rate": 97.8,
+        "saved": 0,
+        "shares": 0,
+        "views": 45
+      },
+      "published_at": "2026-12-03T04:59:06.367696+00:00",
+      "window": "7d"
     },
     "abpa-755fd763356b77e90d04dc2d-24h": {
       "account": "avoidboringpeople",
