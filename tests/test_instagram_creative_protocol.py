@@ -14,6 +14,17 @@ from tests.test_instagram_outlier_research import live_receipt
 NOW=datetime(2026,11,26,12,tzinfo=timezone.utc)
 
 
+@pytest.fixture
+def research_admission_clock(monkeypatch):
+    class FixtureDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return NOW.astimezone(tz)
+
+    monkeypatch.setattr(creative,'datetime',FixtureDateTime)
+    monkeypatch.setattr(a,'datetime',FixtureDateTime)
+
+
 def treatment(factor='hook',arm=1,evidence=None):
     return {'protocol':creative.PROTOCOL,'factor':factor,'arm':arm,'evidence':evidence}
 
@@ -111,7 +122,7 @@ def test_disabled_research_and_experiments_preserve_candidate_controls(monkeypat
     assert worker.candidates({'account':'avoidboringpeople'},[],experiments=False,research_cycle={'poison':'ignored'})==original
 
 
-def test_signed_fixture_is_reproducible_but_never_live_admissible(tmp_path,monkeypatch):
+def test_signed_fixture_is_reproducible_but_never_live_admissible(tmp_path,monkeypatch,research_admission_clock):
     fixture=research.fixture();receipt=fixture['receipts'][-1]
     facts=research.validate_receipt(receipt,now=NOW)
     assert facts['verified_relative_outlier'] and facts['relative_outlier_ratio']>=3
@@ -156,7 +167,7 @@ def test_source_first_hook_keeps_the_independent_audio_qualification_gate():
     with pytest.raises(policy.Quarantine,match='qualification'):a.qa_check(i,m,i['text'].replace('if you can','you can'))
 
 
-def test_live_research_fixture_transport_can_inform_only_owned_source_material(tmp_path,monkeypatch):
+def test_live_research_fixture_transport_can_inform_only_owned_source_material(tmp_path,monkeypatch,research_admission_clock):
     key=keys(tmp_path,monkeypatch);receipt=live_receipt(key)
     i=item('research',1,evidence=receipt)
     m=a.admit(i,metadata(i),i['text'],key)
