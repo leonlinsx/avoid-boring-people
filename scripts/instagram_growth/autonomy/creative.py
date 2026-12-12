@@ -102,6 +102,10 @@ def apply(item,value):
 
 def caption(item):
     source=item['source_url'];disclosure='AI-generated narration'+(' and fictional presenter.' if item['presenter'] else '. Original graphics.')
+    if item.get('template_parameters', {}).get('series'):
+        return (item['label'] + '\n\n' + item['scenes'][-1]['narration'] +
+                '\n\nInspired by Leon Lin’s essay at ' + source +
+                '\n\nAI-generated narration and script. Original motion graphics.')
     campaign=item['creative_trial']['owned_site_campaign']
     if campaign:source+='?'+urlencode({'utm_source':'instagram','utm_medium':'social','utm_campaign':campaign,'utm_content':item['concept_id']})
     if item['caption_strategy']=='source_question':lead=item['scenes'][0]['narration']

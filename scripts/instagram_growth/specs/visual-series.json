@@ -1,0 +1,458 @@
+{
+  "nonviolent": {
+    "source_file": "src/content/blog/2021_01_06_nonviolent/index.md",
+    "source_sha256": "ab385e3db1f9d407d011a7b1a1869b90ad552d52dff05dba828867b2b782c47d",
+    "paragraph": 2,
+    "layout": "exchange",
+    "arm": 1,
+    "subject": "text",
+    "narration": [
+      "Your angry text needs an edit.",
+      "Dinner was set for seven. It's almost eight. Your first text says, you never respect my time.",
+      "Try this instead. Dinner's cold, and I'm worried. Can you tell me when you'll be home?",
+      "Before you hit send, separate what happened from the story you told yourself."
+    ],
+    "labels": [
+      "You never respect my time",
+      "Dinner is cold",
+      "When are you home?"
+    ]
+  },
+  "procrastinate": {
+    "source_file": "src/content/blog/2019_02_05_procrastinate/index.md",
+    "source_sha256": "2afff221eb30ecefc6024021cc1be7111f01a2e08c748254a9bf804ca07cd584",
+    "paragraph": 2,
+    "layout": "fork",
+    "arm": 0,
+    "subject": "deadline",
+    "narration": [
+      "Why does a deadline feel freeing?",
+      "Imagine spending Saturday choosing between a dozen ideas for an essay. By dinner you still have a blank page.",
+      "Now the editor calls. She needs a story about your first job by morning. Suddenly you can start.",
+      "Try giving yourself a smaller decision before you give yourself more time."
+    ],
+    "labels": [
+      "Any topic",
+      "First job",
+      "First draft"
+    ]
+  },
+  "stories": {
+    "source_file": "src/content/blog/2020_07_01_stories/index.md",
+    "source_sha256": "cd3a6dfdd046ad8bf3ffeee09951340a981244376bf1701aa1a4af38ff2c2d04",
+    "paragraph": 9,
+    "layout": "trace",
+    "arm": 1,
+    "subject": "story",
+    "narration": [
+      "Draw your story before writing it.",
+      "Imagine a baker who finally gets a big order. Then the oven breaks. The cafe next door offers its kitchen.",
+      "Trace her luck across the page. Up, down, then up again. That's the shape of the story.",
+      "Try drawing the line for your own draft. Where does it turn?"
+    ],
+    "labels": [
+      "Big order",
+      "Broken oven",
+      "Borrowed kitchen"
+    ]
+  },
+  "process": {
+    "source_file": "src/content/blog/2020_08_26_process/index.md",
+    "source_sha256": "5d1b8612d374ae7cc64c096748e6eee64520039a86587267526efecf917459a7",
+    "paragraph": 14,
+    "layout": "sequence",
+    "arm": 0,
+    "subject": "step",
+    "narration": [
+      "Could your last step come first?",
+      "Imagine spending a week making a beautiful slide deck. Then your client says you answered the wrong question.",
+      "Move the meeting forward. Show a rough sketch before you build the slides.",
+      "Take a routine you repeat every week. Which expensive step could wait until after the feedback?"
+    ],
+    "labels": [
+      "Sketch",
+      "Ask",
+      "Build"
+    ]
+  },
+  "friends": {
+    "source_file": "src/content/blog/2019_08_18_friends/index.md",
+    "source_sha256": "927a41d27f036c8bdb9243f1c9cfacc1a96ee050e3ba65e65b8ed9c3c664a562",
+    "paragraph": 3,
+    "layout": "exchange",
+    "arm": 0,
+    "subject": "acquaintances",
+    "narration": [
+      "How do acquaintances become friends?",
+      "Imagine someone asks how the move went. You could say fine, or admit you still eat dinner alone most nights.",
+      "That little detail gives them a chance to share something real too. They might need more time.",
+      "Next time, offer one honest detail and leave room for their answer."
+    ],
+    "labels": [
+      "How was the move?",
+      "A little lonely.",
+      "Me too."
+    ]
+  },
+  "hoppin": {
+    "source_file": "src/content/blog/2019_11_10_hoppin/index.md",
+    "source_sha256": "e931eb2053ffb03653f33e0107361bd29eccdfaeadd9f5a2fad6856c64297096",
+    "paragraph": 3,
+    "layout": "fork",
+    "arm": 1,
+    "subject": "job",
+    "narration": [
+      "Try the job before switching careers.",
+      "Suppose you love the idea of running a bakery. You ask the owner what a typical morning looks like.",
+      "Now imagine standing beside her before sunrise, checking deliveries and fixing a broken mixer.",
+      "Before you commit, ask to shadow someone through the least glamorous part of their day."
+    ],
+    "labels": [
+      "Job title",
+      "Morning shift",
+      "Better question"
+    ]
+  },
+  "time": {
+    "source_file": "src/content/blog/2020_02_26_time/index.md",
+    "source_sha256": "1375179a4064a4563efda8610093a7120aaa7aaf6014da8486925a8829a940a4",
+    "paragraph": 15,
+    "layout": "trace",
+    "arm": 0,
+    "subject": "memory",
+    "narration": [
+      "Can you schedule a perfect memory?",
+      "Picture a family reunion. Dinner goes exactly to plan. Nobody mentions it again. Then everyone gets lost walking back.",
+      "Years later, the wrong turn is the story you still tell. The surprise needed time to happen.",
+      "Next time you plan a visit, leave an afternoon empty together."
+    ],
+    "labels": [
+      "Dinner",
+      "Lost together",
+      "Family legend"
+    ]
+  },
+  "algo": {
+    "source_file": "src/content/blog/2021_04_10_algo/index.md",
+    "source_sha256": "8d862c8a5a1107133c4c5ea0a2a80a0d41ad23b28d8d764cd9bae130552a882b",
+    "paragraph": 2,
+    "layout": "sequence",
+    "arm": 1,
+    "subject": "morning",
+    "narration": [
+      "Your morning already has an algorithm.",
+      "Imagine you wake up, open your inbox, then work on whatever arrived last. That's a rule for picking priorities.",
+      "Try another rule. Choose the task that matters before you open your messages.",
+      "Tomorrow morning, watch the first decision you make. Who actually picked it?"
+    ],
+    "labels": [
+      "Choose",
+      "Focus",
+      "Inbox"
+    ]
+  },
+  "no": {
+    "source_file": "src/content/blog/2020_02_12_no/index.md",
+    "source_sha256": "72931589cd8d53126553f8231f70fa7ca4c25614b1d09260165fd3b3dcbd72f9",
+    "paragraph": 7,
+    "layout": "exchange",
+    "arm": 1,
+    "subject": "host",
+    "narration": [
+      "Silence leaves your host guessing.",
+      "Picture a friend booking a table for Friday. You already know you can't make it, but saying no feels awkward.",
+      "While you wait, your friend is still counting your chair. A quick reply gives them a choice.",
+      "Try this. I can't do Friday, but I'd love an invite next time."
+    ],
+    "labels": [
+      "Dinner Friday?",
+      "Can't this week.",
+      "Ask me again!"
+    ]
+  },
+  "specialist": {
+    "source_file": "src/content/blog/2017_12_01_specialist/index.md",
+    "source_sha256": "2358c6f4b76b2c682a716280e7375f93a97e3cdd0afc4ece3a7501fe245134ad",
+    "paragraph": 7,
+    "layout": "fork",
+    "arm": 0,
+    "subject": "skill",
+    "narration": [
+      "Which skill belongs beside yours?",
+      "Imagine you're a designer surrounded by people who draw beautifully. Another drawing class is one option.",
+      "Another is learning to interview customers. Now you can find a frustrating problem and sketch a way through it.",
+      "Ask a colleague which skill would make your best work more useful."
+    ],
+    "labels": [
+      "Drawing",
+      "Interviewing",
+      "Product design"
+    ]
+  },
+  "turtle": {
+    "source_file": "src/content/blog/2020_07_15_turtle/index.md",
+    "source_sha256": "350a3fc3117a588d40ffda1e362a4272b665ee57cf4be889be526c4129f66586",
+    "paragraph": 23,
+    "layout": "trace",
+    "arm": 1,
+    "subject": "bet",
+    "narration": [
+      "A smart bet can look terrible.",
+      "Imagine a company testing several strange ideas. Most fail, but one becomes a hit. The company celebrates.",
+      "Now picture the manager whose only project failed. Her next review depends on that one result.",
+      "Before asking people to take risks, look at what happens to the people who lose."
+    ],
+    "labels": [
+      "Big idea",
+      "Failed test",
+      "Who pays?"
+    ]
+  },
+  "art_history": {
+    "source_file": "src/content/blog/2021_05_02_art_history/index.md",
+    "source_sha256": "3078cfac7c00af2b241532eef1a69f437a7ecec8fa2ad16c11679c8fd9f25118",
+    "paragraph": 1,
+    "layout": "sequence",
+    "arm": 0,
+    "subject": "painting",
+    "narration": [
+      "What did you miss in the painting?",
+      "Pick a painting you love. Look at it for a minute, turn away, and sketch the shapes from memory.",
+      "Now look back. Maybe the shadow you missed is the very thing that gives the room depth.",
+      "Try this in a museum. Let the gap in your sketch guide your second look."
+    ],
+    "labels": [
+      "Look",
+      "Sketch",
+      "Compare"
+    ]
+  },
+  "feedback": {
+    "source_file": "src/content/blog/2020_01_11_feedback/index.md",
+    "source_sha256": "91a9d0e512c9f37a9acd1d22cda31f4585a8b9402f6c1ab8e2bc778a615941e2",
+    "paragraph": 2,
+    "layout": "exchange",
+    "arm": 0,
+    "subject": "grade",
+    "narration": [
+      "Did you ask for a grade?",
+      "Imagine sending a rough draft to a friend. They reply, it's great. You're still staring at a paragraph that feels wrong.",
+      "You wanted help improving it. They thought you needed encouragement. Try making the request smaller.",
+      "Send the draft again with one question. Where did you first lose interest?"
+    ],
+    "labels": [
+      "Thoughts?",
+      "Looks great!",
+      "Where did I lose you?"
+    ]
+  },
+  "gatekeep": {
+    "source_file": "src/content/blog/2020_10_28_gatekeep/index.md",
+    "source_sha256": "a726c7c131fb27b670f7a03994bb2d6dc9f6d19bb210d87084183e4dabde1729",
+    "paragraph": 10,
+    "layout": "fork",
+    "arm": 1,
+    "subject": "club",
+    "narration": [
+      "Your club has an invisible filter.",
+      "Imagine a running group that only admits people who own expensive shoes. Who does that rule keep out?",
+      "Now imagine a rule about matching the pace of the group. That changes who can safely run together.",
+      "When you set a rule, ask whose problem it actually solves."
+    ],
+    "labels": [
+      "Price tag",
+      "Running pace",
+      "Who fits?"
+    ]
+  },
+  "microwave": {
+    "source_file": "src/content/blog/2019_05_04_microwave/index.md",
+    "source_sha256": "364081a92d36cc7d69490b5570cbb41978d053c7c901f585236456f98431e60f",
+    "paragraph": 5,
+    "layout": "trace",
+    "arm": 0,
+    "subject": "story",
+    "narration": [
+      "Would you believe the simpler story?",
+      "Imagine someone typing the same digit three times on a microwave. You decide they're obsessed with saving time.",
+      "Then you discover the other buttons are broken. The observation stayed the same. Your explanation fell apart.",
+      "Before retelling a brilliant story, ask what else could explain the detail."
+    ],
+    "labels": [
+      "A shortcut",
+      "Broken keys",
+      "New explanation"
+    ]
+  },
+  "premortem": {
+    "source_file": "src/content/blog/2019_11_23_premortem/index.md",
+    "source_sha256": "7bc7593741c98b86ef78ac07b7086bf773091fef32f653890ee0c81252a43255",
+    "paragraph": 14,
+    "layout": "sequence",
+    "arm": 1,
+    "subject": "objection",
+    "narration": [
+      "Let the quietest objection surface.",
+      "Before a project kicks off, imagine it already failed. Ask everyone to write down a possible reason in silence.",
+      "Now go around the room. Give each person a turn before anyone gets a second one.",
+      "Look for the risk that only one person noticed. What would catch it early?"
+    ],
+    "labels": [
+      "Imagine",
+      "Write",
+      "Take turns"
+    ]
+  },
+  "secret": {
+    "source_file": "src/content/blog/2019_10_12_secret/index.md",
+    "source_sha256": "d64c0ba7070818e68be344fcb4146ce72540f99fe2925d4395f37835e4902c3c",
+    "paragraph": 1,
+    "layout": "exchange",
+    "arm": 1,
+    "subject": "beginners",
+    "narration": [
+      "Experts forget what beginners can't see.",
+      "Imagine starting a job and hearing everyone say the Friday meeting is optional. Then you notice every decision happens there.",
+      "Your teammates know the unwritten rule so well they never thought to mention it.",
+      "When you join a team, ask this. What did you learn here the hard way?"
+    ],
+    "labels": [
+      "Is it optional?",
+      "Technically.",
+      "Decisions happen there."
+    ]
+  },
+  "aphantasia": {
+    "source_file": "src/content/blog/2019_07_31_aphantasia/index.md",
+    "source_sha256": "46af63da13e0dba01078f968716877228b1cad631c49a3a95eb86d0eff4a3f2f",
+    "paragraph": 2,
+    "layout": "fork",
+    "arm": 0,
+    "subject": "apple",
+    "narration": [
+      "What does your apple look like?",
+      "Close your eyes and imagine a red apple. Can you see a shine on the skin, or do you just know it's red?",
+      "Someone beside you might have a completely different experience of the same instruction.",
+      "Ask a friend to describe what happens when they picture an apple. Compare the details."
+    ],
+    "labels": [
+      "A vivid image",
+      "An idea",
+      "Same apple?"
+    ]
+  },
+  "write": {
+    "source_file": "src/content/blog/2019_03_10_write/index.md",
+    "source_sha256": "952d829bddc8071371c4f34e7314a10b06a59a6ddcad8deac2494e093973cb0d",
+    "paragraph": 4,
+    "layout": "trace",
+    "arm": 1,
+    "subject": "readers",
+    "narration": [
+      "Readers can leave mid sentence.",
+      "Imagine your opening promises a mystery. Then you spend three paragraphs introducing everyone in the room.",
+      "Your reader came for the mystery. By the time you get back to it, they may have left.",
+      "Try cutting straight to the odd detail. Which names does the reader actually need?"
+    ],
+    "labels": [
+      "A mystery",
+      "A long detour",
+      "The clue"
+    ]
+  },
+  "why": {
+    "source_file": "src/content/blog/2019_02_18_why/index.md",
+    "source_sha256": "b1e6bb8858e2a5ce6a0f09b06faba7ed0581ac49c85db53079bf83c5d651db7b",
+    "paragraph": 1,
+    "layout": "sequence",
+    "arm": 0,
+    "subject": "belief",
+    "narration": [
+      "Where did that belief come from?",
+      "Pick an opinion you're proud of. Can you remember the first person who made it sound convincing?",
+      "Now imagine meeting someone equally persuasive who believed the opposite. Would you have checked either claim?",
+      "Write down the best evidence you have. See how much survives without the speaker's name."
+    ],
+    "labels": [
+      "Recall",
+      "Reverse",
+      "Check"
+    ]
+  },
+  "community": {
+    "source_file": "src/content/blog/2021_04_17_community/index.md",
+    "source_sha256": "7356e48288f6eb360f178949d0b74c6d8243948576cac875a78442f6d5a2028a",
+    "paragraph": 5,
+    "layout": "exchange",
+    "arm": 0,
+    "subject": "customer",
+    "narration": [
+      "Who welcomes the next customer?",
+      "Imagine posting a question in a product forum. Before the company replies, another customer shows you exactly what worked for them.",
+      "A week later, someone gets stuck in the same place. This time you have the answer.",
+      "Look at your community. Who helps when the founder goes offline?"
+    ],
+    "labels": [
+      "I'm stuck.",
+      "Try my shortcut.",
+      "I'll pass it on."
+    ]
+  },
+  "picasso": {
+    "source_file": "src/content/blog/2020_04_08_picasso/index.md",
+    "source_sha256": "c701ec5ca4a5309a99bb965fbc74753c5d2a7ccbd07eb941149d66b3143ddded",
+    "paragraph": 27,
+    "layout": "fork",
+    "arm": 1,
+    "subject": "portrait",
+    "narration": [
+      "A portrait can show two viewpoints.",
+      "Look at a mug from the side. The handle curves out, but the opening looks almost flat.",
+      "Now look down from above. The opening becomes a circle. Imagine drawing both views on the same page.",
+      "Try that trick with a face. Which details would each angle let you keep?"
+    ],
+    "labels": [
+      "Side view",
+      "From above",
+      "Both at once"
+    ]
+  },
+  "minmax": {
+    "source_file": "src/content/blog/2021_02_07_minmax/index.md",
+    "source_sha256": "eaaae758f179b4c72f96267a78f14ed2e71b73716254c1628d075d11a4f7c385",
+    "paragraph": 8,
+    "layout": "trace",
+    "arm": 0,
+    "subject": "practice",
+    "narration": [
+      "Where is practice worth another hour?",
+      "Imagine a cook who already chops onions quickly but keeps burning the sauce. Faster chopping might barely change dinner.",
+      "One hour spent learning to control the heat could change the whole meal.",
+      "Before your next practice session, ask which small improvement would make the biggest difference to the result."
+    ],
+    "labels": [
+      "Fast chopping",
+      "Burnt sauce",
+      "Steady heat"
+    ]
+  },
+  "zipf": {
+    "source_file": "src/content/blog/2020_06_24_zipf/index.md",
+    "source_sha256": "973192c22790935d832c5e18991ced9ee6c8da9f91d41215baf5d37cb9c8863a",
+    "paragraph": 30,
+    "layout": "sequence",
+    "arm": 1,
+    "subject": "paragraph",
+    "narration": [
+      "A paragraph hides a pattern.",
+      "Take a page from your favorite novel. Count how often each word appears, then sort the words from most common to rarest.",
+      "A few ordinary words can dominate the page, while many others appear just once.",
+      "Try the same exercise on a different book. Compare the shape of the lists."
+    ],
+    "labels": [
+      "Count",
+      "Sort",
+      "Compare"
+    ]
+  }
+}

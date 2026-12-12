@@ -11,7 +11,7 @@ from scripts.instagram_growth.autonomy import policy
 
 PUBLIC_KEY = Path(__file__).with_name('public-key.pem')
 HOST = 'kveensoemz2j3t8d.public.blob.vercel-storage.com'
-RUNTIME_FILES = ('autonomy/policy.py','autonomy/admission.py','autonomy/creative.py','autonomy/renewal.py','autonomy/research.py','autonomy/research-fixture-public.pem','factory/render.py','factory/source_typography.py','factory/audio.py','factory/transcribe.py','factory/gpu_guard.py','factory/run.py','factory/verify.py','factory/presenter.py','specs/standalone-v3.json')
+RUNTIME_FILES = ('autonomy/series.py','specs/visual-series.json','autonomy/policy.py','autonomy/admission.py','autonomy/creative.py','autonomy/renewal.py','autonomy/research.py','autonomy/research-fixture-public.pem','factory/render.py','factory/source_typography.py','factory/audio.py','factory/transcribe.py','factory/gpu_guard.py','factory/run.py','factory/verify.py','factory/presenter.py','specs/standalone-v3.json')
 # Frozen protected-main V1 releases, still reconstructed without creative fields.
 LEGACY_POLICY_DIGEST='f8956d04b7646b748acf01d36fb51b4aee23be29ba051c571f26f475566a85dd'
 LEGACY_RUNTIME_DIGEST='46d3f4fae1c219e6f42e3a2b5b9318f6518deca7068bd8908bca29e7c0ed21a6'
@@ -99,7 +99,10 @@ def qa_check(item, meta, independent_asr):
     if error>.12:raise policy.Quarantine('independent_asr_mismatch')
     for qualifier in ('not','cannot','unless','if','may','might','could'):
         if b.count(qualifier)<a.count(qualifier):raise policy.Quarantine('independent_asr_qualification_missing')
-    if item.get('visual') == 'writing':
+    series = item.get('template_parameters', {}).get('series')
+    if series and float(verification['duration']) > 25:
+        raise policy.Quarantine('series_too_long')
+    if series or item.get('visual') == 'writing':
         words = meta['captions']['words']
         opening = item['scenes'][0]['narration'].split()
         if (meta.get('concept') != item or error or len(words) < len(opening)
@@ -206,7 +209,11 @@ def verify_manifest(item):
     prior_research = (admission.get('policy_digest') == EDITORIAL002_POLICY_DIGEST
                       and admission.get('runtime_digest') == '80be8a2b28d1bb5d1e15007685109cd0e4eacf793a7fe292bdf7c5cf62536733'
                       and treatment.get('factor') != 'writing_hook')
-    compatible=compatible or prior_editorial or prior_research
+    prior_writing = (admission.get('policy_digest') == '46cf724bc5b501fbe1b8a84b8adf55c877c64d065a6ea04655d61b40617bbf58'
+                     and admission.get('runtime_digest') == '0ec4728c1d8f6c5151b1c8c31a4d855bef4e18cb0f9430c064b63e789cec4bfb')
+    compatible = (compatible or prior_editorial or prior_research or prior_writing) and treatment.get('factor') != 'visual_hook'
+    if item.get('ai_generated') is not True:
+        raise policy.Quarantine('missing_ai_disclosure')
     if not compatible and admission['runtime_digest']!=runtime_digest():raise policy.Quarantine('stale_or_changed_auto_policy')
     if any(admission[k]!=v for k,v in evidence.items() if not (compatible and k=='policy_digest')):raise policy.Quarantine('stale_or_changed_auto_policy')
     for field in ('concept_id','claim_id','pair_id','pair_role','source_file','source_sha256','source_anchor','source_url','voice'):
