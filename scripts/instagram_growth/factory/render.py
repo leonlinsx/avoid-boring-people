@@ -144,6 +144,83 @@ def caption_groups(words,maximum=5):
   if w['word'].endswith(('.', '?', '!')):groups.append(buf);buf=[]
  if buf:groups.append(buf)
  return groups
+def illustration(d,item,stage,elapsed,t):
+    layout=item['visual']
+    bg,accent,ink={
+        'exchange':('#16162a','#b6a4ff','#282745'),
+        'fork':('#092d31','#ffcc72','#19454a'),
+        'trace':('#271829','#ff976c','#4a2839'),
+        'sequence':('#11243c','#6ee4d1','#1e3c5d'),
+    }[layout]
+    d.rectangle((0,0,W,H),fill=bg)
+    text(d,'AVOID BORING PEOPLE',110,290,26,accent)
+    text(d,'AI VOICE',760,290,26,MUTED)
+    wrap(d,item['label'],110,375,85,w=775)
+    labels=item['graphic_labels']
+    # Seed the first object on frame zero. Reveal the example before its resolution.
+    beat=max(0,stage-1)
+    z=ease((elapsed if beat else t)*1.6)
+    for i,label in enumerate(labels):
+        active=i==beat
+        color=accent if active else WHITE
+        y=684+i*177
+        if layout=='exchange':
+            if i>beat:break
+            size=min(54,int(630/font(54).getlength(label)*54))
+            width=int(font(size).getlength(label))+74
+            left=110 if i!=1 else 888-width
+            y+=int(36*(1-z)) if active else 0
+            fill=accent if active else ink
+            d.rounded_rectangle((left,y,left+width,y+118),38,fill)
+            x=left+width-5 if i==1 else left+5
+            d.polygon([(x,y+80),(x,y+131),(x+(-60 if i==1 else 60),y+108)],fill)
+            text(d,label,left+37,y+57-size/2,size,bg if active else WHITE)
+            if active and i<2:
+                for k in range(3):
+                    x=(764 if i==0 else 130)+34*k
+                    h=y+195+7*math.sin(5*t-k)
+                    d.ellipse((x,h,x+16,h+16),accent)
+        elif layout=='fork':
+            if i==0:
+                for x in (280,716):
+                    d.line([(498,655),(x,775),(x,920),(498,1040)],ink,14)
+            x,h=[(280,775),(716,775),(498,1040)][i]
+            if i>beat:continue
+            d.line([(498,655),(x,h)] if i<2 else [(280,920),(498,1040),(716,920)],color,9)
+            if active:
+                radius=32+int(6*math.sin(4*t))
+                d.ellipse((x-radius,h-radius,x+radius,h+radius),outline=accent,width=3)
+            d.ellipse((x-22,h-22,x+22,h+22),color)
+            size=min(47,int(358/font(47).getlength(label)*47))
+            w=font(size).getlength(label)/2
+            d.rectangle((x-w-7,h+39,x+w+7,h+110),bg)
+            text(d,label,x,h+48,size,color,center=True)
+        elif layout=='trace':
+            for h in range(710,1170,110):
+                d.line((110,h,888,h),ink,3)
+            break
+        else:
+            x=120+72*i
+            if i>beat:continue
+            if i:
+                d.line([(x-16,y-65),(x-16,y-25),(x+48,y-25),(x+48,y)],ink,8)
+            d.rounded_rectangle((x,y,x+110,y+110),22,color)
+            text(d,str(i+1),x+55,y+23,58,bg,center=True)
+            text(d,label,x+148,y+19,59,color)
+            d.line((x+148,y+103,x+148+int((z if active else 1)*font(59).getlength(label)),y+103),color,5)
+    if layout=='trace':
+        points=[(114,966),(278,782),(486,1078),(732,782)]
+        for i in range(beat+1):
+            x,y=points[i+1]
+            a,b=points[i]
+            k=.35+.65*z if i==beat else 1
+            u,v=a+(x-a)*k,b+(y-b)*k
+            d.line((a,b,u,v),accent,13)
+            d.ellipse((u-19,v-19,u+19,v+19),WHITE)
+            size=min(43,int(316/font(43).getlength(labels[i])*43))
+            text(d,labels[i],x,y+(41 if i==1 else -94),size,WHITE,center=True)
+
+
 def render(item,preview=False):
  bounds[:]=[1080,1920,0,0]; name=item['concept_id'];audio=json.loads((O/'audio'/f'{name}.json').read_text());align=json.loads((O/'audio'/f'{name}-REVIEW_ONLY.alignment.json').read_text());dur=audio['duration'];starts=[0]+align['scene_starts'][1:];groups=caption_groups(align['words'],item.get('caption_words',5));frames=[]
  source_type=None
@@ -178,17 +255,24 @@ def render(item,preview=False):
     alpha=int(210*max(0,(740-y)/740)+200*max(0,min(1,(y-1030)/380)))
     od.line((0,y,W,y),fill=(4,12,16,min(235,alpha)))
    im=Image.alpha_composite(im.convert('RGBA'),overlay).convert('RGB');d=ImageDraw.Draw(im)
-  text(d,'AVOID BORING PEOPLE',110,285,28,GREEN)
-  text(d,'AI VOICE'+(' · FICTIONAL PRESENTER' if item['presenter'] else ''),110,330,30,MUTED)
-  if item.get('source_date'):text(d,'SOURCE ESSAY · '+item['source_date'],110,375,22,MUTED)
-  wrap(d,item['scenes'][stage]['headline'],110,410,64)
-  if show_presenter:
-   wrap(d,item['scenes'][stage]['detail'],110,1080,54,c=GREEN)
+  series=item.get('template_parameters',{}).get('series')
+  if series:
+   # Resolve each drawing against the actual spoken example, before the final prompt.
+   cues=[0,starts[1]+(starts[2]-starts[1])*.56,starts[2]+(starts[3]-starts[2])*.48]
+   step=max(i for i,cue in enumerate(cues) if t>=cue)
+   illustration(d,item,step+1,t-cues[step],t)
   else:
-   wrap(d,item['scenes'][stage]['detail'],110,570,32,c=GREEN)
-   if source_type:
-    source_typography.draw(sys.modules[__name__],d,source_type,t)
-   else:diagram(d,item,stage,elapsed,t)
+   text(d,'AVOID BORING PEOPLE',110,285,28,GREEN)
+   text(d,'AI VOICE'+(' · FICTIONAL PRESENTER' if item['presenter'] else ''),110,330,30,MUTED)
+   if item.get('source_date'):text(d,'SOURCE ESSAY · '+item['source_date'],110,375,22,MUTED)
+   wrap(d,item['scenes'][stage]['headline'],110,410,64)
+   if show_presenter:
+    wrap(d,item['scenes'][stage]['detail'],110,1080,54,c=GREEN)
+   else:
+    wrap(d,item['scenes'][stage]['detail'],110,570,32,c=GREEN)
+    if source_type:
+     source_typography.draw(sys.modules[__name__],d,source_type,t)
+    else:diagram(d,item,stage,elapsed,t)
   cg=next((g for g in groups if g[0]['start']<=t<g[-1]['end']+.06),None)
   if cg:
    # Waveform-aligned phrase captions, with actual active word highlighted.
@@ -199,7 +283,7 @@ def render(item,preview=False):
     active=word['start']<=t<=word['end']
     text(d,word['word'],x,y,49,GREEN if active else WHITE)
     x+=width+d.textlength(' ',font=font(49))
-  text(d,'LEONLINS.COM / '+name.upper(),110,1430,20,MUTED)
+  text(d,'LEONLINS.COM' if series else 'LEONLINS.COM / '+name.upper(),110,1430,20,MUTED)
   d.rounded_rectangle((110,1510,900,1516),radius=3,fill=PANEL)
   d.rounded_rectangle((110,1510,110+max(3,int(790*t/dur)),1516),radius=3,fill=GREEN)
   return im

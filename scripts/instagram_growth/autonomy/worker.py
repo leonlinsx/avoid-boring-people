@@ -202,6 +202,31 @@ def writing_plan(state, previous, rejected, now):
     return [], quarantine, slots
 
 
+def series_plan(state, previous, rejected, now):
+    from . import series
+    plan, quarantine, slots = writing_plan(state, previous, rejected, now)
+    seen = {m['concept_id'] for m in previous}
+    pending = [m for m in previous if m.get('creative_trial', {}).get('factor') in ('writing_hook', 'visual_hook')
+               and m['concept_id'] not in state.get('receipts', {})]
+    if len(pending) >= 3:
+        return [], quarantine, slots
+    if plan:
+        return plan, quarantine, slots
+    for slug in series.BRIEFS:
+        try:
+            item = series.build(slug)
+            if item['concept_id'] in seen or item['concept_id'] in rejected:
+                continue
+            renewal.planning_spacing(item, previous, state, now=now)
+            draft = {**item, 'script': item, 'video_sha256': 'unrendered-' + item['concept_id']}
+            promotion.duplicate(draft, previous)
+            renewal.exposure(draft, previous, state, now=now)
+            return [item], quarantine, slots
+        except policy.Quarantine as error:
+            quarantine.append({'candidate': slug, 'reason': str(error)})
+    return [], quarantine, slots
+
+
 def renewable_candidates(state,previous,*,now=None,rejected=(),claim_ids=None,research_cycle=None):
     now=now or datetime.now(timezone.utc)
     records,quarantined=policy.discover();slots=allocation.plan(40,state,now=now)
@@ -354,7 +379,8 @@ def main():
         inventory_demand=needed
         rejected=failed_concepts(root)
         if config.get('writing_experiment') is True and experimental and graphics and not args.creative_shadow:
-            plan, quarantined, slots = writing_plan(state, list(prior.values()), rejected, datetime.now(timezone.utc))
+            planner = series_plan if config.get('visual_series') is True else writing_plan
+            plan, quarantined, slots = planner(state, list(prior.values()), rejected, datetime.now(timezone.utc))
         else:
             plan,quarantined,slots=candidates(state,list(prior.values()),experiments=True,research_cycle=cycle,shadow=args.creative_shadow,graphics_only=graphics,rejected=rejected) if experimental else candidates(state,list(prior.values()))
         rejected_pairs={x['pair_id'] for x in plan if x['concept_id'] in rejected}
@@ -457,7 +483,10 @@ def main():
         heartbeat=json.loads((root/'heartbeat.json').read_text()) if (root/'heartbeat.json').exists() else None
         refresh_due=not heartbeat or (datetime.now(timezone.utc)-datetime.fromisoformat(heartbeat['at'])).total_seconds()>=86400
         local=sorted(path for path in (root/'admitted').glob('*.json') if (root/'uploads'/path.name).is_file())
-        if not args.dry_run and local and (admitted or recovered or failures or refresh_due):
+        # finish_upload has just refreshed the signed feed. A second immediate
+        # CAS can observe a stale CDN ETag and incorrectly fail a successful run.
+        uploaded = bool(admitted or recovered)
+        if not args.dry_run and local and (failures or refresh_due or (uploaded and not config.get('visual_series'))):
             m=admission.verify_manifest(json.loads(local[-1].read_text()))
             video=root/'heartbeat.mp4';video.write_bytes(promotion.fetch(m['video_url'],policy.POLICY['max_bytes']))
             request=run/'heartbeat.json';write(request,upload_request(m,video,factory))

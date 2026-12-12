@@ -145,3 +145,34 @@ media checks, current typography eligibility, deferred research routing and
 operational blockers. Protected-main V2 vectors reconstruct unchanged; the 21 actual signed V1
 inventory records still verify. Historical digest pairs cannot authorize the
 new spoken task or new source topic. No production render reservation was reset for verification.
+
+## December 2026 visual series
+
+For @avoidboringpeople only, enable local `visual_series: true` alongside
+`writing_experiment: true` in graphics mode. Keep hosted
+`ABP_WRITING_EXPERIMENT=true` to limit publication to the writing pair and
+these signed illustrations. The seven editorial holds remain in force.
+Turning off the local series setting stops replenishment. It does not withdraw
+already hosted items. Use the existing hosted publishing switch to stop posts.
+
+The 24 AI-written examples in `specs/visual-series.json` use different owned
+essays. Each file hash fixes the source paragraph index. No outside imagery,
+quotes, presenter or article photos enter the render. The GPU generates voice,
+alignment and independent transcription. Code draws the animation. Require
+15–25 seconds, the opening finished within three seconds, exact normalized
+transcription, a signed AI flag, visible voice credit and caption disclosure.
+Check the published receipt's `verified_media.is_ai_generated` separately.
+
+The existing six-hour timer can supply one new item per run with at most three
+of these experiments pending. The writing control retains priority when due.
+The limits remain three releases per rolling 24 hours, at least three hours
+apart, and 21 render reservations per ISO week including failures. Busy GPU,
+holds, lack of supply and quality checks can reduce actual cadence.
+
+Read the existing weekly episode report by layout. Each dialogue, branching
+choice, story arc and step sequence tests three question openings against
+three direct openings. Compare timely 24-hour skip rates first, then reach,
+shares and saves at equal ages. Inspect account follower change separately.
+Different essays, time slots and layout-specific topics confound comparisons.
+Close after 14 days from first publication even with missing evidence. At
+exhaustion review the evidence before authoring another set. Never replay.

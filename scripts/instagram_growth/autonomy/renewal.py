@@ -50,6 +50,13 @@ def script(item):
 def config(value):
     if set(value) != {'protocol', 'factor', 'arm', 'evidence', 'control'}:
         raise policy.Quarantine('renewal_protocol_fields')
+    if value['factor'] == 'visual_hook':
+        from .series import TOPICS, control
+        if (value['protocol'] != PROTOCOL or type(value['arm']) is not int
+                or value['arm'] not in (0, 1) or value['evidence'] is not None
+                or value['control'] not in [control(layout) for layout in TOPICS]):
+            raise policy.Quarantine('invalid_visual_series')
+        return value
     if value['factor'] == 'writing_hook':
         if (value['protocol'] != PROTOCOL or value['control'] != WRITING_CONTROL
                 or type(value['arm']) is not int or value['arm'] not in (0, 1)
@@ -91,8 +98,8 @@ def research_facts(value):
 
 def specification(value):
     value = config(value)
-    if value['factor'] == 'writing_hook':
-        return {**WRITING_CONTROL, 'structure': 'claim' if value['arm'] else 'question'}
+    if value['factor'] in ('writing_hook', 'visual_hook'):
+        return {**value['control'], 'structure': 'claim' if value['arm'] else 'question'}
     if value['factor'] == 'reflection':
         return {**value['control'], **({'application': 'condition_check'} if value['arm'] else {})}
     if value['factor'] == 'research':
@@ -170,6 +177,8 @@ def writing_example(item, arm):
 def apply(item, value):
     from scripts.instagram_growth.autonomy import creative
     spec = specification(value)
+    if value['factor'] == 'visual_hook':
+        raise policy.Quarantine('visual_hook_requires_fixed_brief')
     if item['presenter'] or item.get('reference_index') is not None:
         raise policy.Quarantine('renewal_owned_graphics_only')
     # Freeze all secondary production variables. Identity cannot authorize an
@@ -205,6 +214,12 @@ def apply(item, value):
     writing = value['factor'] == 'writing_hook'
     if writing:
         writing_example(item, value['arm'])
+    return finalize(item, value)
+
+
+def finalize(item, value):
+    spec = specification(value)
+    writing = value['factor'] in ('writing_hook', 'visual_hook')
     eid = episode(item['topic'], value)
     h = policy.sha({'protocol': PROTOCOL, 'specification': spec, 'voice': item['voice'], 'caption_words': 5,
                     'caption_strategy': item['caption_strategy']})
@@ -214,7 +229,8 @@ def apply(item, value):
                 presentation_signature=spec, pair_id=pair, concept_id='abpa-' + policy.sha({'pair': pair, 'presenter': False})[:24])
     item['creative_trial'] = {**item['creative_trial'], 'protocol': PROTOCOL, 'factor': value['factor'],
                              'arm': 'treatment' if value['arm'] else 'control', 'episode_id': eid,
-                             'hypothesis': ('For essay writers, opening with the exercise improves early retention over a question.'
+                             'hypothesis': ('Within this layout, a direct opening reduces skips compared with a question.'
+                                            if value['factor'] == 'visual_hook' else 'For essay writers, opening with the exercise improves early retention over a question.'
                                             if writing else HYPOTHESES[value['factor']].format(**{k:v.replace('_',' ') for k,v in value['control'].items()})),
                              'primary_variable': 'opening' if writing else PRIMARY_FIELDS[value['factor']],
                              'control': value['control'], 'specification': spec, 'unit': 'distinct_owned_claim_graphics_only',
@@ -295,10 +311,12 @@ def options(record, previous, state, *, now=None, research_cycle=None):
 
 
 def writing_window(item, previous, state, now):
-    if script(item).get('creative_trial', {}).get('factor') != 'writing_hook':
+    trial = script(item).get('creative_trial', {})
+    if trial.get('factor') not in ('writing_hook', 'visual_hook'):
         return
     for member in previous:
-        if script(member).get('creative_trial', {}).get('factor') != 'writing_hook':
+        other = script(member).get('creative_trial', {})
+        if other.get('factor') != trial['factor'] or other.get('episode_id') != trial.get('episode_id'):
             continue
         receipt = state.get('receipts', {}).get(member['concept_id'], {})
         if receipt.get('status') == 'published' and now - instant(receipt['published_at']) >= STOP_AFTER:

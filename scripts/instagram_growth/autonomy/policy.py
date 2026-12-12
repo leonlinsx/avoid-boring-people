@@ -149,17 +149,21 @@ def compile_script(record, *, hook=0, voice='af_heart', presenter=False, visual=
 
 
 def verify_script(item):
-    rebuilt=compile_reference(**item['template_parameters']) if item.get('reference_index') is not None else compile_script(item,**item['template_parameters'])
+    series = item['template_parameters'].get('series')
+    if series:
+        from .series import build
+        rebuilt = build(series)
+    else:
+        rebuilt=compile_reference(**item['template_parameters']) if item.get('reference_index') is not None else compile_script(item,**item['template_parameters'])
     if set(item)!=set(rebuilt):raise Quarantine('unbound_content_fields')
     for key in rebuilt:
         if item.get(key)!=rebuilt.get(key):raise Quarantine('unbound_or_generated_content:'+key)
     treatment=item['template_parameters'].get('creative',{})
     from scripts.instagram_growth.autonomy import renewal
     is_compact=renewal.compact(treatment) if treatment.get('protocol')==renewal.PROTOCOL else (treatment.get('factor')=='compression' and treatment.get('arm')==1) or (treatment.get('factor')=='typography' and len(item['source_sentences'])==1)
-    writing = treatment.get('factor') == 'writing_hook'
+    writing = treatment.get('factor') == 'writing_hook' or bool(series)
     if writing:
-        # Only the two reconstructed illustrations are permitted. Their wording
-        # is bound above and the example is explicitly framed as hypothetical.
+        # Only exact, versioned illustrations may use this exception.
         factual = item['text']
     elif is_compact:
         prefix=f"Leon Lin writes on {item['topic']}: "
@@ -170,7 +174,7 @@ def verify_script(item):
     if not writing and item.get('reference_index') is None and factual!=clean(item['source_anchor']):raise Quarantine('source_qualification_lost')
     standalone(item)
     return {'policy_version':VERSION,'policy_digest':policy_digest(),'claim_id':item['claim_id'],
-            'source_fidelity':'FIXED_WRITING_ILLUSTRATION' if writing else 'VERSIONED_SOURCE_SUPPORTED_REFERENCE' if item.get('reference_index') is not None else 'EXACT_COMPLETE_PARAGRAPH',
+            'source_fidelity':'FIXED_ESSAY_ILLUSTRATION' if series else 'FIXED_WRITING_ILLUSTRATION' if writing else 'VERSIONED_SOURCE_SUPPORTED_REFERENCE' if item.get('reference_index') is not None else 'EXACT_COMPLETE_PARAGRAPH',
             'context':'HYPOTHETICAL_EXERCISE_WITH_CAPTION_CREDIT' if writing else 'EXPLICIT_TOPIC_AND_ATTRIBUTION',
             'rights':'OWNED_NONQUOTED_PROSE_ONLY','arithmetic':'NOT_APPLICABLE_NUMERIC_CLAIMS_EXCLUDED',
             'factual_text_sha256':sha(factual.encode()),'human_approval_required':False}

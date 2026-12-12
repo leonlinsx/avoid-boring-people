@@ -191,7 +191,7 @@ def publish_one(store, concept=None, *, is_pilot=False, auto_canary=False):
     auto=promotion.eligible(state,os.getenv('ABP_AUTO_MODE','off'),canary=auto_canary,legacy=scorecard.load_manifests(QUEUE_DIR))
     writing_only = os.getenv('ABP_WRITING_EXPERIMENT') == 'true' and not (auto_canary or is_pilot)
     if writing_only:
-        auto = [m for m in auto if m.get('creative_trial', {}).get('factor') == 'writing_hook']
+        auto = [m for m in auto if m.get('creative_trial', {}).get('factor') in ('writing_hook', 'visual_hook')]
     if auto_canary:
         if state.get('auto_canary_verified'):raise StateError('automatic canary already passed; never repeat it')
         # This ID is a fixed low-risk source-exact graphics treatment, not feed-selected code.
