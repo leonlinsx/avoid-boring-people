@@ -7583,7 +7583,7 @@
       "created_at": "2026-12-12T07:14:16.556581+00:00",
       "sha256": "462b0d45a4f590c717a591147730a455f38281917b364519ae3fb1cb85205b55",
       "source_url": "https://leonlins.com/writing/practice",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-c8cebf2b996c63ce88458c5f": {
