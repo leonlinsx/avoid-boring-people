@@ -147,6 +147,7 @@ def recover(root,key,budget,ledger,limit,graphics=False):
     completed=[];known=set();quarantined=failed_concepts(root)
     for pending in sorted((root/'runs').glob('*/*-upload.json')):
         m=json.loads(pending.read_text())['manifest'];known.add(m['concept_id'])
+        if m['concept_id'] in renewal.HELD_DRAFTS:continue
         if graphics and m['script']['presenter']:continue
         if len(completed)>=limit:continue
         if finish_upload(root,pending):completed.append(m['concept_id'])
@@ -157,6 +158,7 @@ def recover(root,key,budget,ledger,limit,graphics=False):
         for item in members:
             concept=item['concept_id']
             if graphics and item['presenter']:continue
+            if concept in renewal.HELD_DRAFTS:continue
             if concept in known or (root/'admitted'/f'{concept}.json').exists():continue
             if len(completed)>=limit or budget['attempted']>=40:return completed
             budget['attempted']+=1;write(ledger,budget)
@@ -172,6 +174,32 @@ def failed_concepts(root):
     return {row['concept_id'] for path in (root/'runs').glob('*/failures.json')
             for row in json.loads(path.read_text()) if row.get('error') in
             ('Quarantine','ValueError','KeyError','CalledProcessError','TimeoutExpired')}
+
+
+def writing_plan(state, previous, rejected, now):
+    """One diagram at a time, with the same pending, spacing and reuse checks."""
+    records, quarantine = policy.discover()
+    slots = allocation.plan(40, state, now=now)
+    record = next((r for r in records if r['claim_id'] == renewal.WRITING_CLAIM), None)
+    if record is None:
+        return [], quarantine, slots
+    try:
+        renewal.planning_spacing(record, previous, state, now=now)
+        for arm in (1, 0):
+            value = dict(protocol=renewal.PROTOCOL, factor='writing_hook', arm=arm,
+                         control=renewal.WRITING_CONTROL, evidence=None)
+            item = policy.compile_script(record, creative=value)
+            if item['concept_id'] in rejected:
+                raise policy.Quarantine('previous_QA_rejection')
+            if any(m['concept_id'] == item['concept_id'] for m in previous):
+                continue
+            draft = {**item, 'script': item, 'video_sha256': 'unrendered-' + item['concept_id']}
+            promotion.duplicate(draft, previous)
+            renewal.exposure(draft, previous, state, now=now)
+            return [item], quarantine, slots
+    except policy.Quarantine as error:
+        quarantine.append({'candidate': record['claim_id'], 'reason': str(error)})
+    return [], quarantine, slots
 
 
 def renewable_candidates(state,previous,*,now=None,rejected=(),claim_ids=None,research_cycle=None):
@@ -325,7 +353,10 @@ def main():
         needed=min(args.limit-len(recovered),max(0,21-inventory['approved_unpublished']))
         inventory_demand=needed
         rejected=failed_concepts(root)
-        plan,quarantined,slots=candidates(state,list(prior.values()),experiments=True,research_cycle=cycle,shadow=args.creative_shadow,graphics_only=graphics,rejected=rejected) if experimental else candidates(state,list(prior.values()))
+        if config.get('writing_experiment') is True and experimental and graphics and not args.creative_shadow:
+            plan, quarantined, slots = writing_plan(state, list(prior.values()), rejected, datetime.now(timezone.utc))
+        else:
+            plan,quarantined,slots=candidates(state,list(prior.values()),experiments=True,research_cycle=cycle,shadow=args.creative_shadow,graphics_only=graphics,rejected=rejected) if experimental else candidates(state,list(prior.values()))
         rejected_pairs={x['pair_id'] for x in plan if x['concept_id'] in rejected}
         plan=[x for x in plan if x['pair_id'] not in rejected_pairs]
         needed=min(needed,max(0,21-budget['rendered']),max(0,40-budget['attempted']))
@@ -377,6 +408,7 @@ def main():
             check_pause(root,config)
             if len(admitted)>=needed:break
             concept=item['concept_id']
+            if concept in renewal.HELD_DRAFTS:continue
             if concept in prior or item['pair_id'] in failed_pairs:continue
             if budget['attempted']>=40:break
             if time.monotonic()-start>5400:raise RuntimeError('factory wall-clock budget exhausted')

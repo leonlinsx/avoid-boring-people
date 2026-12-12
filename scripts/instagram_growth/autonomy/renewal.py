@@ -7,6 +7,16 @@ from datetime import datetime, timedelta, timezone
 from itertools import product
 from scripts.instagram_growth.autonomy import policy, research
 
+# Owner editorial hold, 2026-12-12. Keep signed evidence for deduplication
+# and reconciliation. These exact drafts cannot be promoted for publication.
+HELD_DRAFTS = frozenset({
+    'abpa-235a4dde387e71542cede217', 'abpa-8ff2f8234a8e87fe4f16cac1',
+    'abpa-ab6f0a346969817eeb72867a', 'abpa-dede15fa18cb35fb6e6d6206',
+    'abpa-7758b248c4c262a0d0c221b8', 'abpa-8365d5318eb22e873908470d',
+    'abpa-ba454788c12186a9bc679e66',
+})
+WRITING_CLAIM = 'claim-51d28307afa28ce3678c0d0b'
+WRITING_CONTROL = {'structure': 'question', 'layout': 'writing', 'audience': 'essay_writers'}
 PROTOCOL = 'ABP-CREATIVE-002'
 AXES = {'compression': ('question', 'payoff'),
         'typography': ('cards', 'source_type'),
@@ -40,6 +50,12 @@ def script(item):
 def config(value):
     if set(value) != {'protocol', 'factor', 'arm', 'evidence', 'control'}:
         raise policy.Quarantine('renewal_protocol_fields')
+    if value['factor'] == 'writing_hook':
+        if (value['protocol'] != PROTOCOL or value['control'] != WRITING_CONTROL
+                or type(value['arm']) is not int or value['arm'] not in (0, 1)
+                or value['evidence'] is not None):
+            raise policy.Quarantine('invalid_writing_experiment')
+        return value
     if (value['protocol'] != PROTOCOL or value['factor'] not in HYPOTHESES
         or type(value['arm']) is not int or value['arm'] not in (0, 1)):
         raise policy.Quarantine('renewal_protocol_treatment')
@@ -75,6 +91,8 @@ def research_facts(value):
 
 def specification(value):
     value = config(value)
+    if value['factor'] == 'writing_hook':
+        return {**WRITING_CONTROL, 'structure': 'claim' if value['arm'] else 'question'}
     if value['factor'] == 'reflection':
         return {**value['control'], **({'application': 'condition_check'} if value['arm'] else {})}
     if value['factor'] == 'research':
@@ -123,6 +141,32 @@ def episode_members(previous, topic, value):
     return [m for m in previous if script(m).get('creative_trial', {}).get('episode_id') == eid]
 
 
+def writing_example(item, arm):
+    # Fixed hypothetical exercise illustrating the essay's deliberate practice method.
+    # The topic, source bytes and complete anchor are checked before reconstruction.
+    if (item['claim_id'] != WRITING_CLAIM or item['experiment_bucket'] != 'exploration'
+            or item['source_sha256'] != '83d92533e1852a96e9a14531fd19964e22effd24ea5d03d0e06149c338b1ee69'):
+        raise policy.Quarantine('unbound_writing_example')
+    opening = 'Practice the weakest step in your writing.' if arm else 'How do you get better at writing?'
+    item['scenes'] = [
+        {'narration': opening, 'headline': opening, 'detail': 'A WRITER’S WORKFLOW'},
+        {'narration': 'Imagine you can draft a whole essay in an hour, but spend all afternoon on the opening line.',
+         'headline': 'Where did the afternoon go?', 'detail': 'AN ILLUSTRATION'},
+        {'narration': 'Draw the steps. Find the one that slows you down.',
+         'headline': 'Isolate the slow step.', 'detail': 'OUTLINE   /   OPENING   /   DRAFT'},
+        {'narration': 'Tomorrow, try writing five openings for the same essay. Keep the one that makes you want to read on.',
+         'headline': 'One essay. Five first lines.', 'detail': 'WHICH ONE MAKES YOU KEEP READING?'},
+    ]
+    item['standalone_context'] = {'subject': 'writing', 'situation': 'An afternoon spent on the first line',
+                                  'payoff': 'Practice openings separately'}
+    item['audience'] = {'position': 'essay_writers', 'intended_viewer': 'Writers revising an essay',
+                        'specific_problem': 'Getting stuck on the first line',
+                        'promised_payoff': 'A focused exercise for practicing openings'}
+    item.update(label=opening, hook_type='claim' if arm else 'question',
+                hook_structure='claim' if arm else 'question', cta_type='practice',
+                graphic_labels=['Outline', 'First line', 'Draft'])
+
+
 def apply(item, value):
     from scripts.instagram_growth.autonomy import creative
     spec = specification(value)
@@ -158,6 +202,9 @@ def apply(item, value):
             'narration': 'Before your next choice, name a condition that would make this perspective less useful.',
             'headline': 'WHERE WOULD THIS NOT APPLY?', 'detail': 'NAME A CONDITION BEFORE DECIDING'}
         item['cta_type'] = 'reflect'
+    writing = value['factor'] == 'writing_hook'
+    if writing:
+        writing_example(item, value['arm'])
     eid = episode(item['topic'], value)
     h = policy.sha({'protocol': PROTOCOL, 'specification': spec, 'voice': item['voice'], 'caption_words': 5,
                     'caption_strategy': item['caption_strategy']})
@@ -167,7 +214,9 @@ def apply(item, value):
                 presentation_signature=spec, pair_id=pair, concept_id='abpa-' + policy.sha({'pair': pair, 'presenter': False})[:24])
     item['creative_trial'] = {**item['creative_trial'], 'protocol': PROTOCOL, 'factor': value['factor'],
                              'arm': 'treatment' if value['arm'] else 'control', 'episode_id': eid,
-                             'hypothesis': HYPOTHESES[value['factor']].format(**{k:v.replace('_',' ') for k,v in value['control'].items()}), 'primary_variable': PRIMARY_FIELDS[value['factor']],
+                             'hypothesis': ('For essay writers, opening with the exercise improves early retention over a question.'
+                                            if writing else HYPOTHESES[value['factor']].format(**{k:v.replace('_',' ') for k,v in value['control'].items()})),
+                             'primary_variable': 'opening' if writing else PRIMARY_FIELDS[value['factor']],
                              'control': value['control'], 'specification': spec, 'unit': 'distinct_owned_claim_graphics_only',
                              'stop_conditions': {'max_distinct_claims_per_arm': MAX_POSTS, 'days_after_first_publication': 14,
                                                  'unsafe_or_saturated_supply': 'defer; never relax QA'},
@@ -245,6 +294,17 @@ def options(record, previous, state, *, now=None, research_cycle=None):
     return [value for _, value in sorted(choices, key=lambda x: x[0])]
 
 
+def writing_window(item, previous, state, now):
+    if script(item).get('creative_trial', {}).get('factor') != 'writing_hook':
+        return
+    for member in previous:
+        if script(member).get('creative_trial', {}).get('factor') != 'writing_hook':
+            continue
+        receipt = state.get('receipts', {}).get(member['concept_id'], {})
+        if receipt.get('status') == 'published' and now - instant(receipt['published_at']) >= STOP_AFTER:
+            raise policy.Quarantine('writing_episode_closed')
+
+
 def exposure(candidate, previous, state, *, now=None):
     """Admission and publication use the same conservative repeat windows.
 
@@ -252,11 +312,16 @@ def exposure(candidate, previous, state, *, now=None):
     missing legacy dates fail closed for claim reuse, never assume old age.
     """
     now = now or datetime.now(timezone.utc)
+    writing_window(candidate, previous, state, now)
     recent = []
     claim = script(candidate).get('claim_id')
     for old in previous:
         if old['concept_id'] == candidate['concept_id']:continue
         s = script(old);r = state.get('receipts', {}).get(old['concept_id'], {})
+        # Only an explicitly withdrawn draft without any publication attempt
+        # leaves the active queue. Even ambiguous receipts still reserve it.
+        if old['concept_id'] in HELD_DRAFTS and old['concept_id'] not in state.get('receipts', {}):
+            continue
         if r.get('status') == 'confirmed_unpublished':continue
         stamp = r.get('published_at') if r.get('status') == 'published' else None
         when = instant(stamp) if stamp else now

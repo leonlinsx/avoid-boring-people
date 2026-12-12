@@ -55,6 +55,7 @@ jobs:
           ABP_REELS_MAX_PER_24H: '3'
           ABP_REELS_MIN_SPACING_HOURS: '3'
           ABP_AUTO_MODE: ${{ vars.ABP_AUTO_MODE }}
+          ABP_WRITING_EXPERIMENT: ${{ vars.ABP_WRITING_EXPERIMENT }}
           MANUAL_ACTION: ${{ inputs.action }}
           PILOT_CONCEPT: ${{ inputs.concept }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}

@@ -99,6 +99,12 @@ def qa_check(item, meta, independent_asr):
     if error>.12:raise policy.Quarantine('independent_asr_mismatch')
     for qualifier in ('not','cannot','unless','if','may','might','could'):
         if b.count(qualifier)<a.count(qualifier):raise policy.Quarantine('independent_asr_qualification_missing')
+    if item.get('visual') == 'writing':
+        words = meta['captions']['words']
+        opening = item['scenes'][0]['narration'].split()
+        if (meta.get('concept') != item or error or len(words) < len(opening)
+                or words[len(opening)-1]['end'] > 3):
+            raise policy.Quarantine('writing_media_mismatch')
     if item.get('visual')=='source_type':
         from scripts.instagram_growth.factory.source_typography import plan
         expected=plan(item,meta['captions'],meta['audio']['duration'])
@@ -196,7 +202,11 @@ def verify_manifest(item):
                           and treatment.get('factor') in ('compression','typography','audience','reflection'))
                      and (item['script'].get('reference_index') is not None
                           or item['script'].get('topic') in (*HISTORICAL_OWNED_TOPICS,'relationships')))
-    compatible=compatible or prior_editorial
+    # Frozen #169 policy/runtime pair predates both writing arms.
+    prior_research = (admission.get('policy_digest') == EDITORIAL002_POLICY_DIGEST
+                      and admission.get('runtime_digest') == '80be8a2b28d1bb5d1e15007685109cd0e4eacf793a7fe292bdf7c5cf62536733'
+                      and treatment.get('factor') != 'writing_hook')
+    compatible=compatible or prior_editorial or prior_research
     if not compatible and admission['runtime_digest']!=runtime_digest():raise policy.Quarantine('stale_or_changed_auto_policy')
     if any(admission[k]!=v for k,v in evidence.items() if not (compatible and k=='policy_digest')):raise policy.Quarantine('stale_or_changed_auto_policy')
     for field in ('concept_id','claim_id','pair_id','pair_role','source_file','source_sha256','source_anchor','source_url','voice'):
