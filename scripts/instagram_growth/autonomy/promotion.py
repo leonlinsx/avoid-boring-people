@@ -116,6 +116,8 @@ def eligible(state, mode, *, canary=False,legacy=()):
     # other queued assets: only actual exposure and ambiguous receipts count.
     published=[m for m in history if m['concept_id'] in state.get('receipts',{})]
     for item in inventory:
+        if item['concept_id'] in renewal.HELD_DRAFTS:
+            continue
         if item['script'].get('treatment_id'):
             try:
                 duplicate(item,[m for m in published if m['concept_id']!=item['concept_id']])

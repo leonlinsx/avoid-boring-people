@@ -189,6 +189,9 @@ def publish_one(store, concept=None, *, is_pilot=False, auto_canary=False):
         raise StateError('kill switch or unverified pilot prevents scheduling')
     now=datetime.now(timezone.utc)
     auto=promotion.eligible(state,os.getenv('ABP_AUTO_MODE','off'),canary=auto_canary,legacy=scorecard.load_manifests(QUEUE_DIR))
+    writing_only = os.getenv('ABP_WRITING_EXPERIMENT') == 'true' and not (auto_canary or is_pilot)
+    if writing_only:
+        auto = [m for m in auto if m.get('creative_trial', {}).get('factor') == 'writing_hook']
     if auto_canary:
         if state.get('auto_canary_verified'):raise StateError('automatic canary already passed; never repeat it')
         # This ID is a fixed low-risk source-exact graphics treatment, not feed-selected code.
@@ -206,7 +209,7 @@ def publish_one(store, concept=None, *, is_pilot=False, auto_canary=False):
             item=pilot.load_manifest(QUEUE_DIR/f'{concept}.json')
         else:
             candidates=root/'queue';candidates.mkdir()
-            if not auto_canary:
+            if not auto_canary and not writing_only:
                 for path in QUEUE_DIR.glob('*.json'):(candidates/path.name).write_bytes(path.read_bytes())
             for m in auto:(candidates/f'{m["concept_id"]}.json').write_text(json.dumps(m))
             item,reason=queue.choose(candidates,receipts,now,max_per_24h=maximum,min_spacing_hours=max(3,int(os.getenv('ABP_REELS_MIN_SPACING_HOURS','3'))))

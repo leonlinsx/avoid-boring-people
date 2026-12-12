@@ -34,7 +34,30 @@ def small(d,s,y=1040):wrap(d,s,110,y,29,c=MUTED)
 def number(d,s,y=730,n=125,c=GREEN):text(d,s,500,y,n,c,center=True)
 def diagram(d,item,stage,p,t):
  typ=item['visual'];z=ease(p)
- if typ=='ledger':
+ if typ=='writing':
+  if stage<3:
+   for j,(label,width) in enumerate([('Outline',110),('First line',492),('Draft',170)]):
+    y=688+j*144
+    focus=j==1
+    color=RED if focus else MUTED
+    text(d,label,114,y,42,color)
+    card(d,(335,y,865,y+62))
+    progress=1 if stage==0 else .12+.88*ease((p-.22*j)*.72)
+    d.rounded_rectangle((335,y,335+width*progress,y+62),radius=10,fill=color)
+    if focus and stage==2:
+     d.rounded_rectangle((102,y-21,880,y+82),radius=18,outline=GREEN,width=4)
+   text(d,'TIME SPENT',335,1100,26,MUTED)
+  else:
+   for j,width in enumerate([490,350,550,405,465]):
+    y=655+j*108
+    chosen=j==2 and p>3
+    text(d,str(j+1),135,y,38,GREEN if chosen else MUTED)
+    line=ease((p-j*.46)*1.9)
+    if line:
+     d.rounded_rectangle((204,y+14,204+width*line,y+32),radius=7,fill=GREEN if chosen else MUTED)
+    if chosen:
+     d.line([(790,y+22),(808,y+40),(845,y-3)],fill=GREEN,width=8)
+ elif typ=='ledger':
   values=[1,1.5,.9,.9]; val=values[stage];number(d,f'${val:.2f}',720,148,RED if stage>=2 else GREEN)
   card(d,(110,940,890,990));d.rounded_rectangle((110,940,110+max(3,int(780*val/1.5*z)),990),radius=15,fill=RED if stage>=2 else GREEN)
   small(d,['A sequence, not an addition problem','WIN: +50¢ ON THE ORIGINAL DOLLAR','LOSS: 40% OF $1.50 = 60¢','90¢ IS 10% BELOW $1.00'][stage])

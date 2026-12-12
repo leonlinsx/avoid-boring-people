@@ -18,6 +18,7 @@ def window_end(label, published_at):
 
 def inventory(manifests, state, now):
     """Validate the existing manifest contract; never count used/renamed bytes."""
+    from scripts.instagram_growth.autonomy.renewal import HELD_DRAFTS
     used = state.get('receipts', {})
     hashes = {r.get('sha256') for r in used.values() if r.get('status') != 'confirmed_unpublished'}
     approved = []
@@ -25,7 +26,7 @@ def inventory(manifests, state, now):
     seen = set()
     for m in manifests:
         name = m.get('concept_id')
-        if name in used or m.get('video_sha256') in hashes:
+        if name in HELD_DRAFTS or name in used or m.get('video_sha256') in hashes:
             continue
         try:
             # Same validation as the publisher, without filesystem/network effects.

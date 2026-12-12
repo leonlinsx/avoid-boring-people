@@ -37,6 +37,7 @@ def receipts(state_dir: Path) -> list[dict]:
 
 def choose(queue_dir: Path, state_dir: Path, now: datetime,
            *, max_per_24h: int = 3, min_spacing_hours: int = 3) -> tuple[dict | None, str]:
+    from scripts.instagram_growth.autonomy.renewal import HELD_DRAFTS
     history = receipts(state_dir)
     if any(r.get("status") in {"reconciliation_required", "reserved", "container_created", "publish_attempted"}
            for r in history):
@@ -58,7 +59,7 @@ def choose(queue_dir: Path, state_dir: Path, now: datetime,
     due = []
     for path in sorted(queue_dir.glob("*.json")):
         entry = pilot.load_manifest(path)
-        if entry["concept_id"] in used:
+        if entry["concept_id"] in HELD_DRAFTS or entry["concept_id"] in used:
             continue
         if "release_after" not in entry:
             raise ValueError(f"release_after missing in {path.name}")
