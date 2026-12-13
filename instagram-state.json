@@ -7310,7 +7310,7 @@
       "created_at": "2026-12-13T00:02:49.903712+00:00",
       "sha256": "77c3591c0d047dd38105ad2791697a2739ed1367c3e00c8b7696c5379b256221",
       "source_url": "https://leonlins.com/writing/nonviolent",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-3d099fa98baa7497804b9669": {
