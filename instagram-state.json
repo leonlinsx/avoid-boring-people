@@ -8284,6 +8284,15 @@
         "visibility_caveat": "API media existence/ownership verified; algorithmic distribution and native Trial visibility require their own evidence"
       }
     },
+    "abpa-79752a0dafbea9a567cedd40": {
+      "ai_generated": true,
+      "concept_id": "abpa-79752a0dafbea9a567cedd40",
+      "created_at": "2026-12-13T13:21:35.728534+00:00",
+      "sha256": "dab13684a40c5fb6f994b7897021efb62339ba4d8319634d18a260e896f84e03",
+      "source_url": "https://leonlins.com/writing/procrastinate",
+      "status": "reserved",
+      "trial": false
+    },
     "abpa-87f87c84f34ab44b8987695d": {
       "ai_generated": true,
       "auto_admission": {
