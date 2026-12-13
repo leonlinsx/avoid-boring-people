@@ -304,17 +304,17 @@
         "editorial": {
           "ordered_candidates": [
             {
-              "claim_id": "claim-51d28307afa28ce3678c0d0b",
+              "claim_id": "claim-b90b80029371dfadf7b80c49",
               "dimensions": {
-                "audience_relevance": 2,
+                "audience_relevance": 1,
                 "counterintuitiveness": 0,
-                "curiosity": 1,
-                "narrative_payoff": 2,
-                "practical_relevance": 2,
-                "specificity": 2
+                "curiosity": 0,
+                "narrative_payoff": 0,
+                "practical_relevance": 0,
+                "specificity": 0
               },
               "interpretation": "Editorial ordering only; not factual admission or predicted audience response.",
-              "score": 9,
+              "score": 1,
               "unresolved_context_penalty": 0,
               "version": "ABP-PASSAGE-RANK-1"
             }
@@ -323,11 +323,13 @@
           "version": "ABP-PASSAGE-RANK-1"
         },
         "eligible_episodes": [
-          "episode-e3e005690afc88a208ead83d"
+          "episode-b546c99646d1a658af24e686"
         ],
         "eligible_treatments": 1,
-        "new_claims": 0,
-        "rejection_reasons": {},
+        "new_claims": 1,
+        "rejection_reasons": {
+          "claim_planning_spacing": 1
+        },
         "renewal": "History-derived single-variable episodes; saturation reduces cadence; no automatic replay.",
         "research_routing": {
           "candidate_controls": 0,
@@ -335,9 +337,9 @@
           "evidence_ids": [],
           "policy": "Every second exploration slot may consider authenticated research; existing execution capacity and all gates remain authoritative."
         },
-        "reused_claims": 1
+        "reused_claims": 0
       },
-      "elapsed_seconds": 15.46,
+      "elapsed_seconds": 13.74,
       "electricity_cost": "Not metered; unavailable",
       "eligible_source_units": 1,
       "exploitation": "Only fresh reproducible multi-article patterns with positive account follower context earn bounded replication; otherwise exploration.",
@@ -345,7 +347,7 @@
       "gpu_busy_policy": "Never terminate unrelated processes",
       "gpu_fault_latched": true,
       "growth_context_available": false,
-      "head": "552984ee0e93d9cf8cbb2cc6575ca047fe32dc0a",
+      "head": "2c894093d65c14488deba69a6b776b4ea684b4bd",
       "policy": "ABP-AUTO-OWNED-COMMENTARY-1",
       "production_mode": "graphics_gpu",
       "quarantined": 0,
@@ -360,30 +362,30 @@
         "token_expires_at": "2027-01-27T23:52:12+00:00"
       },
       "software_spend_usd": 0,
-      "source_quarantined": 3025,
-      "started_at": "2026-12-12T07:10:49.863501+00:00"
+      "source_quarantined": 3026,
+      "started_at": "2026-12-12T17:30:04.772138+00:00"
     },
-    "feed_generated_at": "2026-12-12T07:11:11.419Z",
-    "newly_promoted": 0,
-    "promoted_at": "2026-12-12T07:41:01.588972+00:00",
+    "feed_generated_at": "2026-12-12T17:30:23.692Z",
+    "newly_promoted": 1,
+    "promoted_at": "2026-12-13T00:02:43.311366+00:00",
     "quarantined": [],
     "retention": {
-      "active_envelopes": 25,
+      "active_envelopes": 26,
       "archive_head": {
         "path": "instagram-archives/93ecc850856b65d217e1bd1e6724083f7a4c2d328e52169a78d1fe5a5700179a.json",
         "sha256": "93ecc850856b65d217e1bd1e6724083f7a4c2d328e52169a78d1fe5a5700179a"
       },
       "format": "abp_active_feed_v1",
-      "headroom": 39,
+      "headroom": 38,
       "media_retirement": "DISABLED",
       "retired_envelopes": 0
     },
     "storage": {
-      "checked_at": "2026-12-12T07:11:07.292Z",
+      "checked_at": "2026-12-12T17:30:20.328Z",
       "cost_bound": "Hobby has no paid overage; never upgrade automatically.",
-      "objects": 258,
+      "objects": 261,
       "plan": "hobby",
-      "size_bytes": 83788164,
+      "size_bytes": 84641495,
       "status": "active",
       "store": "store_kvEENsOeMZ2J3t8D",
       "team": "team_cilwkczruho74HBIaE1IlQIt",
@@ -391,8 +393,8 @@
       "usage_quota_exceeded": false
     },
     "usage": {
-      "bytes_reserved": 1579784,
-      "operations_reserved": 609
+      "bytes_reserved": 2338385,
+      "operations_reserved": 645
     }
   },
   "auto_inventory": {
@@ -1174,6 +1176,278 @@
         "voice": "af_heart"
       },
       "promoted_at": "2026-11-27T23:43:48.046784+00:00"
+    },
+    "abpa-383f2ebd4078698a6bcc65e0": {
+      "envelope_sha256": "ca98bbd5e721ff71e4f8d686855cab4bf029fac65aaa375fcef15a4d17571be8",
+      "envelope_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/manifests/ca98bbd5e721ff71e4f8d686855cab4bf029fac65aaa375fcef15a4d17571be8.json",
+      "manifest": {
+        "account": "avoidboringpeople",
+        "admission": {
+          "arithmetic": "NOT_APPLICABLE_NUMERIC_CLAIMS_EXCLUDED",
+          "claim_id": "claim-b90b80029371dfadf7b80c49",
+          "context": "HYPOTHETICAL_EXERCISE_WITH_CAPTION_CREDIT",
+          "factual_text_sha256": "60381e27239585ba5643df2cb6614966e92681ebcfbbaed2f35740f3b3b8a3eb",
+          "human_approval_required": false,
+          "policy_digest": "1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb",
+          "policy_version": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "quality": {
+            "checks": [
+              "decode",
+              "ffprobe",
+              "faststart",
+              "source_anchor_and_hash",
+              "caption_exact_text_and_measured_word_timings",
+              "audio_clipping"
+            ],
+            "duration_seconds": 17.673,
+            "independent_asr_word_error_rate": 0.0,
+            "loudness_lufs": -16.31,
+            "presenter_peak_allocated_mib": null,
+            "presenter_seconds": null,
+            "qa_digest": "f8a9d74ac9858c8fae99a5ffee4f2c244af62b9c95f4ac9791ca9956cde48228",
+            "qualifications_audible": true,
+            "render_seconds": 6.708029675006401,
+            "status": "PASS",
+            "text_bounds": [
+              109,
+              297,
+              869,
+              1450
+            ],
+            "true_peak_dbtp": -1.95,
+            "voice_peak_allocated_mib": 882.669921875,
+            "voice_seconds": 0.41246921199490316
+          },
+          "rights": "OWNED_NONQUOTED_PROSE_ONLY",
+          "runtime_digest": "e3d9e4320b4894cdff8752d9484e653836e1f0ed6deccf872cd8a4c79b824751",
+          "source_fidelity": "FIXED_ESSAY_ILLUSTRATION"
+        },
+        "admitted_at": "2026-12-12T17:30:18.505072+00:00",
+        "admitted_by": "ABP-AUTO-OWNED-COMMENTARY-1",
+        "ai_generated": true,
+        "artifact_type": "abp_auto_manifest_v1",
+        "audience": {
+          "intended_viewer": "Readers interested in communication",
+          "position": "essay_readers",
+          "promised_payoff": "Before you hit send, separate what happened from the story you told yourself.",
+          "specific_problem": "Dinner was set for seven. It's almost eight. Your first text says, you never respect my time."
+        },
+        "auto_signature": "SB6jTzYnBrbrEWkG7Hzu6tBxpz1ACcTi9d+i2I+/vStNgQuQMn51GMi8NyE0nMcKICVTzCKTSGem5kjzD4ZRCg==",
+        "caption": "Your angry text needs an edit.\n\nBefore you hit send, separate what happened from the story you told yourself.\n\nInspired by Leon Lin\u2019s essay at https://leonlins.com/writing/nonviolent\n\nAI-generated narration and script. Original motion graphics.",
+        "caption_strategy": "source_question",
+        "claim_id": "claim-b90b80029371dfadf7b80c49",
+        "concept_id": "abpa-383f2ebd4078698a6bcc65e0",
+        "creative_format": "narrated_motion_graphics",
+        "creative_spec_hash": "ebfa06558100637001c4fa3b83cf1f03a1dd8afa4b65449dec9d434d41bfddf3",
+        "creative_trial": {
+          "arm": "treatment",
+          "block": {
+            "source_article": "https://leonlins.com/writing/nonviolent",
+            "topic": "communication"
+          },
+          "control": {
+            "audience": "essay_readers",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "episode_id": "episode-b546c99646d1a658af24e686",
+          "factor": "visual_hook",
+          "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+          "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+          "max_posts_per_arm": 3,
+          "measurement_receipt_keys": [
+            "concept_id-24h",
+            "concept_id-48h",
+            "concept_id-7d"
+          ],
+          "owned_site_campaign": null,
+          "primary_outcomes": [
+            "account_net_followers",
+            "qualified_owned_site_outcomes"
+          ],
+          "primary_variable": "opening",
+          "protocol": "ABP-CREATIVE-002",
+          "specification": {
+            "audience": "essay_readers",
+            "layout": "exchange",
+            "structure": "claim"
+          },
+          "stop_conditions": {
+            "days_after_first_publication": 14,
+            "max_distinct_claims_per_arm": 3,
+            "unsafe_or_saturated_supply": "defer; never relax QA"
+          },
+          "unit": "distinct_owned_claim_graphics_only"
+        },
+        "cta_type": "practice",
+        "duration_seconds": 17.673,
+        "experiment_bucket": "exploration",
+        "experiment_hypothesis": "episode-b546c99646d1a658af24e686 / visual_hook / treatment",
+        "format": "REELS",
+        "graduation_strategy": null,
+        "hook_structure": "claim",
+        "model_provenance": {
+          "alignment_model_revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+          "fictional_portrait_sha256": null,
+          "presenter_model_revision": null,
+          "rights": "Kokoro Apache2; Lato OFL1.1; original graphics; fictional portrait; FlashHead Pro DiT/WanVAE Apache2; no external clips/music",
+          "voice_engine": "kokoro==0.9.4",
+          "voice_model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+        },
+        "pair_id": "autopair-bf0456c16c968bd2d2e5",
+        "pair_role": "graphics",
+        "presentation_signature": {
+          "audience": "essay_readers",
+          "layout": "exchange",
+          "structure": "claim"
+        },
+        "release_after": "2026-12-12T17:30:18.505077+00:00",
+        "research_evidence_id": null,
+        "research_origin": "article_first_control",
+        "review_status": "AUTO_ADMITTED",
+        "script": {
+          "audience": {
+            "intended_viewer": "Readers interested in communication",
+            "position": "essay_readers",
+            "promised_payoff": "Before you hit send, separate what happened from the story you told yourself.",
+            "specific_problem": "Dinner was set for seven. It's almost eight. Your first text says, you never respect my time."
+          },
+          "auto_policy": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "caption_strategy": "source_question",
+          "caption_words": 5,
+          "claim_id": "claim-b90b80029371dfadf7b80c49",
+          "concept_id": "abpa-383f2ebd4078698a6bcc65e0",
+          "copyright_basis": "owned_nonquoted_commentary",
+          "creative_spec_hash": "ebfa06558100637001c4fa3b83cf1f03a1dd8afa4b65449dec9d434d41bfddf3",
+          "creative_trial": {
+            "arm": "treatment",
+            "block": {
+              "source_article": "https://leonlins.com/writing/nonviolent",
+              "topic": "communication"
+            },
+            "control": {
+              "audience": "essay_readers",
+              "layout": "exchange",
+              "structure": "question"
+            },
+            "episode_id": "episode-b546c99646d1a658af24e686",
+            "factor": "visual_hook",
+            "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+            "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+            "max_posts_per_arm": 3,
+            "measurement_receipt_keys": [
+              "concept_id-24h",
+              "concept_id-48h",
+              "concept_id-7d"
+            ],
+            "owned_site_campaign": null,
+            "primary_outcomes": [
+              "account_net_followers",
+              "qualified_owned_site_outcomes"
+            ],
+            "primary_variable": "opening",
+            "protocol": "ABP-CREATIVE-002",
+            "specification": {
+              "audience": "essay_readers",
+              "layout": "exchange",
+              "structure": "claim"
+            },
+            "stop_conditions": {
+              "days_after_first_publication": 14,
+              "max_distinct_claims_per_arm": 3,
+              "unsafe_or_saturated_supply": "defer; never relax QA"
+            },
+            "unit": "distinct_owned_claim_graphics_only"
+          },
+          "cta_type": "practice",
+          "experiment_bucket": "exploration",
+          "experiment_hypothesis": "episode-b546c99646d1a658af24e686 / visual_hook / treatment",
+          "graphic_labels": [
+            "You never respect my time",
+            "Dinner is cold",
+            "When are you home?"
+          ],
+          "hook_structure": "claim",
+          "hook_type": "claim",
+          "label": "Your angry text needs an edit.",
+          "pair_id": "autopair-bf0456c16c968bd2d2e5",
+          "pair_role": "graphics",
+          "presentation_signature": {
+            "audience": "essay_readers",
+            "layout": "exchange",
+            "structure": "claim"
+          },
+          "presenter": false,
+          "research_evidence_id": null,
+          "research_origin": "article_first_control",
+          "scenes": [
+            {
+              "detail": "communication",
+              "headline": "Your angry text needs an edit.",
+              "narration": "Your angry text needs an edit."
+            },
+            {
+              "detail": "communication",
+              "headline": "You never respect my time",
+              "narration": "Dinner was set for seven. It's almost eight. Your first text says, you never respect my time."
+            },
+            {
+              "detail": "communication",
+              "headline": "Dinner is cold",
+              "narration": "Try this instead. Dinner's cold, and I'm worried. Can you tell me when you'll be home?"
+            },
+            {
+              "detail": "communication",
+              "headline": "When are you home?",
+              "narration": "Before you hit send, separate what happened from the story you told yourself."
+            }
+          ],
+          "source_anchor": "Communicating nonviolently by observing feelings and needs will help improve relationships and reduce chances of people feeling threatened, making it more likely for everyone to get what they want.",
+          "source_claim_id": "claim-b90b80029371dfadf7b80c49",
+          "source_date": "2021-01-06",
+          "source_file": "src/content/blog/2021_01_06_nonviolent/index.md",
+          "source_sha256": "ab385e3db1f9d407d011a7b1a1869b90ad552d52dff05dba828867b2b782c47d",
+          "source_url": "https://leonlins.com/writing/nonviolent",
+          "standalone_context": {
+            "payoff": "Before you hit send, separate what happened from the story you told yourself.",
+            "situation": "Dinner was set for seven. It's almost eight. Your first text says, you never respect my time.",
+            "subject": "text"
+          },
+          "template_parameters": {
+            "creative": {
+              "arm": 1,
+              "control": {
+                "audience": "essay_readers",
+                "layout": "exchange",
+                "structure": "question"
+              },
+              "evidence": null,
+              "factor": "visual_hook",
+              "protocol": "ABP-CREATIVE-002"
+            },
+            "hook": 0,
+            "series": "nonviolent"
+          },
+          "text": "Your angry text needs an edit. Dinner was set for seven. It's almost eight. Your first text says, you never respect my time. Try this instead. Dinner's cold, and I'm worried. Can you tell me when you'll be home? Before you hit send, separate what happened from the story you told yourself.",
+          "topic": "communication",
+          "treatment_id": "treatment-47a4a220213be7b251244d13",
+          "visual": "exchange",
+          "voice": "af_heart"
+        },
+        "source_anchor": "Communicating nonviolently by observing feelings and needs will help improve relationships and reduce chances of people feeling threatened, making it more likely for everyone to get what they want.",
+        "source_claim_id": "claim-b90b80029371dfadf7b80c49",
+        "source_file": "src/content/blog/2021_01_06_nonviolent/index.md",
+        "source_sha256": "ab385e3db1f9d407d011a7b1a1869b90ad552d52dff05dba828867b2b782c47d",
+        "source_url": "https://leonlins.com/writing/nonviolent",
+        "treatment_id": "treatment-47a4a220213be7b251244d13",
+        "trial": false,
+        "video_path": "downloads/77c3591c0d047dd38105ad2791697a2739ed1367c3e00c8b7696c5379b256221.mp4",
+        "video_sha256": "77c3591c0d047dd38105ad2791697a2739ed1367c3e00c8b7696c5379b256221",
+        "video_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/abpa-383f2ebd4078698a6bcc65e0/77c3591c0d047dd38105ad2791697a2739ed1367c3e00c8b7696c5379b256221.mp4",
+        "visual_style": "exchange",
+        "voice": "af_heart"
+      },
+      "promoted_at": "2026-12-13T00:02:43.311366+00:00"
     },
     "abpa-3d099fa98baa7497804b9669": {
       "envelope_sha256": "4ab6a273f4d05ce32e747af422d54ecbb7999c04fa42cd176288b5bf7e5af93f",
