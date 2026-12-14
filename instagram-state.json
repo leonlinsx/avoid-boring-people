@@ -384,8 +384,8 @@
       "started_at": "2026-12-13T17:30:26.664754+00:00"
     },
     "feed_generated_at": "2026-12-13T17:30:47.689Z",
-    "newly_promoted": 1,
-    "promoted_at": "2026-12-14T05:00:38.957303+00:00",
+    "newly_promoted": 0,
+    "promoted_at": "2026-12-14T22:29:12.682161+00:00",
     "quarantined": [],
     "retention": {
       "active_envelopes": 29,
