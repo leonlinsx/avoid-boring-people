@@ -7706,9 +7706,9 @@
       "error": null
     },
     "publishing": {
-      "checked_at": "2026-12-14T05:00:45.640128+00:00",
-      "consecutive_failures": 1,
-      "error": "StateError"
+      "checked_at": "2026-12-14T22:30:39.762888+00:00",
+      "consecutive_failures": 0,
+      "error": null
     }
   },
   "pilot_verified": true,
