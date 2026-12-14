@@ -300,6 +300,12 @@
       "captured_at": "2026-12-14T05:19:10.450382+00:00",
       "followers_count": 0,
       "media_count": 70
+    },
+    "20261214T232710Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-14T23:27:10.881498+00:00",
+      "followers_count": 0,
+      "media_count": 71
     }
   },
   "archive_head": {
@@ -5913,7 +5919,7 @@
     "followers_count": 0,
     "media_count": 70
   },
-  "last_measurement_at": "2026-12-14T05:19:09.728889+00:00",
+  "last_measurement_at": "2026-12-14T23:27:10.354611+00:00",
   "last_published_at": "2026-12-14T22:30:33.384929+00:00",
   "last_quota": {
     "limit": 50,
@@ -5960,6 +5966,13 @@
       "concept_id": "abpa-4758fef16ed35ce8be8f3b72",
       "deadline": "2026-12-03T10:26:54.154302+00:00",
       "detected_at": "2026-12-03T13:51:43.487809+00:00",
+      "reason": "age_window_missed",
+      "window": "24h"
+    },
+    "abpa-79752a0dafbea9a567cedd40-24h": {
+      "concept_id": "abpa-79752a0dafbea9a567cedd40",
+      "deadline": "2026-12-14T19:22:49.708082+00:00",
+      "detected_at": "2026-12-14T23:27:10.354611+00:00",
       "reason": "age_window_missed",
       "window": "24h"
     },
@@ -6019,6 +6032,13 @@
       "reason": "age_window_missed",
       "window": "24h"
     },
+    "abpa-beb2dde56ebd3d7ef9f018d2-48h": {
+      "concept_id": "abpa-beb2dde56ebd3d7ef9f018d2",
+      "deadline": "2026-12-14T13:15:30.054137+00:00",
+      "detected_at": "2026-12-14T23:27:10.354611+00:00",
+      "reason": "age_window_missed",
+      "window": "48h"
+    },
     "abpa-c8cebf2b996c63ce88458c5f-24h": {
       "concept_id": "abpa-c8cebf2b996c63ce88458c5f",
       "deadline": "2026-12-06T20:20:41.828927+00:00",
@@ -6035,10 +6055,10 @@
     }
   },
   "measurement_health": {
-    "attempted": 1,
-    "checked_at": "2026-12-14T05:19:09.728889+00:00",
+    "attempted": 0,
+    "checked_at": "2026-12-14T23:27:10.354611+00:00",
     "failures": [],
-    "new_snapshots": 1,
+    "new_snapshots": 0,
     "remaining_due": 0,
     "status": "healthy"
   },
