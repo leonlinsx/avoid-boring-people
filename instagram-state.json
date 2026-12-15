@@ -6102,7 +6102,7 @@
       "created_at": "2026-12-15T16:45:43.549237+00:00",
       "sha256": "84dc2557930db76d476c0e26ba9f8f6e33920c3b08f27f9342f42fb8fad3fd36",
       "source_url": "https://leonlins.com/writing/process",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-dba7c93f770d6f7da2eaa0b2": {
