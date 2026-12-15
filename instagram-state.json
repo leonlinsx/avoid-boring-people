@@ -168,6 +168,12 @@
       "captured_at": "2026-12-15T03:56:30.679474+00:00",
       "followers_count": 0,
       "media_count": 71
+    },
+    "20261215T170244Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-15T17:02:44.808349+00:00",
+      "followers_count": 0,
+      "media_count": 72
     }
   },
   "archive_head": {
@@ -4537,7 +4543,7 @@
     "followers_count": 0,
     "media_count": 71
   },
-  "last_measurement_at": "2026-12-15T03:56:30.444224+00:00",
+  "last_measurement_at": "2026-12-15T17:02:44.309466+00:00",
   "last_published_at": "2026-12-15T16:46:58.498421+00:00",
   "last_quota": {
     "limit": 50,
@@ -4618,7 +4624,7 @@
   },
   "measurement_health": {
     "attempted": 1,
-    "checked_at": "2026-12-15T03:56:30.444224+00:00",
+    "checked_at": "2026-12-15T17:02:44.309466+00:00",
     "failures": [],
     "new_snapshots": 1,
     "remaining_due": 0,
@@ -5194,6 +5200,36 @@
       },
       "published_at": "2026-12-03T04:59:06.367696+00:00",
       "window": "7d"
+    },
+    "abpa-79752a0dafbea9a567cedd40-48h": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 51.66534822083333,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-12-15T17:02:44.961677+00:00",
+      "concept_id": "abpa-79752a0dafbea9a567cedd40",
+      "media_id": "18123917554757556",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 2323,
+        "likes": 0,
+        "reach": 10,
+        "reels_skip_rate": 70,
+        "saved": 0,
+        "shares": 0,
+        "views": 12
+      },
+      "published_at": "2026-12-13T13:22:49.708082+00:00",
+      "window": "48h"
     },
     "abpa-973d2e169e179358776c057a-48h": {
       "account": "avoidboringpeople",
