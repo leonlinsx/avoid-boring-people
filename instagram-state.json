@@ -4533,15 +4533,15 @@
   },
   "last_account": {
     "account": "avoidboringpeople",
-    "captured_at": "2026-12-14T22:29:17.111004+00:00",
+    "captured_at": "2026-12-15T16:45:41.455632+00:00",
     "followers_count": 0,
-    "media_count": 70
+    "media_count": 71
   },
   "last_measurement_at": "2026-12-15T03:56:30.444224+00:00",
   "last_published_at": "2026-12-14T22:30:33.384929+00:00",
   "last_quota": {
     "limit": 50,
-    "usage": 0
+    "usage": 1
   },
   "legacy_manifests": {},
   "measurement_gaps": {
