@@ -202,18 +202,18 @@
         "editorial": {
           "ordered_candidates": [
             {
-              "claim_id": "claim-9d5f86908809a93b97695f4b",
+              "claim_id": "claim-eb1ce50a73610356a5407121",
               "dimensions": {
-                "audience_relevance": 1,
+                "audience_relevance": 0,
                 "counterintuitiveness": 0,
-                "curiosity": 1,
-                "narrative_payoff": 2,
-                "practical_relevance": 0,
+                "curiosity": 0,
+                "narrative_payoff": 0,
+                "practical_relevance": 1,
                 "specificity": 0
               },
               "interpretation": "Editorial ordering only; not factual admission or predicted audience response.",
               "score": 1,
-              "unresolved_context_penalty": 3,
+              "unresolved_context_penalty": 0,
               "version": "ABP-PASSAGE-RANK-1"
             }
           ],
@@ -221,7 +221,7 @@
           "version": "ABP-PASSAGE-RANK-1"
         },
         "eligible_episodes": [
-          "episode-baa234b1c1c810264432f0c9"
+          "episode-8c775934b81bcefd16a83568"
         ],
         "eligible_treatments": 1,
         "new_claims": 1,
@@ -237,7 +237,7 @@
         },
         "reused_claims": 0
       },
-      "elapsed_seconds": 14.11,
+      "elapsed_seconds": 13.79,
       "electricity_cost": "Not metered; unavailable",
       "eligible_source_units": 1,
       "exploitation": "Only fresh reproducible multi-article patterns with positive account follower context earn bounded replication; otherwise exploration.",
@@ -261,29 +261,29 @@
       },
       "software_spend_usd": 0,
       "source_quarantined": 3026,
-      "started_at": "2026-12-15T23:30:41.673949+00:00"
+      "started_at": "2026-12-16T11:30:39.577313+00:00"
     },
-    "feed_generated_at": "2026-12-16T05:30:40.611Z",
-    "newly_promoted": 3,
-    "promoted_at": "2026-12-16T08:02:24.124127+00:00",
+    "feed_generated_at": "2026-12-16T17:30:40.732Z",
+    "newly_promoted": 1,
+    "promoted_at": "2026-12-16T18:54:53.214204+00:00",
     "quarantined": [],
     "retention": {
-      "active_envelopes": 24,
+      "active_envelopes": 25,
       "archive_head": {
         "path": "instagram-archives/b33d521ceb9333a48a96ab726a785d1d961a8c15729bff13ee76fcd70be47f60.json",
         "sha256": "b33d521ceb9333a48a96ab726a785d1d961a8c15729bff13ee76fcd70be47f60"
       },
       "format": "abp_active_feed_v1",
-      "headroom": 40,
+      "headroom": 39,
       "media_retirement": "DISABLED",
       "retired_envelopes": 8
     },
     "storage": {
-      "checked_at": "2026-12-16T05:30:39.748Z",
+      "checked_at": "2026-12-16T17:30:39.793Z",
       "cost_bound": "Hobby has no paid overage; never upgrade automatically.",
-      "objects": 282,
+      "objects": 285,
       "plan": "hobby",
-      "size_bytes": 90499796,
+      "size_bytes": 91284139,
       "status": "active",
       "store": "store_kvEENsOeMZ2J3t8D",
       "team": "team_cilwkczruho74HBIaE1IlQIt",
@@ -291,8 +291,8 @@
       "usage_quota_exceeded": false
     },
     "usage": {
-      "bytes_reserved": 7570360,
-      "operations_reserved": 844
+      "bytes_reserved": 8393666,
+      "operations_reserved": 895
     }
   },
   "auto_inventory": {
@@ -567,6 +567,278 @@
         "voice": "af_heart"
       },
       "promoted_at": "2026-12-16T08:02:24.124127+00:00"
+    },
+    "abpa-0b90773fa2da9efe30da7b56": {
+      "envelope_sha256": "1b96016ace772075b16dd391454a6a3628c74d424a989edeeae2abd1fa0bdf07",
+      "envelope_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/manifests/1b96016ace772075b16dd391454a6a3628c74d424a989edeeae2abd1fa0bdf07.json",
+      "manifest": {
+        "account": "avoidboringpeople",
+        "admission": {
+          "arithmetic": "NOT_APPLICABLE_NUMERIC_CLAIMS_EXCLUDED",
+          "claim_id": "claim-eb1ce50a73610356a5407121",
+          "context": "HYPOTHETICAL_EXERCISE_WITH_CAPTION_CREDIT",
+          "factual_text_sha256": "601819d27b617879d75ef11fcd9b99291c2b6357c22edd0a248afd6fd51c9842",
+          "human_approval_required": false,
+          "policy_digest": "1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb",
+          "policy_version": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "quality": {
+            "checks": [
+              "decode",
+              "ffprobe",
+              "faststart",
+              "source_anchor_and_hash",
+              "caption_exact_text_and_measured_word_timings",
+              "audio_clipping"
+            ],
+            "duration_seconds": 19.416,
+            "independent_asr_word_error_rate": 0.0,
+            "loudness_lufs": -16.28,
+            "presenter_peak_allocated_mib": null,
+            "presenter_seconds": null,
+            "qa_digest": "9a7ac1d10fb883ab20e03497756506129701f42c06da1467baab560025df7a71",
+            "qualifications_audible": true,
+            "render_seconds": 6.692161473998567,
+            "status": "PASS",
+            "text_bounds": [
+              109,
+              297,
+              876,
+              1450
+            ],
+            "true_peak_dbtp": -1.99,
+            "voice_peak_allocated_mib": 916.73583984375,
+            "voice_seconds": 0.38069761299993843
+          },
+          "rights": "OWNED_NONQUOTED_PROSE_ONLY",
+          "runtime_digest": "e3d9e4320b4894cdff8752d9484e653836e1f0ed6deccf872cd8a4c79b824751",
+          "source_fidelity": "FIXED_ESSAY_ILLUSTRATION"
+        },
+        "admitted_at": "2026-12-16T11:30:53.365208+00:00",
+        "admitted_by": "ABP-AUTO-OWNED-COMMENTARY-1",
+        "ai_generated": true,
+        "artifact_type": "abp_auto_manifest_v1",
+        "audience": {
+          "intended_viewer": "Readers interested in methods",
+          "position": "essay_readers",
+          "promised_payoff": "Tomorrow morning, watch the first decision you make. Who actually picked it?",
+          "specific_problem": "Imagine you wake up, open your inbox, then work on whatever arrived last. That's a rule for picking priorities."
+        },
+        "auto_signature": "N+MzU1Z4sSZwVGSXCl3ZBhvP3On/Jnxgc3wzzGC1a+EutTPjIrqhl8tk9Nys/L0mefgCXt5IOXs+vVIqgAqNCA==",
+        "caption": "Your morning already has an algorithm.\n\nTomorrow morning, watch the first decision you make. Who actually picked it?\n\nInspired by Leon Lin\u2019s essay at https://leonlins.com/writing/algo\n\nAI-generated narration and script. Original motion graphics.",
+        "caption_strategy": "source_question",
+        "claim_id": "claim-eb1ce50a73610356a5407121",
+        "concept_id": "abpa-0b90773fa2da9efe30da7b56",
+        "creative_format": "narrated_motion_graphics",
+        "creative_spec_hash": "06fde8e618918bcd09e83d623de4e7a9cf1e26a123fdb64c2a8101ae91c22662",
+        "creative_trial": {
+          "arm": "treatment",
+          "block": {
+            "source_article": "https://leonlins.com/writing/algo",
+            "topic": "methods"
+          },
+          "control": {
+            "audience": "essay_readers",
+            "layout": "sequence",
+            "structure": "question"
+          },
+          "episode_id": "episode-8c775934b81bcefd16a83568",
+          "factor": "visual_hook",
+          "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+          "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+          "max_posts_per_arm": 3,
+          "measurement_receipt_keys": [
+            "concept_id-24h",
+            "concept_id-48h",
+            "concept_id-7d"
+          ],
+          "owned_site_campaign": null,
+          "primary_outcomes": [
+            "account_net_followers",
+            "qualified_owned_site_outcomes"
+          ],
+          "primary_variable": "opening",
+          "protocol": "ABP-CREATIVE-002",
+          "specification": {
+            "audience": "essay_readers",
+            "layout": "sequence",
+            "structure": "claim"
+          },
+          "stop_conditions": {
+            "days_after_first_publication": 14,
+            "max_distinct_claims_per_arm": 3,
+            "unsafe_or_saturated_supply": "defer; never relax QA"
+          },
+          "unit": "distinct_owned_claim_graphics_only"
+        },
+        "cta_type": "practice",
+        "duration_seconds": 19.416,
+        "experiment_bucket": "exploration",
+        "experiment_hypothesis": "episode-8c775934b81bcefd16a83568 / visual_hook / treatment",
+        "format": "REELS",
+        "graduation_strategy": null,
+        "hook_structure": "claim",
+        "model_provenance": {
+          "alignment_model_revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+          "fictional_portrait_sha256": null,
+          "presenter_model_revision": null,
+          "rights": "Kokoro Apache2; Lato OFL1.1; original graphics; fictional portrait; FlashHead Pro DiT/WanVAE Apache2; no external clips/music",
+          "voice_engine": "kokoro==0.9.4",
+          "voice_model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+        },
+        "pair_id": "autopair-0913598cee3d3c4fcd2f",
+        "pair_role": "graphics",
+        "presentation_signature": {
+          "audience": "essay_readers",
+          "layout": "sequence",
+          "structure": "claim"
+        },
+        "release_after": "2026-12-16T11:30:53.365213+00:00",
+        "research_evidence_id": null,
+        "research_origin": "article_first_control",
+        "review_status": "AUTO_ADMITTED",
+        "script": {
+          "audience": {
+            "intended_viewer": "Readers interested in methods",
+            "position": "essay_readers",
+            "promised_payoff": "Tomorrow morning, watch the first decision you make. Who actually picked it?",
+            "specific_problem": "Imagine you wake up, open your inbox, then work on whatever arrived last. That's a rule for picking priorities."
+          },
+          "auto_policy": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "caption_strategy": "source_question",
+          "caption_words": 5,
+          "claim_id": "claim-eb1ce50a73610356a5407121",
+          "concept_id": "abpa-0b90773fa2da9efe30da7b56",
+          "copyright_basis": "owned_nonquoted_commentary",
+          "creative_spec_hash": "06fde8e618918bcd09e83d623de4e7a9cf1e26a123fdb64c2a8101ae91c22662",
+          "creative_trial": {
+            "arm": "treatment",
+            "block": {
+              "source_article": "https://leonlins.com/writing/algo",
+              "topic": "methods"
+            },
+            "control": {
+              "audience": "essay_readers",
+              "layout": "sequence",
+              "structure": "question"
+            },
+            "episode_id": "episode-8c775934b81bcefd16a83568",
+            "factor": "visual_hook",
+            "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+            "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+            "max_posts_per_arm": 3,
+            "measurement_receipt_keys": [
+              "concept_id-24h",
+              "concept_id-48h",
+              "concept_id-7d"
+            ],
+            "owned_site_campaign": null,
+            "primary_outcomes": [
+              "account_net_followers",
+              "qualified_owned_site_outcomes"
+            ],
+            "primary_variable": "opening",
+            "protocol": "ABP-CREATIVE-002",
+            "specification": {
+              "audience": "essay_readers",
+              "layout": "sequence",
+              "structure": "claim"
+            },
+            "stop_conditions": {
+              "days_after_first_publication": 14,
+              "max_distinct_claims_per_arm": 3,
+              "unsafe_or_saturated_supply": "defer; never relax QA"
+            },
+            "unit": "distinct_owned_claim_graphics_only"
+          },
+          "cta_type": "practice",
+          "experiment_bucket": "exploration",
+          "experiment_hypothesis": "episode-8c775934b81bcefd16a83568 / visual_hook / treatment",
+          "graphic_labels": [
+            "Choose",
+            "Focus",
+            "Inbox"
+          ],
+          "hook_structure": "claim",
+          "hook_type": "claim",
+          "label": "Your morning already has an algorithm.",
+          "pair_id": "autopair-0913598cee3d3c4fcd2f",
+          "pair_role": "graphics",
+          "presentation_signature": {
+            "audience": "essay_readers",
+            "layout": "sequence",
+            "structure": "claim"
+          },
+          "presenter": false,
+          "research_evidence_id": null,
+          "research_origin": "article_first_control",
+          "scenes": [
+            {
+              "detail": "methods",
+              "headline": "Your morning already has an algorithm.",
+              "narration": "Your morning already has an algorithm."
+            },
+            {
+              "detail": "methods",
+              "headline": "Choose",
+              "narration": "Imagine you wake up, open your inbox, then work on whatever arrived last. That's a rule for picking priorities."
+            },
+            {
+              "detail": "methods",
+              "headline": "Focus",
+              "narration": "Try another rule. Choose the task that matters before you open your messages."
+            },
+            {
+              "detail": "methods",
+              "headline": "Inbox",
+              "narration": "Tomorrow morning, watch the first decision you make. Who actually picked it?"
+            }
+          ],
+          "source_anchor": "An algorithm is a defined process to follow to get a desired result. Much of our lives are decided by algorithms. Knowing what algorithms to follow can result in more efficient and effective decision making.",
+          "source_claim_id": "claim-eb1ce50a73610356a5407121",
+          "source_date": "2021-04-10",
+          "source_file": "src/content/blog/2021_04_10_algo/index.md",
+          "source_sha256": "8d862c8a5a1107133c4c5ea0a2a80a0d41ad23b28d8d764cd9bae130552a882b",
+          "source_url": "https://leonlins.com/writing/algo",
+          "standalone_context": {
+            "payoff": "Tomorrow morning, watch the first decision you make. Who actually picked it?",
+            "situation": "Imagine you wake up, open your inbox, then work on whatever arrived last. That's a rule for picking priorities.",
+            "subject": "morning"
+          },
+          "template_parameters": {
+            "creative": {
+              "arm": 1,
+              "control": {
+                "audience": "essay_readers",
+                "layout": "sequence",
+                "structure": "question"
+              },
+              "evidence": null,
+              "factor": "visual_hook",
+              "protocol": "ABP-CREATIVE-002"
+            },
+            "hook": 0,
+            "series": "algo"
+          },
+          "text": "Your morning already has an algorithm. Imagine you wake up, open your inbox, then work on whatever arrived last. That's a rule for picking priorities. Try another rule. Choose the task that matters before you open your messages. Tomorrow morning, watch the first decision you make. Who actually picked it?",
+          "topic": "methods",
+          "treatment_id": "treatment-76dad1a4290d0f41e463ce07",
+          "visual": "sequence",
+          "voice": "af_heart"
+        },
+        "source_anchor": "An algorithm is a defined process to follow to get a desired result. Much of our lives are decided by algorithms. Knowing what algorithms to follow can result in more efficient and effective decision making.",
+        "source_claim_id": "claim-eb1ce50a73610356a5407121",
+        "source_file": "src/content/blog/2021_04_10_algo/index.md",
+        "source_sha256": "8d862c8a5a1107133c4c5ea0a2a80a0d41ad23b28d8d764cd9bae130552a882b",
+        "source_url": "https://leonlins.com/writing/algo",
+        "treatment_id": "treatment-76dad1a4290d0f41e463ce07",
+        "trial": false,
+        "video_path": "downloads/00fc3fbcdf9937b05c9f135c01e95fcd5be79ecc1d7a388b5d777cd25a5c6af8.mp4",
+        "video_sha256": "00fc3fbcdf9937b05c9f135c01e95fcd5be79ecc1d7a388b5d777cd25a5c6af8",
+        "video_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/abpa-0b90773fa2da9efe30da7b56/00fc3fbcdf9937b05c9f135c01e95fcd5be79ecc1d7a388b5d777cd25a5c6af8.mp4",
+        "visual_style": "sequence",
+        "voice": "af_heart"
+      },
+      "promoted_at": "2026-12-16T18:54:53.214204+00:00"
     },
     "abpa-13053090d83866ba1384f645": {
       "envelope_sha256": "eb6fe5537cd5faa1b70957c72372c4ce4d5bfbb3b69609fe877c1c43acb52fc2",
