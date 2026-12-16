@@ -6599,10 +6599,11 @@
     "abpa-099324d87b450db2fa540020": {
       "ai_generated": true,
       "concept_id": "abpa-099324d87b450db2fa540020",
+      "container_id": "18141180703753300",
       "created_at": "2026-12-16T18:55:00.296271+00:00",
       "sha256": "5f6c84704cdcd7e3d5b5e6533e5261688934e4a93960c4342832bf331c3208cd",
       "source_url": "https://leonlins.com/writing/hoppin",
-      "status": "reserved",
+      "status": "container_created",
       "trial": false
     },
     "abpa-13053090d83866ba1384f645": {
