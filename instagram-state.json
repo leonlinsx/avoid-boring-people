@@ -196,17 +196,17 @@
         "editorial": {
           "ordered_candidates": [
             {
-              "claim_id": "claim-5478b1366e1b5ce6af32a08f",
+              "claim_id": "claim-9d5f86908809a93b97695f4b",
               "dimensions": {
-                "audience_relevance": 2,
+                "audience_relevance": 1,
                 "counterintuitiveness": 0,
                 "curiosity": 1,
                 "narrative_payoff": 2,
-                "practical_relevance": 2,
-                "specificity": 1
+                "practical_relevance": 0,
+                "specificity": 0
               },
               "interpretation": "Editorial ordering only; not factual admission or predicted audience response.",
-              "score": 5,
+              "score": 1,
               "unresolved_context_penalty": 3,
               "version": "ABP-PASSAGE-RANK-1"
             }
@@ -215,7 +215,7 @@
           "version": "ABP-PASSAGE-RANK-1"
         },
         "eligible_episodes": [
-          "episode-8c775934b81bcefd16a83568"
+          "episode-baa234b1c1c810264432f0c9"
         ],
         "eligible_treatments": 1,
         "new_claims": 1,
@@ -231,7 +231,7 @@
         },
         "reused_claims": 0
       },
-      "elapsed_seconds": 18.15,
+      "elapsed_seconds": 14.11,
       "electricity_cost": "Not metered; unavailable",
       "eligible_source_units": 1,
       "exploitation": "Only fresh reproducible multi-article patterns with positive account follower context earn bounded replication; otherwise exploration.",
@@ -239,7 +239,7 @@
       "gpu_busy_policy": "Never terminate unrelated processes",
       "gpu_fault_latched": true,
       "growth_context_available": false,
-      "head": "2c894093d65c14488deba69a6b776b4ea684b4bd",
+      "head": "8a2e8a9da8e3d63d5f8a8bb7c0fc3840dd8afe2e",
       "policy": "ABP-AUTO-OWNED-COMMENTARY-1",
       "production_mode": "graphics_gpu",
       "quarantined": 0,
@@ -255,29 +255,29 @@
       },
       "software_spend_usd": 0,
       "source_quarantined": 3026,
-      "started_at": "2026-12-13T17:30:26.664754+00:00"
+      "started_at": "2026-12-15T23:30:41.673949+00:00"
     },
-    "feed_generated_at": "2026-12-13T17:30:47.689Z",
-    "newly_promoted": 0,
-    "promoted_at": "2026-12-15T16:45:36.925494+00:00",
+    "feed_generated_at": "2026-12-16T05:30:40.611Z",
+    "newly_promoted": 3,
+    "promoted_at": "2026-12-16T08:02:24.124127+00:00",
     "quarantined": [],
     "retention": {
-      "active_envelopes": 29,
+      "active_envelopes": 24,
       "archive_head": {
-        "path": "instagram-archives/93ecc850856b65d217e1bd1e6724083f7a4c2d328e52169a78d1fe5a5700179a.json",
-        "sha256": "93ecc850856b65d217e1bd1e6724083f7a4c2d328e52169a78d1fe5a5700179a"
+        "path": "instagram-archives/b33d521ceb9333a48a96ab726a785d1d961a8c15729bff13ee76fcd70be47f60.json",
+        "sha256": "b33d521ceb9333a48a96ab726a785d1d961a8c15729bff13ee76fcd70be47f60"
       },
       "format": "abp_active_feed_v1",
-      "headroom": 35,
+      "headroom": 40,
       "media_retirement": "DISABLED",
-      "retired_envelopes": 0
+      "retired_envelopes": 8
     },
     "storage": {
-      "checked_at": "2026-12-13T17:30:46.261Z",
+      "checked_at": "2026-12-16T05:30:39.748Z",
       "cost_bound": "Hobby has no paid overage; never upgrade automatically.",
-      "objects": 270,
+      "objects": 282,
       "plan": "hobby",
-      "size_bytes": 87114930,
+      "size_bytes": 90499796,
       "status": "active",
       "store": "store_kvEENsOeMZ2J3t8D",
       "team": "team_cilwkczruho74HBIaE1IlQIt",
@@ -285,11 +285,283 @@
       "usage_quota_exceeded": false
     },
     "usage": {
-      "bytes_reserved": 4830909,
-      "operations_reserved": 693
+      "bytes_reserved": 7570360,
+      "operations_reserved": 844
     }
   },
   "auto_inventory": {
+    "abpa-099324d87b450db2fa540020": {
+      "envelope_sha256": "07813850fcd89fccf30ff9043279956f1baec7dc4a298525e47f690efdde27fe",
+      "envelope_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/manifests/07813850fcd89fccf30ff9043279956f1baec7dc4a298525e47f690efdde27fe.json",
+      "manifest": {
+        "account": "avoidboringpeople",
+        "admission": {
+          "arithmetic": "NOT_APPLICABLE_NUMERIC_CLAIMS_EXCLUDED",
+          "claim_id": "claim-92bec1619e9d02754638cd18",
+          "context": "HYPOTHETICAL_EXERCISE_WITH_CAPTION_CREDIT",
+          "factual_text_sha256": "f14aa8d2c488fa48df25c50fcbad250b695c8db442d78846a574e04faa9cffff",
+          "human_approval_required": false,
+          "policy_digest": "1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb",
+          "policy_version": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "quality": {
+            "checks": [
+              "decode",
+              "ffprobe",
+              "faststart",
+              "source_anchor_and_hash",
+              "caption_exact_text_and_measured_word_timings",
+              "audio_clipping"
+            ],
+            "duration_seconds": 20.28,
+            "independent_asr_word_error_rate": 0.0,
+            "loudness_lufs": -16.36,
+            "presenter_peak_allocated_mib": null,
+            "presenter_seconds": null,
+            "qa_digest": "8f88add320ca67678ba242f8d6ea1d38e30748435cf07e0cbe55bac912e26182",
+            "qualifications_audible": true,
+            "render_seconds": 7.520293018998927,
+            "status": "PASS",
+            "text_bounds": [
+              109,
+              297,
+              869,
+              1450
+            ],
+            "true_peak_dbtp": -1.98,
+            "voice_peak_allocated_mib": 929.7197265625,
+            "voice_seconds": 0.6881195539990586
+          },
+          "rights": "OWNED_NONQUOTED_PROSE_ONLY",
+          "runtime_digest": "e3d9e4320b4894cdff8752d9484e653836e1f0ed6deccf872cd8a4c79b824751",
+          "source_fidelity": "FIXED_ESSAY_ILLUSTRATION"
+        },
+        "admitted_at": "2026-12-15T05:30:59.387049+00:00",
+        "admitted_by": "ABP-AUTO-OWNED-COMMENTARY-1",
+        "ai_generated": true,
+        "artifact_type": "abp_auto_manifest_v1",
+        "audience": {
+          "intended_viewer": "Readers interested in choices",
+          "position": "essay_readers",
+          "promised_payoff": "Before you commit, ask to shadow someone through the least glamorous part of their day.",
+          "specific_problem": "Suppose you love the idea of running a bakery. You ask the owner what a typical morning looks like."
+        },
+        "auto_signature": "TnCO0VGXhhPuebz7p25F1u9NxjOd93hXRmRL/1wTDIZwoeXxTxsQ1dER52d+eTju2GyCIlN3rVv8FvSey8cJCw==",
+        "caption": "Try the job before switching careers.\n\nBefore you commit, ask to shadow someone through the least glamorous part of their day.\n\nInspired by Leon Lin\u2019s essay at https://leonlins.com/writing/hoppin\n\nAI-generated narration and script. Original motion graphics.",
+        "caption_strategy": "source_question",
+        "claim_id": "claim-92bec1619e9d02754638cd18",
+        "concept_id": "abpa-099324d87b450db2fa540020",
+        "creative_format": "narrated_motion_graphics",
+        "creative_spec_hash": "dcde4750344feb5e79d6ca31352654af3ba7c589922d4d952b27a850abd2b9cf",
+        "creative_trial": {
+          "arm": "treatment",
+          "block": {
+            "source_article": "https://leonlins.com/writing/hoppin",
+            "topic": "choices"
+          },
+          "control": {
+            "audience": "essay_readers",
+            "layout": "fork",
+            "structure": "question"
+          },
+          "episode_id": "episode-7841076289e2b1570af06734",
+          "factor": "visual_hook",
+          "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+          "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+          "max_posts_per_arm": 3,
+          "measurement_receipt_keys": [
+            "concept_id-24h",
+            "concept_id-48h",
+            "concept_id-7d"
+          ],
+          "owned_site_campaign": null,
+          "primary_outcomes": [
+            "account_net_followers",
+            "qualified_owned_site_outcomes"
+          ],
+          "primary_variable": "opening",
+          "protocol": "ABP-CREATIVE-002",
+          "specification": {
+            "audience": "essay_readers",
+            "layout": "fork",
+            "structure": "claim"
+          },
+          "stop_conditions": {
+            "days_after_first_publication": 14,
+            "max_distinct_claims_per_arm": 3,
+            "unsafe_or_saturated_supply": "defer; never relax QA"
+          },
+          "unit": "distinct_owned_claim_graphics_only"
+        },
+        "cta_type": "practice",
+        "duration_seconds": 20.28,
+        "experiment_bucket": "exploration",
+        "experiment_hypothesis": "episode-7841076289e2b1570af06734 / visual_hook / treatment",
+        "format": "REELS",
+        "graduation_strategy": null,
+        "hook_structure": "claim",
+        "model_provenance": {
+          "alignment_model_revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+          "fictional_portrait_sha256": null,
+          "presenter_model_revision": null,
+          "rights": "Kokoro Apache2; Lato OFL1.1; original graphics; fictional portrait; FlashHead Pro DiT/WanVAE Apache2; no external clips/music",
+          "voice_engine": "kokoro==0.9.4",
+          "voice_model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+        },
+        "pair_id": "autopair-3d25fd877e4069fd7133",
+        "pair_role": "graphics",
+        "presentation_signature": {
+          "audience": "essay_readers",
+          "layout": "fork",
+          "structure": "claim"
+        },
+        "release_after": "2026-12-15T05:30:59.387053+00:00",
+        "research_evidence_id": null,
+        "research_origin": "article_first_control",
+        "review_status": "AUTO_ADMITTED",
+        "script": {
+          "audience": {
+            "intended_viewer": "Readers interested in choices",
+            "position": "essay_readers",
+            "promised_payoff": "Before you commit, ask to shadow someone through the least glamorous part of their day.",
+            "specific_problem": "Suppose you love the idea of running a bakery. You ask the owner what a typical morning looks like."
+          },
+          "auto_policy": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "caption_strategy": "source_question",
+          "caption_words": 5,
+          "claim_id": "claim-92bec1619e9d02754638cd18",
+          "concept_id": "abpa-099324d87b450db2fa540020",
+          "copyright_basis": "owned_nonquoted_commentary",
+          "creative_spec_hash": "dcde4750344feb5e79d6ca31352654af3ba7c589922d4d952b27a850abd2b9cf",
+          "creative_trial": {
+            "arm": "treatment",
+            "block": {
+              "source_article": "https://leonlins.com/writing/hoppin",
+              "topic": "choices"
+            },
+            "control": {
+              "audience": "essay_readers",
+              "layout": "fork",
+              "structure": "question"
+            },
+            "episode_id": "episode-7841076289e2b1570af06734",
+            "factor": "visual_hook",
+            "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+            "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+            "max_posts_per_arm": 3,
+            "measurement_receipt_keys": [
+              "concept_id-24h",
+              "concept_id-48h",
+              "concept_id-7d"
+            ],
+            "owned_site_campaign": null,
+            "primary_outcomes": [
+              "account_net_followers",
+              "qualified_owned_site_outcomes"
+            ],
+            "primary_variable": "opening",
+            "protocol": "ABP-CREATIVE-002",
+            "specification": {
+              "audience": "essay_readers",
+              "layout": "fork",
+              "structure": "claim"
+            },
+            "stop_conditions": {
+              "days_after_first_publication": 14,
+              "max_distinct_claims_per_arm": 3,
+              "unsafe_or_saturated_supply": "defer; never relax QA"
+            },
+            "unit": "distinct_owned_claim_graphics_only"
+          },
+          "cta_type": "practice",
+          "experiment_bucket": "exploration",
+          "experiment_hypothesis": "episode-7841076289e2b1570af06734 / visual_hook / treatment",
+          "graphic_labels": [
+            "Job title",
+            "Morning shift",
+            "Better question"
+          ],
+          "hook_structure": "claim",
+          "hook_type": "claim",
+          "label": "Try the job before switching careers.",
+          "pair_id": "autopair-3d25fd877e4069fd7133",
+          "pair_role": "graphics",
+          "presentation_signature": {
+            "audience": "essay_readers",
+            "layout": "fork",
+            "structure": "claim"
+          },
+          "presenter": false,
+          "research_evidence_id": null,
+          "research_origin": "article_first_control",
+          "scenes": [
+            {
+              "detail": "choices",
+              "headline": "Try the job before switching careers.",
+              "narration": "Try the job before switching careers."
+            },
+            {
+              "detail": "choices",
+              "headline": "Job title",
+              "narration": "Suppose you love the idea of running a bakery. You ask the owner what a typical morning looks like."
+            },
+            {
+              "detail": "choices",
+              "headline": "Morning shift",
+              "narration": "Now imagine standing beside her before sunrise, checking deliveries and fixing a broken mixer."
+            },
+            {
+              "detail": "choices",
+              "headline": "Better question",
+              "narration": "Before you commit, ask to shadow someone through the least glamorous part of their day."
+            }
+          ],
+          "source_anchor": "Whenever people are looking for a new job, a common piece of advice is to first do their research. Some ways that people currently do that are by doing internships or by asking others currently in that role. Internships are a heavier time commitment and not always feasible, whereas talking to current employees doesn't get you information as rich as actually experiencing it during an internship. This is the gap Hoppin is trying to fill.",
+          "source_claim_id": "claim-92bec1619e9d02754638cd18",
+          "source_date": "2019-11-10",
+          "source_file": "src/content/blog/2019_11_10_hoppin/index.md",
+          "source_sha256": "e931eb2053ffb03653f33e0107361bd29eccdfaeadd9f5a2fad6856c64297096",
+          "source_url": "https://leonlins.com/writing/hoppin",
+          "standalone_context": {
+            "payoff": "Before you commit, ask to shadow someone through the least glamorous part of their day.",
+            "situation": "Suppose you love the idea of running a bakery. You ask the owner what a typical morning looks like.",
+            "subject": "job"
+          },
+          "template_parameters": {
+            "creative": {
+              "arm": 1,
+              "control": {
+                "audience": "essay_readers",
+                "layout": "fork",
+                "structure": "question"
+              },
+              "evidence": null,
+              "factor": "visual_hook",
+              "protocol": "ABP-CREATIVE-002"
+            },
+            "hook": 0,
+            "series": "hoppin"
+          },
+          "text": "Try the job before switching careers. Suppose you love the idea of running a bakery. You ask the owner what a typical morning looks like. Now imagine standing beside her before sunrise, checking deliveries and fixing a broken mixer. Before you commit, ask to shadow someone through the least glamorous part of their day.",
+          "topic": "choices",
+          "treatment_id": "treatment-46d5be3bac1ddd82a391d519",
+          "visual": "fork",
+          "voice": "af_heart"
+        },
+        "source_anchor": "Whenever people are looking for a new job, a common piece of advice is to first do their research. Some ways that people currently do that are by doing internships or by asking others currently in that role. Internships are a heavier time commitment and not always feasible, whereas talking to current employees doesn't get you information as rich as actually experiencing it during an internship. This is the gap Hoppin is trying to fill.",
+        "source_claim_id": "claim-92bec1619e9d02754638cd18",
+        "source_file": "src/content/blog/2019_11_10_hoppin/index.md",
+        "source_sha256": "e931eb2053ffb03653f33e0107361bd29eccdfaeadd9f5a2fad6856c64297096",
+        "source_url": "https://leonlins.com/writing/hoppin",
+        "treatment_id": "treatment-46d5be3bac1ddd82a391d519",
+        "trial": false,
+        "video_path": "downloads/5f6c84704cdcd7e3d5b5e6533e5261688934e4a93960c4342832bf331c3208cd.mp4",
+        "video_sha256": "5f6c84704cdcd7e3d5b5e6533e5261688934e4a93960c4342832bf331c3208cd",
+        "video_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/abpa-099324d87b450db2fa540020/5f6c84704cdcd7e3d5b5e6533e5261688934e4a93960c4342832bf331c3208cd.mp4",
+        "visual_style": "fork",
+        "voice": "af_heart"
+      },
+      "promoted_at": "2026-12-16T08:02:24.124127+00:00"
+    },
     "abpa-13053090d83866ba1384f645": {
       "envelope_sha256": "eb6fe5537cd5faa1b70957c72372c4ce4d5bfbb3b69609fe877c1c43acb52fc2",
       "envelope_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/manifests/eb6fe5537cd5faa1b70957c72372c4ce4d5bfbb3b69609fe877c1c43acb52fc2.json",
@@ -1768,6 +2040,278 @@
         "voice": "af_heart"
       },
       "promoted_at": "2026-12-13T13:21:29.408866+00:00"
+    },
+    "abpa-61b3c0b7de4ee43807ed4a81": {
+      "envelope_sha256": "10e895e07341f304fda1bf8354aa75284f31a4e17619f7e41c68a7f6f8e80bca",
+      "envelope_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/manifests/10e895e07341f304fda1bf8354aa75284f31a4e17619f7e41c68a7f6f8e80bca.json",
+      "manifest": {
+        "account": "avoidboringpeople",
+        "admission": {
+          "arithmetic": "NOT_APPLICABLE_NUMERIC_CLAIMS_EXCLUDED",
+          "claim_id": "claim-9d5f86908809a93b97695f4b",
+          "context": "HYPOTHETICAL_EXERCISE_WITH_CAPTION_CREDIT",
+          "factual_text_sha256": "98b51fa8a3968cc400c3700dcffc5330b8836dd4145048f4de0078cfcdb2e87b",
+          "human_approval_required": false,
+          "policy_digest": "1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb",
+          "policy_version": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "quality": {
+            "checks": [
+              "decode",
+              "ffprobe",
+              "faststart",
+              "source_anchor_and_hash",
+              "caption_exact_text_and_measured_word_timings",
+              "audio_clipping"
+            ],
+            "duration_seconds": 20.333333,
+            "independent_asr_word_error_rate": 0.0,
+            "loudness_lufs": -16.21,
+            "presenter_peak_allocated_mib": null,
+            "presenter_seconds": null,
+            "qa_digest": "7675d2d8168c2c80d4288b3fc2a2ffd1b78a451bba0d4a390f46537060f762db",
+            "qualifications_audible": true,
+            "render_seconds": 7.041957123001339,
+            "status": "PASS",
+            "text_bounds": [
+              109,
+              297,
+              869,
+              1450
+            ],
+            "true_peak_dbtp": -1.99,
+            "voice_peak_allocated_mib": 930.85009765625,
+            "voice_seconds": 0.4194434839882888
+          },
+          "rights": "OWNED_NONQUOTED_PROSE_ONLY",
+          "runtime_digest": "e3d9e4320b4894cdff8752d9484e653836e1f0ed6deccf872cd8a4c79b824751",
+          "source_fidelity": "FIXED_ESSAY_ILLUSTRATION"
+        },
+        "admitted_at": "2026-12-15T23:30:55.774232+00:00",
+        "admitted_by": "ABP-AUTO-OWNED-COMMENTARY-1",
+        "ai_generated": true,
+        "artifact_type": "abp_auto_manifest_v1",
+        "audience": {
+          "intended_viewer": "Readers interested in turning points",
+          "position": "essay_readers",
+          "promised_payoff": "Next time you plan a visit, leave an afternoon empty together.",
+          "specific_problem": "Picture a family reunion. Dinner goes exactly to plan. Nobody mentions it again. Then everyone gets lost walking back."
+        },
+        "auto_signature": "DALr8gL/DhlgzbGIYAbs0k6tFaCI38DtkTDjXyGqu5hcwPZr6503t7dgN/rynt1nRMzNQWVDTjZnKAYUFwWDCQ==",
+        "caption": "Can you schedule a perfect memory?\n\nNext time you plan a visit, leave an afternoon empty together.\n\nInspired by Leon Lin\u2019s essay at https://leonlins.com/writing/time\n\nAI-generated narration and script. Original motion graphics.",
+        "caption_strategy": "source_question",
+        "claim_id": "claim-9d5f86908809a93b97695f4b",
+        "concept_id": "abpa-61b3c0b7de4ee43807ed4a81",
+        "creative_format": "narrated_motion_graphics",
+        "creative_spec_hash": "b43474e3abf55ecb5e0c0309f2476d6ac38cf61b36db8799ad0543fff41a523b",
+        "creative_trial": {
+          "arm": "control",
+          "block": {
+            "source_article": "https://leonlins.com/writing/time",
+            "topic": "turning points"
+          },
+          "control": {
+            "audience": "essay_readers",
+            "layout": "trace",
+            "structure": "question"
+          },
+          "episode_id": "episode-baa234b1c1c810264432f0c9",
+          "factor": "visual_hook",
+          "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+          "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+          "max_posts_per_arm": 3,
+          "measurement_receipt_keys": [
+            "concept_id-24h",
+            "concept_id-48h",
+            "concept_id-7d"
+          ],
+          "owned_site_campaign": null,
+          "primary_outcomes": [
+            "account_net_followers",
+            "qualified_owned_site_outcomes"
+          ],
+          "primary_variable": "opening",
+          "protocol": "ABP-CREATIVE-002",
+          "specification": {
+            "audience": "essay_readers",
+            "layout": "trace",
+            "structure": "question"
+          },
+          "stop_conditions": {
+            "days_after_first_publication": 14,
+            "max_distinct_claims_per_arm": 3,
+            "unsafe_or_saturated_supply": "defer; never relax QA"
+          },
+          "unit": "distinct_owned_claim_graphics_only"
+        },
+        "cta_type": "practice",
+        "duration_seconds": 20.333333,
+        "experiment_bucket": "exploration",
+        "experiment_hypothesis": "episode-baa234b1c1c810264432f0c9 / visual_hook / control",
+        "format": "REELS",
+        "graduation_strategy": null,
+        "hook_structure": "question",
+        "model_provenance": {
+          "alignment_model_revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+          "fictional_portrait_sha256": null,
+          "presenter_model_revision": null,
+          "rights": "Kokoro Apache2; Lato OFL1.1; original graphics; fictional portrait; FlashHead Pro DiT/WanVAE Apache2; no external clips/music",
+          "voice_engine": "kokoro==0.9.4",
+          "voice_model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+        },
+        "pair_id": "autopair-d358f1d6b9871bf8b797",
+        "pair_role": "graphics",
+        "presentation_signature": {
+          "audience": "essay_readers",
+          "layout": "trace",
+          "structure": "question"
+        },
+        "release_after": "2026-12-15T23:30:55.774236+00:00",
+        "research_evidence_id": null,
+        "research_origin": "article_first_control",
+        "review_status": "AUTO_ADMITTED",
+        "script": {
+          "audience": {
+            "intended_viewer": "Readers interested in turning points",
+            "position": "essay_readers",
+            "promised_payoff": "Next time you plan a visit, leave an afternoon empty together.",
+            "specific_problem": "Picture a family reunion. Dinner goes exactly to plan. Nobody mentions it again. Then everyone gets lost walking back."
+          },
+          "auto_policy": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "caption_strategy": "source_question",
+          "caption_words": 5,
+          "claim_id": "claim-9d5f86908809a93b97695f4b",
+          "concept_id": "abpa-61b3c0b7de4ee43807ed4a81",
+          "copyright_basis": "owned_nonquoted_commentary",
+          "creative_spec_hash": "b43474e3abf55ecb5e0c0309f2476d6ac38cf61b36db8799ad0543fff41a523b",
+          "creative_trial": {
+            "arm": "control",
+            "block": {
+              "source_article": "https://leonlins.com/writing/time",
+              "topic": "turning points"
+            },
+            "control": {
+              "audience": "essay_readers",
+              "layout": "trace",
+              "structure": "question"
+            },
+            "episode_id": "episode-baa234b1c1c810264432f0c9",
+            "factor": "visual_hook",
+            "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+            "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+            "max_posts_per_arm": 3,
+            "measurement_receipt_keys": [
+              "concept_id-24h",
+              "concept_id-48h",
+              "concept_id-7d"
+            ],
+            "owned_site_campaign": null,
+            "primary_outcomes": [
+              "account_net_followers",
+              "qualified_owned_site_outcomes"
+            ],
+            "primary_variable": "opening",
+            "protocol": "ABP-CREATIVE-002",
+            "specification": {
+              "audience": "essay_readers",
+              "layout": "trace",
+              "structure": "question"
+            },
+            "stop_conditions": {
+              "days_after_first_publication": 14,
+              "max_distinct_claims_per_arm": 3,
+              "unsafe_or_saturated_supply": "defer; never relax QA"
+            },
+            "unit": "distinct_owned_claim_graphics_only"
+          },
+          "cta_type": "practice",
+          "experiment_bucket": "exploration",
+          "experiment_hypothesis": "episode-baa234b1c1c810264432f0c9 / visual_hook / control",
+          "graphic_labels": [
+            "Dinner",
+            "Lost together",
+            "Family legend"
+          ],
+          "hook_structure": "question",
+          "hook_type": "question",
+          "label": "Can you schedule a perfect memory?",
+          "pair_id": "autopair-d358f1d6b9871bf8b797",
+          "pair_role": "graphics",
+          "presentation_signature": {
+            "audience": "essay_readers",
+            "layout": "trace",
+            "structure": "question"
+          },
+          "presenter": false,
+          "research_evidence_id": null,
+          "research_origin": "article_first_control",
+          "scenes": [
+            {
+              "detail": "turning points",
+              "headline": "Can you schedule a perfect memory?",
+              "narration": "Can you schedule a perfect memory?"
+            },
+            {
+              "detail": "turning points",
+              "headline": "Dinner",
+              "narration": "Picture a family reunion. Dinner goes exactly to plan. Nobody mentions it again. Then everyone gets lost walking back."
+            },
+            {
+              "detail": "turning points",
+              "headline": "Lost together",
+              "narration": "Years later, the wrong turn is the story you still tell. The surprise needed time to happen."
+            },
+            {
+              "detail": "turning points",
+              "headline": "Family legend",
+              "narration": "Next time you plan a visit, leave an afternoon empty together."
+            }
+          ],
+          "source_anchor": "In contrast, you are likely to get a positive surprise when you have low expectations, which is likely the case during a \"normal day\". It\u2019s hard to match perfection, and easy to beat normal. Because of this, **it's more likely quality moments come out of chance.**",
+          "source_claim_id": "claim-9d5f86908809a93b97695f4b",
+          "source_date": "2020-02-26",
+          "source_file": "src/content/blog/2020_02_26_time/index.md",
+          "source_sha256": "1375179a4064a4563efda8610093a7120aaa7aaf6014da8486925a8829a940a4",
+          "source_url": "https://leonlins.com/writing/time",
+          "standalone_context": {
+            "payoff": "Next time you plan a visit, leave an afternoon empty together.",
+            "situation": "Picture a family reunion. Dinner goes exactly to plan. Nobody mentions it again. Then everyone gets lost walking back.",
+            "subject": "memory"
+          },
+          "template_parameters": {
+            "creative": {
+              "arm": 0,
+              "control": {
+                "audience": "essay_readers",
+                "layout": "trace",
+                "structure": "question"
+              },
+              "evidence": null,
+              "factor": "visual_hook",
+              "protocol": "ABP-CREATIVE-002"
+            },
+            "hook": 0,
+            "series": "time"
+          },
+          "text": "Can you schedule a perfect memory? Picture a family reunion. Dinner goes exactly to plan. Nobody mentions it again. Then everyone gets lost walking back. Years later, the wrong turn is the story you still tell. The surprise needed time to happen. Next time you plan a visit, leave an afternoon empty together.",
+          "topic": "turning points",
+          "treatment_id": "treatment-405fea908f9105f1d3469770",
+          "visual": "trace",
+          "voice": "af_heart"
+        },
+        "source_anchor": "In contrast, you are likely to get a positive surprise when you have low expectations, which is likely the case during a \"normal day\". It\u2019s hard to match perfection, and easy to beat normal. Because of this, **it's more likely quality moments come out of chance.**",
+        "source_claim_id": "claim-9d5f86908809a93b97695f4b",
+        "source_file": "src/content/blog/2020_02_26_time/index.md",
+        "source_sha256": "1375179a4064a4563efda8610093a7120aaa7aaf6014da8486925a8829a940a4",
+        "source_url": "https://leonlins.com/writing/time",
+        "treatment_id": "treatment-405fea908f9105f1d3469770",
+        "trial": false,
+        "video_path": "downloads/1914688e228a4e65fec24a0058231a166b14a83f3e9857a593f2eebc81976afd.mp4",
+        "video_sha256": "1914688e228a4e65fec24a0058231a166b14a83f3e9857a593f2eebc81976afd",
+        "video_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/abpa-61b3c0b7de4ee43807ed4a81/1914688e228a4e65fec24a0058231a166b14a83f3e9857a593f2eebc81976afd.mp4",
+        "visual_style": "trace",
+        "voice": "af_heart"
+      },
+      "promoted_at": "2026-12-16T08:02:24.124127+00:00"
     },
     "abpa-63d43de3e53fe505a692d762": {
       "envelope_sha256": "dab109ce2bd479bf1f4c3ae92cad857e60d18231479d690ce259434a2666ff7c",
@@ -4535,6 +5079,278 @@
         "voice": "af_nicole"
       },
       "promoted_at": "2026-11-27T23:43:48.046784+00:00"
+    },
+    "abpa-e876ac4dfde570012c02f1c8": {
+      "envelope_sha256": "0cdb87c9f7ce782bc45ab188230aa7f877fe016035b761ee0b38b44eb54917c5",
+      "envelope_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/manifests/0cdb87c9f7ce782bc45ab188230aa7f877fe016035b761ee0b38b44eb54917c5.json",
+      "manifest": {
+        "account": "avoidboringpeople",
+        "admission": {
+          "arithmetic": "NOT_APPLICABLE_NUMERIC_CLAIMS_EXCLUDED",
+          "claim_id": "claim-adcdd139996ef8c7d86f9059",
+          "context": "HYPOTHETICAL_EXERCISE_WITH_CAPTION_CREDIT",
+          "factual_text_sha256": "0a4ac6e8bd65c0dea488d2ebd4fe2d3e6939692848e1f42165c6d40baa337f7c",
+          "human_approval_required": false,
+          "policy_digest": "1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb",
+          "policy_version": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "quality": {
+            "checks": [
+              "decode",
+              "ffprobe",
+              "faststart",
+              "source_anchor_and_hash",
+              "caption_exact_text_and_measured_word_timings",
+              "audio_clipping"
+            ],
+            "duration_seconds": 19.133333,
+            "independent_asr_word_error_rate": 0.0,
+            "loudness_lufs": -16.2,
+            "presenter_peak_allocated_mib": null,
+            "presenter_seconds": null,
+            "qa_digest": "cad8460d1fce4a60db8455b7b521fea37968a4f210a48b4db4696c4884e54eaf",
+            "qualifications_audible": true,
+            "render_seconds": 7.233800014997541,
+            "status": "PASS",
+            "text_bounds": [
+              109,
+              297,
+              884,
+              1450
+            ],
+            "true_peak_dbtp": -1.85,
+            "voice_peak_allocated_mib": 909.64892578125,
+            "voice_seconds": 0.3653425930024241
+          },
+          "rights": "OWNED_NONQUOTED_PROSE_ONLY",
+          "runtime_digest": "e3d9e4320b4894cdff8752d9484e653836e1f0ed6deccf872cd8a4c79b824751",
+          "source_fidelity": "FIXED_ESSAY_ILLUSTRATION"
+        },
+        "admitted_at": "2026-12-14T05:30:42.427375+00:00",
+        "admitted_by": "ABP-AUTO-OWNED-COMMENTARY-1",
+        "ai_generated": true,
+        "artifact_type": "abp_auto_manifest_v1",
+        "audience": {
+          "intended_viewer": "Readers interested in communication",
+          "position": "essay_readers",
+          "promised_payoff": "Next time, offer one honest detail and leave room for their answer.",
+          "specific_problem": "Imagine someone asks how the move went. You could say fine, or admit you still eat dinner alone most nights."
+        },
+        "auto_signature": "RIB4zrGKmzfbNRSALsI9N0lZ+YKMF4vvTqdLyaAr27N//uLveu7gzI3jujTUB8VE8SiRd5NQfpch1/lIAQ70AQ==",
+        "caption": "How do acquaintances become friends?\n\nNext time, offer one honest detail and leave room for their answer.\n\nInspired by Leon Lin\u2019s essay at https://leonlins.com/writing/friends\n\nAI-generated narration and script. Original motion graphics.",
+        "caption_strategy": "source_question",
+        "claim_id": "claim-adcdd139996ef8c7d86f9059",
+        "concept_id": "abpa-e876ac4dfde570012c02f1c8",
+        "creative_format": "narrated_motion_graphics",
+        "creative_spec_hash": "16991440777df89248ff79c5c06364cfc357a6f0af9a8cfb16ddf74661fb64e3",
+        "creative_trial": {
+          "arm": "control",
+          "block": {
+            "source_article": "https://leonlins.com/writing/friends",
+            "topic": "communication"
+          },
+          "control": {
+            "audience": "essay_readers",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "episode_id": "episode-b546c99646d1a658af24e686",
+          "factor": "visual_hook",
+          "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+          "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+          "max_posts_per_arm": 3,
+          "measurement_receipt_keys": [
+            "concept_id-24h",
+            "concept_id-48h",
+            "concept_id-7d"
+          ],
+          "owned_site_campaign": null,
+          "primary_outcomes": [
+            "account_net_followers",
+            "qualified_owned_site_outcomes"
+          ],
+          "primary_variable": "opening",
+          "protocol": "ABP-CREATIVE-002",
+          "specification": {
+            "audience": "essay_readers",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "stop_conditions": {
+            "days_after_first_publication": 14,
+            "max_distinct_claims_per_arm": 3,
+            "unsafe_or_saturated_supply": "defer; never relax QA"
+          },
+          "unit": "distinct_owned_claim_graphics_only"
+        },
+        "cta_type": "practice",
+        "duration_seconds": 19.133333,
+        "experiment_bucket": "exploration",
+        "experiment_hypothesis": "episode-b546c99646d1a658af24e686 / visual_hook / control",
+        "format": "REELS",
+        "graduation_strategy": null,
+        "hook_structure": "question",
+        "model_provenance": {
+          "alignment_model_revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+          "fictional_portrait_sha256": null,
+          "presenter_model_revision": null,
+          "rights": "Kokoro Apache2; Lato OFL1.1; original graphics; fictional portrait; FlashHead Pro DiT/WanVAE Apache2; no external clips/music",
+          "voice_engine": "kokoro==0.9.4",
+          "voice_model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+        },
+        "pair_id": "autopair-17b5e2f28d47e877393c",
+        "pair_role": "graphics",
+        "presentation_signature": {
+          "audience": "essay_readers",
+          "layout": "exchange",
+          "structure": "question"
+        },
+        "release_after": "2026-12-14T05:30:42.427380+00:00",
+        "research_evidence_id": null,
+        "research_origin": "article_first_control",
+        "review_status": "AUTO_ADMITTED",
+        "script": {
+          "audience": {
+            "intended_viewer": "Readers interested in communication",
+            "position": "essay_readers",
+            "promised_payoff": "Next time, offer one honest detail and leave room for their answer.",
+            "specific_problem": "Imagine someone asks how the move went. You could say fine, or admit you still eat dinner alone most nights."
+          },
+          "auto_policy": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "caption_strategy": "source_question",
+          "caption_words": 5,
+          "claim_id": "claim-adcdd139996ef8c7d86f9059",
+          "concept_id": "abpa-e876ac4dfde570012c02f1c8",
+          "copyright_basis": "owned_nonquoted_commentary",
+          "creative_spec_hash": "16991440777df89248ff79c5c06364cfc357a6f0af9a8cfb16ddf74661fb64e3",
+          "creative_trial": {
+            "arm": "control",
+            "block": {
+              "source_article": "https://leonlins.com/writing/friends",
+              "topic": "communication"
+            },
+            "control": {
+              "audience": "essay_readers",
+              "layout": "exchange",
+              "structure": "question"
+            },
+            "episode_id": "episode-b546c99646d1a658af24e686",
+            "factor": "visual_hook",
+            "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+            "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+            "max_posts_per_arm": 3,
+            "measurement_receipt_keys": [
+              "concept_id-24h",
+              "concept_id-48h",
+              "concept_id-7d"
+            ],
+            "owned_site_campaign": null,
+            "primary_outcomes": [
+              "account_net_followers",
+              "qualified_owned_site_outcomes"
+            ],
+            "primary_variable": "opening",
+            "protocol": "ABP-CREATIVE-002",
+            "specification": {
+              "audience": "essay_readers",
+              "layout": "exchange",
+              "structure": "question"
+            },
+            "stop_conditions": {
+              "days_after_first_publication": 14,
+              "max_distinct_claims_per_arm": 3,
+              "unsafe_or_saturated_supply": "defer; never relax QA"
+            },
+            "unit": "distinct_owned_claim_graphics_only"
+          },
+          "cta_type": "practice",
+          "experiment_bucket": "exploration",
+          "experiment_hypothesis": "episode-b546c99646d1a658af24e686 / visual_hook / control",
+          "graphic_labels": [
+            "How was the move?",
+            "A little lonely.",
+            "Me too."
+          ],
+          "hook_structure": "question",
+          "hook_type": "question",
+          "label": "How do acquaintances become friends?",
+          "pair_id": "autopair-17b5e2f28d47e877393c",
+          "pair_role": "graphics",
+          "presentation_signature": {
+            "audience": "essay_readers",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "presenter": false,
+          "research_evidence_id": null,
+          "research_origin": "article_first_control",
+          "scenes": [
+            {
+              "detail": "communication",
+              "headline": "How do acquaintances become friends?",
+              "narration": "How do acquaintances become friends?"
+            },
+            {
+              "detail": "communication",
+              "headline": "How was the move?",
+              "narration": "Imagine someone asks how the move went. You could say fine, or admit you still eat dinner alone most nights."
+            },
+            {
+              "detail": "communication",
+              "headline": "A little lonely.",
+              "narration": "That little detail gives them a chance to share something real too. They might need more time."
+            },
+            {
+              "detail": "communication",
+              "headline": "Me too.",
+              "narration": "Next time, offer one honest detail and leave room for their answer."
+            }
+          ],
+          "source_anchor": "We've learnt over time to keep certain details of our lives more private. As we get to know someone better, we start to offer up more information about ourselves and see if the other party responds favourably. Everyone is dealing with problems, but few people are comfortable sharing that right off the bat with an acquaintance. We fear judgement and oversharing of too much information. Why do so many people have one 'face' they reveal in the workplace and another they show to friends outside of work? We recognise there are boundaries that we'd rather maintain.",
+          "source_claim_id": "claim-adcdd139996ef8c7d86f9059",
+          "source_date": "2019-08-18",
+          "source_file": "src/content/blog/2019_08_18_friends/index.md",
+          "source_sha256": "927a41d27f036c8bdb9243f1c9cfacc1a96ee050e3ba65e65b8ed9c3c664a562",
+          "source_url": "https://leonlins.com/writing/friends",
+          "standalone_context": {
+            "payoff": "Next time, offer one honest detail and leave room for their answer.",
+            "situation": "Imagine someone asks how the move went. You could say fine, or admit you still eat dinner alone most nights.",
+            "subject": "acquaintances"
+          },
+          "template_parameters": {
+            "creative": {
+              "arm": 0,
+              "control": {
+                "audience": "essay_readers",
+                "layout": "exchange",
+                "structure": "question"
+              },
+              "evidence": null,
+              "factor": "visual_hook",
+              "protocol": "ABP-CREATIVE-002"
+            },
+            "hook": 0,
+            "series": "friends"
+          },
+          "text": "How do acquaintances become friends? Imagine someone asks how the move went. You could say fine, or admit you still eat dinner alone most nights. That little detail gives them a chance to share something real too. They might need more time. Next time, offer one honest detail and leave room for their answer.",
+          "topic": "communication",
+          "treatment_id": "treatment-86d1367846fa88f5ec55b329",
+          "visual": "exchange",
+          "voice": "af_heart"
+        },
+        "source_anchor": "We've learnt over time to keep certain details of our lives more private. As we get to know someone better, we start to offer up more information about ourselves and see if the other party responds favourably. Everyone is dealing with problems, but few people are comfortable sharing that right off the bat with an acquaintance. We fear judgement and oversharing of too much information. Why do so many people have one 'face' they reveal in the workplace and another they show to friends outside of work? We recognise there are boundaries that we'd rather maintain.",
+        "source_claim_id": "claim-adcdd139996ef8c7d86f9059",
+        "source_file": "src/content/blog/2019_08_18_friends/index.md",
+        "source_sha256": "927a41d27f036c8bdb9243f1c9cfacc1a96ee050e3ba65e65b8ed9c3c664a562",
+        "source_url": "https://leonlins.com/writing/friends",
+        "treatment_id": "treatment-86d1367846fa88f5ec55b329",
+        "trial": false,
+        "video_path": "downloads/4fbf8b8d8595db6edb93a24c9fd5170e180f20caa3e4edc0b687c2d36f4268fb.mp4",
+        "video_sha256": "4fbf8b8d8595db6edb93a24c9fd5170e180f20caa3e4edc0b687c2d36f4268fb",
+        "video_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/abpa-e876ac4dfde570012c02f1c8/4fbf8b8d8595db6edb93a24c9fd5170e180f20caa3e4edc0b687c2d36f4268fb.mp4",
+        "visual_style": "exchange",
+        "voice": "af_heart"
+      },
+      "promoted_at": "2026-12-16T08:02:24.124127+00:00"
     }
   },
   "last_account": {
