@@ -6603,7 +6603,7 @@
       "created_at": "2026-12-16T18:55:00.296271+00:00",
       "sha256": "5f6c84704cdcd7e3d5b5e6533e5261688934e4a93960c4342832bf331c3208cd",
       "source_url": "https://leonlins.com/writing/hoppin",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-13053090d83866ba1384f645": {
