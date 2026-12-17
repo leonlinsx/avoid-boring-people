@@ -6730,10 +6730,11 @@
     "abpa-0b90773fa2da9efe30da7b56": {
       "ai_generated": true,
       "concept_id": "abpa-0b90773fa2da9efe30da7b56",
+      "container_id": "18141322135753300",
       "created_at": "2026-12-17T14:24:33.161333+00:00",
       "sha256": "00fc3fbcdf9937b05c9f135c01e95fcd5be79ecc1d7a388b5d777cd25a5c6af8",
       "source_url": "https://leonlins.com/writing/algo",
-      "status": "reserved",
+      "status": "container_created",
       "trial": false
     },
     "abpa-13053090d83866ba1384f645": {
