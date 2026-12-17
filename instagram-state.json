@@ -7063,7 +7063,7 @@
       "created_at": "2026-12-17T00:55:25.948296+00:00",
       "sha256": "1914688e228a4e65fec24a0058231a166b14a83f3e9857a593f2eebc81976afd",
       "source_url": "https://leonlins.com/writing/time",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-63d43de3e53fe505a692d762": {
