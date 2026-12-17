@@ -6734,7 +6734,7 @@
       "created_at": "2026-12-17T14:24:33.161333+00:00",
       "sha256": "00fc3fbcdf9937b05c9f135c01e95fcd5be79ecc1d7a388b5d777cd25a5c6af8",
       "source_url": "https://leonlins.com/writing/algo",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-13053090d83866ba1384f645": {
