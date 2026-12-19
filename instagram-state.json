@@ -258,6 +258,12 @@
       "captured_at": "2026-12-19T13:35:23.984316+00:00",
       "followers_count": 0,
       "media_count": 78
+    },
+    "20261219T175432Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-19T17:54:33.469453+00:00",
+      "followers_count": 0,
+      "media_count": 78
     }
   },
   "archive_head": {
@@ -5715,7 +5721,7 @@
     "followers_count": 0,
     "media_count": 75
   },
-  "last_measurement_at": "2026-12-19T13:35:23.400731+00:00",
+  "last_measurement_at": "2026-12-19T17:54:32.595870+00:00",
   "last_published_at": "2026-12-17T14:25:48.502036+00:00",
   "last_quota": {
     "limit": 50,
@@ -5810,7 +5816,7 @@
   },
   "measurement_health": {
     "attempted": 1,
-    "checked_at": "2026-12-19T13:35:23.400731+00:00",
+    "checked_at": "2026-12-19T17:54:32.595870+00:00",
     "failures": [],
     "new_snapshots": 1,
     "remaining_due": 0,
@@ -5996,6 +6002,36 @@
       },
       "published_at": "2026-12-17T14:25:48.502036+00:00",
       "window": "24h"
+    },
+    "abpa-0b90773fa2da9efe30da7b56-48h": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 51.47924330138889,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-12-19T17:54:33.777921+00:00",
+      "concept_id": "abpa-0b90773fa2da9efe30da7b56",
+      "media_id": "18136613845688758",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 0,
+        "likes": 0,
+        "reach": 0,
+        "reels_skip_rate": 0,
+        "saved": 0,
+        "shares": 0,
+        "views": 0
+      },
+      "published_at": "2026-12-17T14:25:48.502036+00:00",
+      "window": "48h"
     },
     "abpa-13053090d83866ba1384f645-24h": {
       "account": "avoidboringpeople",
