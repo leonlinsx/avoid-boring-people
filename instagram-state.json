@@ -252,6 +252,12 @@
       "captured_at": "2026-12-19T06:58:33.365492+00:00",
       "followers_count": 0,
       "media_count": 78
+    },
+    "20261219T133523Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-19T13:35:23.984316+00:00",
+      "followers_count": 0,
+      "media_count": 78
     }
   },
   "archive_head": {
@@ -5709,7 +5715,7 @@
     "followers_count": 0,
     "media_count": 75
   },
-  "last_measurement_at": "2026-12-19T06:58:32.584859+00:00",
+  "last_measurement_at": "2026-12-19T13:35:23.400731+00:00",
   "last_published_at": "2026-12-17T14:25:48.502036+00:00",
   "last_quota": {
     "limit": 50,
@@ -5803,10 +5809,10 @@
     }
   },
   "measurement_health": {
-    "attempted": 0,
-    "checked_at": "2026-12-19T06:58:32.584859+00:00",
+    "attempted": 1,
+    "checked_at": "2026-12-19T13:35:23.400731+00:00",
     "failures": [],
-    "new_snapshots": 0,
+    "new_snapshots": 1,
     "remaining_due": 0,
     "status": "healthy"
   },
@@ -6649,6 +6655,36 @@
         "views": 2
       },
       "published_at": "2026-11-27T05:02:10.839351+00:00",
+      "window": "7d"
+    },
+    "abpa-beb2dde56ebd3d7ef9f018d2-7d": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 174.33168981416665,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-12-19T13:35:24.137468+00:00",
+      "concept_id": "abpa-beb2dde56ebd3d7ef9f018d2",
+      "media_id": "18459355474123448",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 2920,
+        "likes": 0,
+        "reach": 9,
+        "reels_skip_rate": 90.9,
+        "saved": 0,
+        "shares": 0,
+        "views": 11
+      },
+      "published_at": "2026-12-12T07:15:30.054137+00:00",
       "window": "7d"
     },
     "abpa-c8cebf2b996c63ce88458c5f-48h": {
