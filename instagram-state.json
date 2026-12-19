@@ -240,6 +240,12 @@
       "captured_at": "2026-12-18T22:27:01.441335+00:00",
       "followers_count": 0,
       "media_count": 78
+    },
+    "20261219T014132Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-19T01:41:32.842953+00:00",
+      "followers_count": 0,
+      "media_count": 78
     }
   },
   "archive_head": {
@@ -5697,7 +5703,7 @@
     "followers_count": 0,
     "media_count": 75
   },
-  "last_measurement_at": "2026-12-18T22:27:00.835360+00:00",
+  "last_measurement_at": "2026-12-19T01:41:32.473483+00:00",
   "last_published_at": "2026-12-17T14:25:48.502036+00:00",
   "last_quota": {
     "limit": 50,
@@ -5792,7 +5798,7 @@
   },
   "measurement_health": {
     "attempted": 1,
-    "checked_at": "2026-12-18T22:27:00.835360+00:00",
+    "checked_at": "2026-12-19T01:41:32.473483+00:00",
     "failures": [],
     "new_snapshots": 1,
     "remaining_due": 0,
@@ -6428,6 +6434,36 @@
       },
       "published_at": "2026-12-17T00:56:39.364541+00:00",
       "window": "24h"
+    },
+    "abpa-61b3c0b7de4ee43807ed4a81-48h": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 48.748217135833336,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-12-19T01:41:32.946230+00:00",
+      "concept_id": "abpa-61b3c0b7de4ee43807ed4a81",
+      "media_id": "18052211636837380",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 0,
+        "likes": 0,
+        "reach": 0,
+        "reels_skip_rate": 0,
+        "saved": 0,
+        "shares": 0,
+        "views": 0
+      },
+      "published_at": "2026-12-17T00:56:39.364541+00:00",
+      "window": "48h"
     },
     "abpa-63d43de3e53fe505a692d762-24h": {
       "account": "avoidboringpeople",
