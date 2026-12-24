@@ -274,11 +274,20 @@ def _send_to_relay(relay_url: str, event: dict, timeout: int = RELAY_TIMEOUT_SEC
 
     with connect(relay_url, open_timeout=timeout, close_timeout=timeout) as socket:
         socket.send(json.dumps(["EVENT", event]))
-        raw = socket.recv(timeout=timeout)
-    try:
-        response = json.loads(raw)
-    except (TypeError, ValueError):
-        raise RuntimeError(f"Nostr relay {relay_url} returned a non-JSON response")
+        deadline = time.monotonic() + timeout
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError(f"Nostr relay {relay_url} timed out waiting for OK")
+            raw = socket.recv(timeout=remaining)
+            try:
+                response = json.loads(raw)
+            except (TypeError, ValueError):
+                raise RuntimeError(f"Nostr relay {relay_url} returned a non-JSON response")
+            # A NIP-42 challenge can precede the event's NIP-01 acknowledgement.
+            if isinstance(response, list) and response[:1] == ["AUTH"]:
+                continue
+            break
     if not isinstance(response, list) or len(response) < 3 or response[0] != "OK" or response[1] != event["id"]:
         raise RuntimeError(f"Nostr relay {relay_url} rejected the event: {raw}")
     if response[2] is not True:
