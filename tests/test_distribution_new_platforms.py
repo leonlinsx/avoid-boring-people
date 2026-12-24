@@ -166,6 +166,29 @@ def test_send_to_relay_accepts_ok(monkeypatch):
     assert json.loads(socket.sent[0]) == ["EVENT", event]
 
 
+def test_send_to_relay_waits_for_ack_after_auth(monkeypatch):
+    event = {"id": "note"}
+    socket = _stub_websocket(monkeypatch, ['["AUTH","challenge"]', '["OK","note",true,""]'])
+    nostr._send_to_relay("wss://relay.test", event)
+    assert [json.loads(raw) for raw in socket.sent] == [["EVENT", event]]
+
+
+def test_send_to_relay_preserves_auth_required_rejection(monkeypatch):
+    replies = ['["AUTH","challenge"]', '["OK","note",false,"auth-required: login"]']
+    _stub_websocket(monkeypatch, replies)
+    with pytest.raises(RuntimeError, match="auth-required"):
+        nostr._send_to_relay("wss://relay.test", {"id": "note"})
+
+
+def test_send_to_relay_auth_does_not_reset_deadline(monkeypatch):
+    socket = _stub_websocket(monkeypatch, ['["AUTH","challenge"]'] * 2)
+    ticks = iter([0, 0, 1, 2])
+    monkeypatch.setattr(nostr, "time", types.SimpleNamespace(monotonic=lambda: next(ticks)))
+    with pytest.raises(TimeoutError):
+        nostr._send_to_relay("wss://relay.test", {"id": "note"}, timeout=2)
+    assert len(socket.sent) == 1
+
+
 def test_send_to_relay_rejects_ok_false(monkeypatch):
     event = nostr.build_note_event("Hello", FIXED_SECKEY, created_at=1)
     reply = json.dumps(["OK", event["id"], False, "blocked: spam"])
