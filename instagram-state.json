@@ -300,6 +300,12 @@
       "captured_at": "2026-12-24T07:52:27.079134+00:00",
       "followers_count": 0,
       "media_count": 81
+    },
+    "20261224T155523Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-24T15:55:23.505412+00:00",
+      "followers_count": 0,
+      "media_count": 81
     }
   },
   "archive_head": {
@@ -4511,7 +4517,7 @@
     "followers_count": 0,
     "media_count": 75
   },
-  "last_measurement_at": "2026-12-24T07:52:26.763625+00:00",
+  "last_measurement_at": "2026-12-24T15:55:23.307310+00:00",
   "last_published_at": "2026-12-17T14:25:48.502036+00:00",
   "last_quota": {
     "limit": 50,
@@ -4564,7 +4570,7 @@
   },
   "measurement_health": {
     "attempted": 1,
-    "checked_at": "2026-12-24T07:52:26.763625+00:00",
+    "checked_at": "2026-12-24T15:55:23.307310+00:00",
     "failures": [],
     "new_snapshots": 1,
     "remaining_due": 0,
@@ -4810,6 +4816,36 @@
       },
       "published_at": "2026-12-17T14:25:48.502036+00:00",
       "window": "48h"
+    },
+    "abpa-0b90773fa2da9efe30da7b56-7d": {
+      "account": "avoidboringpeople",
+      "actual_age_hours": 169.4930800363889,
+      "availability": {
+        "comments": "available",
+        "ig_reels_avg_watch_time": "available",
+        "likes": "available",
+        "reach": "available",
+        "reels_skip_rate": "available",
+        "saved": "available",
+        "shares": "available",
+        "views": "available"
+      },
+      "captured_at": "2026-12-24T15:55:23.590167+00:00",
+      "concept_id": "abpa-0b90773fa2da9efe30da7b56",
+      "media_id": "18136613845688758",
+      "metrics": {
+        "comments": 0,
+        "follows": null,
+        "ig_reels_avg_watch_time": 0,
+        "likes": 0,
+        "reach": 0,
+        "reels_skip_rate": 0,
+        "saved": 0,
+        "shares": 0,
+        "views": 0
+      },
+      "published_at": "2026-12-17T14:25:48.502036+00:00",
+      "window": "7d"
     },
     "abpa-383f2ebd4078698a6bcc65e0-24h": {
       "account": "avoidboringpeople",
