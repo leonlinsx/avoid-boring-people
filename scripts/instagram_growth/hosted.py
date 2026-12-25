@@ -17,7 +17,7 @@ from datetime import datetime, timezone, timedelta
 import requests
 from scripts.instagram_growth import reel_pilot as pilot, rolling_queue as queue
 from scripts.instagram_growth import scorecard, retention
-from scripts.instagram_growth.autonomy import promotion
+from scripts.instagram_growth.autonomy import promotion, learning
 
 REPO = 'leonlinsx/avoid-boring-people'
 BRANCH = 'abp-instagram-state'
@@ -181,6 +181,24 @@ def source_check(item):
         raise StateError('approved source has changed')
 
 
+def automatic_queue(state, canary=False):
+    items = promotion.eligible(state, os.getenv('ABP_AUTO_MODE','off'), canary=canary,
+                               legacy=scorecard.load_manifests(QUEUE_DIR))
+    if os.getenv('ABP_WRITING_EXPERIMENT') == 'true' and not canary:
+        items = [m for m in items if m.get('creative_trial', {}).get('factor') in ('writing_hook', 'visual_hook')]
+    return items
+
+
+def active_inventory(state, now):
+    if os.getenv('ABP_WRITING_EXPERIMENT') != 'true':
+        return scorecard.inventory(all_manifests(state), state, now)
+    # The active series has no manual fallback. Only count what the publisher
+    # can select before rolling spacing, account checks and live API quota.
+    report = scorecard.inventory(automatic_queue(state), state, now)
+    report['days_since_publication'] = learning.stalled(state, now)
+    return report
+
+
 def publish_one(store, concept=None, *, is_pilot=False, auto_canary=False):
     state=store.state
     maximum=int(os.getenv('ABP_REELS_MAX_PER_24H','3'))
@@ -188,10 +206,8 @@ def publish_one(store, concept=None, *, is_pilot=False, auto_canary=False):
     if not is_pilot and (not state.get('pilot_verified') or os.getenv('ABP_REELS_PUBLISH')!='enabled'):
         raise StateError('kill switch or unverified pilot prevents scheduling')
     now=datetime.now(timezone.utc)
-    auto=promotion.eligible(state,os.getenv('ABP_AUTO_MODE','off'),canary=auto_canary,legacy=scorecard.load_manifests(QUEUE_DIR))
+    auto=automatic_queue(state,auto_canary)
     writing_only = os.getenv('ABP_WRITING_EXPERIMENT') == 'true' and not (auto_canary or is_pilot)
-    if writing_only:
-        auto = [m for m in auto if m.get('creative_trial', {}).get('factor') in ('writing_hook', 'visual_hook')]
     if auto_canary:
         if state.get('auto_canary_verified'):raise StateError('automatic canary already passed; never repeat it')
         # This ID is a fixed low-risk source-exact graphics treatment, not feed-selected code.
@@ -346,6 +362,8 @@ def weekly(store):
     # Fresh account evidence and due age windows precede production advice.
     measure(store)
     report=scorecard.build(store.state,all_manifests(store.state))
+    if os.getenv('ABP_WRITING_EXPERIMENT') == 'true':
+        report['inventory'] = active_inventory(store.state, datetime.now(timezone.utc))
     report['retention']=retention.health(store.state,getattr(store,'cold',None))
     # Keep detailed rows in downloadable artifacts, not repeated in the CAS ledger.
     store.state['weekly_review']={k:v for k,v in report.items() if k not in ('rows','equal_target_age_cohorts')}
@@ -360,7 +378,9 @@ def weekly(store):
 
 
 def inventory_health(store):
-    report=scorecard.inventory(all_manifests(store.state),store.state,datetime.now(timezone.utc))
+    report=active_inventory(store.state,datetime.now(timezone.utc))
+    if (report.get('days_since_publication') or 0) >= 3:
+        print(f"::warning::ABP last Reel was {report['days_since_publication']} days ago. Check the batch review, inventory and monthly allowance.")
     print(json.dumps({'instagram_inventory':report},indent=2))
     if report['level']!='OK':
         message=f"ABP inventory {report['level']}: {report['approved_unpublished']} approved unpublished; target21; never auto-approve to fill quota"

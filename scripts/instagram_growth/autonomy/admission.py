@@ -219,6 +219,12 @@ def verify_manifest(item):
     elif (admission.get('policy_digest') == '1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb'
           and admission.get('runtime_digest') == 'e3d9e4320b4894cdff8752d9484e653836e1f0ed6deccf872cd8a4c79b824751'):
         compatible = True
+    # #175 can still verify historical, unchanged scripts, never a field trial.
+    if item['script']['template_parameters'].get('series', '').startswith('try-'):
+        compatible = False
+    elif (admission.get('policy_digest') == '1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb'
+          and admission.get('runtime_digest') == '5804f85290e77a51ca8145823f474b3ef171ea15063a58954e15f7da7ca5c86f'):
+        compatible = True
     if item.get('ai_generated') is not True:
         raise policy.Quarantine('missing_ai_disclosure')
     if not compatible and admission['runtime_digest']!=runtime_digest():raise policy.Quarantine('stale_or_changed_auto_policy')

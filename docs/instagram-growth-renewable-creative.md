@@ -176,3 +176,55 @@ shares and saves at equal ages. Inspect account follower change separately.
 Different essays, time slots and layout-specific topics confound comparisons.
 Close after 14 days from first publication even with missing evidence. At
 exhaustion review the evidence before authoring another set. Never replay.
+
+## Starting from zero followers
+
+The active visual series counts distinct published receipts for the six replies
+and their exercise follow-ups. Generated files and pending uploads earn no
+credit. The planner reserves at most the remaining places in a set of six,
+keeps the three-draft cap and skips closed episodes during recovery. The
+publisher still enforces the existing release, repetition, safety, budget and
+account checks. A healthy scheduled run can publish nothing. Check eligible
+inventory, days since publication and the local monthly operation ledger.
+
+Review the last complete six at 168–192 hours per Reel. Compare the closest
+account snapshot within a day before the first publication with the first
+within a day after the last seven-day mark. This is net account growth.
+Neither the account change nor website activity identifies individual Reel
+conversions. Missing reach or follower boundaries pause decisions for review.
+The existing 100-reach comparison floor stays in place. Below it, median reach
+by layout or opening across at least two sources can guide exploration only.
+
+- Without growth, median reach below 20 or median reported skip rate of at
+  least 65% prioritizes different layouts. Otherwise test a clearer follow
+  request. Both paths use new exercises. A repeated request gives way to a
+  spoken practical example with the follow request on screen.
+- With growth, test a guide invitation if website results lag. If both guide
+  sessions and essay clicks increase, prioritize promising layouts on other
+  sources. If Analytics is unavailable, allow nine days for a weekly reading,
+  then explore without calling a winner.
+- Stop the format after twelve consecutive posts with no saves, shares or
+  net growth, measured at six-post boundaries. Missing interactions need
+  review. Stop for new source material if fewer than six unused exercises
+  remain (currently after at most 18 posts). Reassess the channel at 30.
+  Never replenish by renaming a passage or reopening an expired episode.
+
+### Private website reading
+
+On the producer machine run `python -m scripts.instagram_growth.autonomy.outcomes`
+from current main. It reads the restored public ledger and prints the last
+complete set's guide and dates. After two complete days of reporting lag, use
+the leonlins GA4 property for both inclusive date ranges. Use landing-page
+sessions on the exact guide path (ignore query strings) and event count for
+`abp_reply_essay` on /reply or `abp_try_essay` on /try. Keep the same filters
+in both periods. The dates are UTC publication calendar dates applied to GA
+reporting days, so boundary hours may differ. These are all-source directional
+signals. A tagged Instagram profile link helps distinguish referral traffic.
+Do not substitute total site traffic, copy clicks, suppressed rows or guessed
+zeroes.
+
+Append `--window PATH START END PRIOR_START PRIOR_END --counts SESSIONS ACTIONS PRIOR_SESSIONS PRIOR_ACTIONS`
+to the same command. It checks the exact period and stores one private aggregate
+in the existing local worker directory. Only the category goes to the signed
+factory report. The local weekly review needs a running machine and a signed-in
+Analytics session. Neither the publisher nor CI receives Analytics credentials.

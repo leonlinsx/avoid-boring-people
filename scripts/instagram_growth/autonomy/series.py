@@ -14,6 +14,16 @@ REPLIES = json.loads((Path(__file__).parents[1] / 'specs/replies.json').read_tex
 REPLY_CONTROL = dict(layout='exchange', structure='question', audience='better_replies')
 
 
+# The planner excludes prior reservations across all CTA variants.
+NEXT = ('microwave', 'gatekeep', 'premortem', 'secret', 'turtle', 'specialist',
+        'feedback', 'art_history', 'write', 'aphantasia', 'why', 'community',
+        'picasso', 'minmax', 'zipf')
+
+
+def field_control(layout, focus):
+    return dict(layout=layout, structure='question', audience='field_'+focus)
+
+
 def control(layout):
     return dict(layout=layout, structure='question', audience='essay_readers')
 
@@ -23,6 +33,11 @@ def build(slug):
     reply = key in REPLIES
     if reply:
         slug = key.removeprefix('reply-')
+    focus = None
+    if key.startswith(('try-site-', 'try-follow-', 'try-practice-')):
+        _, focus, slug = key.split('-', 2)
+        if slug not in NEXT:
+            raise policy.Quarantine('unknown_series_source')
     if slug not in BRIEFS:
         raise policy.Quarantine('unknown_series_source')
     brief = REPLIES[key] if reply else BRIEFS[slug]
@@ -39,6 +54,14 @@ def build(slug):
     layout, lines, labels = brief['layout'], brief['narration'], brief['labels']
     value = dict(protocol=renewal.PROTOCOL, factor='visual_hook', control=REPLY_CONTROL.copy() if reply else control(layout),
                  arm=brief['arm'], evidence=None)
+    if focus:
+        value['control'] = field_control(layout, focus)
+        lines = list(lines)
+        # The next contrast spends the closing beat on the concrete exercise
+        # itself. Keep the follow request visible instead of speaking it.
+        if focus != 'practice':
+            lines[3] = ('Follow for one thinking exercise at a time.' if focus == 'follow'
+                        else 'Try the exercise in the guide on screen.')
     structure = renewal.specification(value)['structure']
     topic = TOPICS[layout]
     source = 'https://leonlins.com/writing/' + slug
@@ -64,4 +87,9 @@ def build(slug):
         item['standalone_context']['payoff'] = lines[2]
         item['scenes'][3]['narration'] = brief['why'] + ' ' + lines[3]
         item['cta_type'] = 'follow'
+    if focus:
+        payoff = lines[3] if focus == 'practice' else lines[2]
+        item['audience'].update(position='field_'+focus, promised_payoff=payoff)
+        item['standalone_context']['payoff'] = payoff
+        item['cta_type'] = focus
     return policy.validate(renewal.finalize(item, value))

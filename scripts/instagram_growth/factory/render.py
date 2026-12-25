@@ -283,7 +283,10 @@ def render(item,preview=False):
     active=word['start']<=t<=word['end']
     text(d,word['word'],x,y,49,GREEN if active else WHITE)
     x+=width+d.textlength(' ',font=font(49))
-  if series and series.startswith('reply-'):
+  if series and series.startswith('try-'):
+   prompt = 'Follow for more thinking exercises' if item['cta_type']!='site' else 'Try it now   /   leonlins.com/try'
+   text(d,prompt,110,1416,35,GREEN)
+  elif series and series.startswith('reply-'):
    text(d,'Copy all six   /   leonlins.com/reply',110,1416,35,GREEN)
   else:
    text(d,'LEONLINS.COM' if series else 'LEONLINS.COM / '+name.upper(),110,1430,20,MUTED)
