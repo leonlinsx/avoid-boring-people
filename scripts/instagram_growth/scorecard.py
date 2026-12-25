@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
+from scripts.instagram_growth.autonomy import learning
 from scripts.instagram_growth import reel_pilot as pilot, rolling_queue as queue, retention
 from scripts.instagram_growth.factory.allocation import production_parameters,plan
 
@@ -300,10 +301,23 @@ def build(state, manifests, now=None):
     failures = [{'concept_id': k, 'status': r.get('status'), 'error_type': r.get('error_type')}
                 for k, r in state.get('receipts', {}).items() if r.get('status') not in ('published', 'confirmed_unpublished')]
     halted=bool(failures or any(x.get('consecutive_failures',0)>=3 for x in state.get('operation_health',{}).values()))
+    decision = learning.decide(state, manifests, now)
+    producer = state.get('auto_health', {}).get('factory', {}).get('learning', {})
+    # Only forward a signed, same-batch website assessment. Raw counts stay local.
+    if (decision.get('window') and producer.get('window') == decision['window']
+            and producer.get('published') == decision['published']
+            and producer.get('follower_delta') == decision['follower_delta']
+            and decision['action'] in ('await_site', 'explore') and producer.get('site') != 'unknown'):
+        decision['producer_site'] = producer.get('site', 'unknown')
+        decision['producer_action'] = producer.get('action')
+    if decision['action'].startswith(('retire_', 'review_')):
+        halted = True
+    decision['days_since_publication'] = learning.stalled(state, now)
     return {'account': pilot.ACCOUNT, 'created_at': now.isoformat(), 'period_start': start.isoformat(),
+            'follower_experiment': decision,
             'followers': follower_result, 'published_total': len(published),
             'recommendation':'STOP' if halted else 'CONTINUE' if repeatable else 'ADJUST',
-            'recommendation_reason':'Resolve publication/operation exceptions.' if halted else 'Bounded follow-up tests; account growth does not causally identify a Reel winner.' if repeatable else 'No follower-backed reproducible pattern yet; preserve controls and explore. Owned-site outcomes remain unavailable.',
+            'recommendation_reason':decision['action'] if decision['action'].startswith(('retire_', 'review_')) else 'Resolve publication/operation exceptions.' if halted else 'Bounded follow-up tests; account growth does not causally identify a Reel winner.' if repeatable else 'No follower-backed reproducible pattern yet; preserve controls and explore.',
             'published_this_week': sum(start <= queue.instant(r['published_at']) <= now for r in published.values()),
             'inventory': inventory(manifests, state, now), 'rows': rows, 'equal_target_age_cohorts': cohorts,
             'matched_presentation_pairs':paired_presentations(rows),
@@ -335,6 +349,13 @@ def markdown(report):
              f"Inventory: {inv['approved_unpublished']} approved unpublished ({inv['level']}); target21; {inv['days_at_max_cadence']:.1f} days at maximum cadence.", '',
              '| Reel | Age | Actual hours | Reach | Views | Shares | Saves | Skip rate | Missing |',
              '|---|---|---:|---:|---:|---:|---:|---:|---|']
+    decision = report.get('follower_experiment', {})
+    if decision:
+        lines[2:2] = [f"Follower experiment — {decision['published']} published, {decision['measured']} measured, "
+                      f"account change {decision['follower_delta']}, median reach {decision['median_reach']}, "
+                      f"site {decision.get('producer_site', decision['site'])}, "
+                      f"next step {decision.get('producer_action', decision['action'])}.",
+                      f"Days since last publication — {decision['days_since_publication']}. A successful check may publish nothing."]
     for r in report['rows']:
         m = r['metrics']; lines.append(f"| {r['concept_id']} | {r['window']} | {r['actual_age_hours']} | {m['reach']} | {m['views']} | {m['shares']} | {m['saved']} | {m['reels_skip_rate']} | {', '.join(r['missing'])} |")
     for title, key in [('Top hypotheses', 'top_hypotheses'), ('Underperforming hypotheses', 'underperforming_hypotheses'), ('Patterns to replicate', 'replication_candidates'), ('Presenter versus graphics pairs','matched_presentation_pairs'), ('Creative protocol','creative_experiments'), ('Renewable creative episodes','renewable_creative'), ('Retention and recovery','retention'), ('Creative learning','creative_learning'), ('Next experiments', 'next_experiments'), ('Pending measurement', 'pending_windows'), ('Publication failures', 'failures'), ('Automatic operations','automatic_operations')]:

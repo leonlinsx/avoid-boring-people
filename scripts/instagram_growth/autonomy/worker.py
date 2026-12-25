@@ -11,6 +11,7 @@ import sys
 import time
 import requests
 from scripts.instagram_growth.autonomy import policy, admission, promotion,creative,research,renewal
+from scripts.instagram_growth.autonomy import learning, outcomes
 from scripts.instagram_growth.factory import allocation
 from scripts.instagram_growth import scorecard,retention
 
@@ -142,14 +143,17 @@ def validate_upload_receipt(manifest,receipt):
         raise RuntimeError('upload receipt does not bind the admitted envelope')
 
 
-def recover(root,key,budget,ledger,limit,graphics=False):
+def recover(root,key,budget,ledger,limit,graphics=False,*,state=None):
     """Resume persisted uploads and untouched paired members; never rerender."""
     completed=[];known=set();quarantined=failed_concepts(root)
+    history = [row['manifest'] for row in (state or {}).get('auto_inventory', {}).values()]
+    now = datetime.now(timezone.utc)
     for pending in sorted((root/'runs').glob('*/*-upload.json')):
         m=json.loads(pending.read_text())['manifest'];known.add(m['concept_id'])
         if m['concept_id'] in renewal.HELD_DRAFTS:continue
         if graphics and m['script']['presenter']:continue
         if len(completed)>=limit:continue
+        if state and learning.closed(m, history, state, now):continue
         if finish_upload(root,pending):completed.append(m['concept_id'])
     for proof in sorted((root/'runs').glob('*/autopair-*/verification.json')):
         out=proof.parent
@@ -159,6 +163,7 @@ def recover(root,key,budget,ledger,limit,graphics=False):
             concept=item['concept_id']
             if graphics and item['presenter']:continue
             if concept in renewal.HELD_DRAFTS:continue
+            if state and learning.closed(item, history, state, now):continue
             if concept in known or (root/'admitted'/f'{concept}.json').exists():continue
             if len(completed)>=limit or budget['attempted']>=40:return completed
             budget['attempted']+=1;write(ledger,budget)
@@ -202,22 +207,33 @@ def writing_plan(state, previous, rejected, now):
     return [], quarantine, slots
 
 
-def series_plan(state, previous, rejected, now):
+def series_plan(state, previous, rejected, now, *, report=None, cycle=None):
     from . import series
     plan, quarantine, slots = writing_plan(state, previous, rejected, now)
     seen = {m['concept_id'] for m in previous}
     pending = [m for m in previous if m.get('creative_trial', {}).get('factor') in ('writing_hook', 'visual_hook')
-               and m['concept_id'] not in state.get('receipts', {})]
-    if len(pending) >= 3:
-        return [], quarantine, slots
-    # Follow the original exchange series only after a full observation window.
+               and m['concept_id'] not in state.get('receipts', {})
+               and not learning.closed(m, previous, state, now)]
     measured = any(renewal.script(m).get('visual') == 'exchange'
                    and m['concept_id'] + '-7d' in state.get('observations', {})
                    for m in previous)
-    replies = series.REPLIES if measured else ()
-    for slug in (*replies, *series.BRIEFS):
-        if slug not in series.REPLIES and plan:
-            return plan, quarantine, slots
+    if measured:
+        decision = learning.decide(state, previous, now, report)
+        slots['learning'] = decision
+        reserved = sum(learning.path_for(m) is not None for m in pending)
+        if decision['published'] % learning.BATCH + reserved >= learning.BATCH:
+            return [], quarantine, slots
+        # A permissioned caption pattern can break a tie only. It cannot
+        # supply copy or override our own observations or admission checks.
+        hook = 'claim' if research.eligible(cycle, now=now) else None
+        choices = learning.candidates(decision, previous, hook)
+    else:
+        choices = series.BRIEFS
+    if len(pending) >= 3:
+        return [], quarantine, slots
+    if not measured and plan:
+        return plan, quarantine, slots
+    for slug in choices:
         try:
             item = series.build(slug)
             if item['concept_id'] in seen or item['concept_id'] in rejected:
@@ -379,7 +395,7 @@ def main():
                 print(json.dumps(report),flush=True)
                 return
             args.limit=min(args.limit,capacity['uploads'])
-        recovered=[] if args.dry_run else recover(root,key,budget,ledger,args.limit,graphics=graphics)
+        recovered=[] if args.dry_run else recover(root,key,budget,ledger,args.limit,graphics=graphics,state=state)
         cycle={}
         # Owner-authorized creative trials run by default in existing guarded graphics mode.
         # An explicit local false is still an operator opt-out; research remains separately gated.
@@ -396,7 +412,8 @@ def main():
         rejected=failed_concepts(root)
         if config.get('writing_experiment') is True and experimental and graphics and not args.creative_shadow:
             planner = series_plan if config.get('visual_series') is True else writing_plan
-            plan, quarantined, slots = planner(state, list(prior.values()), rejected, datetime.now(timezone.utc))
+            options = dict(report=outcomes.read(root), cycle=cycle) if planner is series_plan else {}
+            plan, quarantined, slots = planner(state, list(prior.values()), rejected, datetime.now(timezone.utc), **options)
         else:
             plan,quarantined,slots=candidates(state,list(prior.values()),experiments=True,research_cycle=cycle,shadow=args.creative_shadow,graphics_only=graphics,rejected=rejected) if experimental else candidates(state,list(prior.values()))
         rejected_pairs={x['pair_id'] for x in plan if x['concept_id'] in rejected}
@@ -416,6 +433,8 @@ def main():
                  'allocation':slots['planned_counts'],'growth_context_available':slots.get('growth_context_available',False),
                  'exploitation':'Only fresh reproducible multi-article patterns with positive account follower context earn bounded replication; otherwise exploration.',
                  'software_spend_usd':0,'electricity_cost':'Not metered; unavailable','gpu':'RTX 5070 Ti 16GB','gpu_busy_policy':'Never terminate unrelated processes'}
+        if 'learning' in slots:
+            factory['learning'] = slots['learning']
         if experimental:
             from scripts.instagram_growth.autonomy import editorial
             factory['creative_protocol']=renewal.PROTOCOL if graphics and not args.creative_shadow else creative.PROTOCOL
@@ -493,6 +512,10 @@ def main():
         factory.update(completed_at=datetime.now(timezone.utc).isoformat(),elapsed_seconds=round(time.monotonic()-start,2),newly_hosted=0 if args.dry_run else len(admitted)+len(recovered),recovered_hosted=len(recovered),offline_verified=len(admitted) if args.dry_run else None,inventory_before=inventory['approved_unpublished'],remaining_eligible=max(0,len(plan)-factory['attempted']),weekly_render_reservations=budget['rendered'],status='failed' if failures else 'verified_offline' if args.dry_run else 'healthy')
         if inventory_demand and (budget['rendered']>=21 or budget['attempted']>=40):factory['pause_reason']='weekly_budget_exhausted'
         elif inventory_demand and not plan:factory.update(status='supply_limited',pause_reason='cooldown_saturation_or_no_safe_treatment')
+        if 'learning' in slots and not plan and not failures:
+            action = slots['learning']['action']
+            if action.startswith(('await_', 'review_', 'retire_')):
+                factory.update(status='supply_limited', pause_reason=action)
         write(run/'factory-report.json',factory);write(root/'status.json',factory)
         # Refresh signed heartbeat even when inventory is full; all data are from
         # a previously signed immutable admission, never a fabricated new approval.

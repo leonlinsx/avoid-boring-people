@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import briefs from '../../scripts/instagram_growth/specs/visual-series.json';
+
+const exercises = Object.entries(briefs).sort(([a], [b]) =>
+  a === 'microwave' ? -1 : b === 'microwave' ? 1 : 0,
+);
+---
+
+<BaseLayout
+  title="Thinking exercises | Avoid Boring People"
+  description="Try a short thought experiment from Leon Lin’s essays about decisions, incentives and everyday life."
+  noindex={true}
+>
+  <h1>What else could explain it?</h1>
+  <p>
+    Pick a question. Make a guess before you open it, then try the exercise.
+    Follow <a href="https://www.instagram.com/avoidboringpeople/"
+      >@avoidboringpeople</a
+    >
+    for the next one.
+  </p>
+  <p>
+    Looking for a line to borrow? <a href="/reply"
+      >Six replies for awkward conversations</a
+    >
+  </p>
+  {
+    exercises.map(([slug, { narration }], i) => (
+      <details open={i === 0} id={slug}>
+        <summary>{narration[0]}</summary>
+        <p>
+          {narration[1]} {narration[2]}
+        </p>
+        <p class="exercise">{narration[3]}</p>
+        <a href={'/writing/' + slug}>Read the original essay →</a>
+      </details>
+    ))
+  }
+</BaseLayout>
+
+<script>
+  for (const essay of document.querySelectorAll('main details a')) {
+    essay.addEventListener('click', () => {
+      const { gtag } = window as Window & {
+        gtag?: (type: string, event: string) => void;
+      };
+      gtag?.('event', 'abp_try_essay');
+    });
+  }
+</script>
+
+<style>
+  details {
+    border-top: 1px solid var(--color-border);
+    padding: 1.1rem 0;
+  }
+  summary {
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+  .exercise {
+    padding: 1rem;
+    border-left: 4px solid var(--color-link);
+    background: var(--color-quote);
+  }
+</style>
