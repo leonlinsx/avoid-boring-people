@@ -55,7 +55,9 @@ accumulate within the UTC month. The worker admits at most one storage upload
 attempt per UTC day, including recovery. It reserves before provider calls.
 After two unsuccessful days for the same asset it reports that asset for review
 and skips its recovery for the rest of the month. Keep its signed evidence.
-There are at most six optional index removals per upload. Idle runs refresh the
+There are at most six optional index removals per upload. All worker paths use
+`scheduled-upload`. Separate manual archive restoration retains its original
+monthly ceiling and may restore multiple immutable artifacts together. Idle runs refresh the
 signed snapshot at six days without uploading old videos. A new month inherits
 the signed checkpoint and starts with a fresh allowance. The factory protects
 five operations per remaining six-day interval through UTC month-end. When

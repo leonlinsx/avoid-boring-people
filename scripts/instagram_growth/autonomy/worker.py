@@ -129,7 +129,7 @@ def finish_upload(root,pending):
         validate_upload_receipt(m,json.loads(receipt.read_text()))
         if not admitted.exists():write(admitted,m)
         return False
-    result=subprocess.run(['node','scripts/instagram_growth/autonomy/storage.mjs','upload',str(pending)],check=True,capture_output=True,text=True,timeout=300)
+    result=subprocess.run(['node','scripts/instagram_growth/autonomy/storage.mjs','scheduled-upload',str(pending)],check=True,capture_output=True,text=True,timeout=300)
     saved=json.loads(result.stdout)
     validate_upload_receipt(m,saved)
     write(receipt,saved);write(admitted,m)

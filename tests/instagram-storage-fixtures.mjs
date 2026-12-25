@@ -88,8 +88,9 @@ async function scenario(name, supplied) {
     if(name==='bytes')objects.set(m.video_url,{data:Buffer.from('changed'),etag:'video'});
     if(['cas','weak_etag'].includes(name))objects.set(feedUrl,{data:Buffer.from(stable(sign({artifact_type:'abp_auto_feed_v1',account:'avoidboringpeople',items:[]}))),etag:'"old"'});
     class BlobNotFoundError extends Error {}
+    const command=name==='retry'||name==='scheduled'?'scheduled-upload':heartbeat||pacing?'capacity':'upload';
     const context = vm.createContext({Buffer,URL,Date:pacing?Clock:Date,console:{log:line=>lines.push(line)},
-      process:{argv:['node','storage',heartbeat||(pacing&&name!=='retry')?'capacity':'upload',input],env:{ABP_AUTO_CONFIG:config}},
+      process:{argv:['node','storage',command,input],env:{ABP_AUTO_CONFIG:config}},
       fetch:async(url,options)=>{
         requests++;assert.equal(options.redirect,'error');
         const u=new URL(url);u.search='';
@@ -153,6 +154,15 @@ async function scenario(name, supplied) {
       const exports=modules[specifier];assert.ok(exports,`Unexpected import ${specifier}`);
       return new vm.SyntheticModule(Object.keys(exports),function(){for(const [key,value]of Object.entries(exports))this.setExport(key,value);},{context});
     });
+    if(name==='scheduled'){
+      await module.evaluate();
+      const ledger=JSON.parse(await fs.readFile(usagePath,'utf8'));
+      assert.equal(ledger.last_attempt_day,new Date().toISOString().slice(0,10));
+      assert.equal(ledger.operations_reserved,19);
+      assert.deepEqual(ledger.attempts,{});
+      assert.equal(JSON.parse(lines[0]).status,'AUTO_HOSTED');
+      return;
+    }
     if(pacing){
       if(name==='retry')await assert.rejects(module.evaluate(),/requires review/);
       else {
@@ -230,6 +240,6 @@ async function scenario(name, supplied) {
     }
   }finally{await fs.rm(root,{recursive:true,force:true});}
 }
-for(const name of ['grant','rollover','daily','bank','retry','december_closed','heartbeat','heartbeat_recent','heartbeat_forged','heartbeat_changed','heartbeat_exhausted','valid','forged','paid','quota','budget','invalid_budget','byte_budget','metadata_headroom','bytes','cas','weak_etag','stale_feed','checkpoint','stale_checkpoint','checkpoint_tamper','registry_forged','registry_hash','registry_duplicate','registry_overflow','recovery_budget','checkpoint_crash'])await scenario(name);
+for(const name of ['scheduled','grant','rollover','daily','bank','retry','december_closed','heartbeat','heartbeat_recent','heartbeat_forged','heartbeat_changed','heartbeat_exhausted','valid','forged','paid','quota','budget','invalid_budget','byte_budget','metadata_headroom','bytes','cas','weak_etag','stale_feed','checkpoint','stale_checkpoint','checkpoint_tamper','registry_forged','registry_hash','registry_duplicate','registry_overflow','recovery_budget','checkpoint_crash'])await scenario(name);
 if(process.argv[2])await scenario('valid',JSON.parse(await fs.readFile(process.argv[2],'utf8')));
 console.log('PASS: signed upload, immutable bytes, no-paid/budget gates and CAS conflict; provider I/O faked');

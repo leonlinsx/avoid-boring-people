@@ -45,7 +45,10 @@ const heartbeatReserve=5*Math.ceil((monthEnd-now)/(6*86400000));
 // Bank unused days, but do not let expensive recovery borrow from later weeks.
 const days=new Date(monthEnd-1).getUTCDate();
 const released=ceiling>900?ceiling:Math.floor(ceiling*now.getUTCDate()/days);
-const uploadLimit=Math.min(released,ceiling-heartbeatReserve);
+// Pace automatic production. Explicit disaster recovery can restore multiple
+// immutable objects together, always within the original hard monthly limit.
+const scheduled=process.argv[2]==='scheduled-upload';
+const uploadLimit=process.argv[2]==='upload'?900-heartbeatReserve:Math.min(released,ceiling-heartbeatReserve);
 const byteLimit=256*1024*1024;
 async function saveUsage(usage){
  const pending=usageFile+'.tmp';await fs.writeFile(pending,JSON.stringify(usage),{mode:0o600});await fs.rename(pending,usageFile);
@@ -66,10 +69,10 @@ async function reserve(bytes,operations,concept){
   usage.heartbeat_attempt_day=day;
  }
  if(concept){
-  if(usage.last_attempt_day===day)throw Error('Daily upload already reserved');
+  if(scheduled&&usage.last_attempt_day===day)throw Error('Daily upload already reserved');
   usage.attempts??={};
-  if(usage.attempts[concept]>=2)throw Error('Upload requires review');
-  usage.attempts[concept]=(usage.attempts[concept]??0)+1;
+  if(scheduled&&usage.attempts[concept]>=2)throw Error('Upload requires review');
+  usage.attempts[concept]=Math.min(2,(usage.attempts[concept]??0)+1);
   usage.last_attempt_day=day;
  }
  if(usage.bytes_reserved+bytes>byteLimit||usage.operations_reserved+operations>(process.argv[2]==='capacity'?ceiling:uploadLimit))throw Error('Monthly autonomous allowance circuit breaker');
@@ -211,8 +214,8 @@ async function capacity(){
  return {...report,operations_reserved:reserved.operations_reserved,generated_at:feed.generated_at};
 }
 if(process.argv[2]==='capacity')console.log(JSON.stringify(await capacity()));
-else if(process.argv[2]==='upload')await upload();
-else throw Error('Expected quota, capacity or upload');
+else if(scheduled||process.argv[2]==='upload')await upload();
+else throw Error('Expected quota, capacity, scheduled-upload or upload');
 
 async function upload(){
 const input=JSON.parse(await fs.readFile(process.argv[3],'utf8'));
