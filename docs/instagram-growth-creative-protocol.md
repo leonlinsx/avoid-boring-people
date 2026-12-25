@@ -209,3 +209,36 @@ A changed/missing source, incomplete audio evidence, mismatched waveform, layout
 failure, failed decode, ASR/qualification failure or other production QA failure
 stops the command. Choose another output directory for a reproducibility run;
 completed outputs are never silently overwritten. Local files remain ignored.
+
+## Six replies for awkward conversations · December 25, 2026
+
+At state commit `606d3cbc89597e9719341c8653e144b1cfd2b57b`, the restored ledger
+had 38 published Reels with seven-day readings. They received 630 views in
+total, median reach of five and no likes, saves, shares or comments. Every
+account snapshot since November 21 showed zero followers. The 48-hour
+friendship example reached 71 accounts and the angry text example averaged
+7.1 seconds watched. These are prompts for a follow-up, with no growth winner.
+
+The leonlins GA4 property showed 823 sessions for November 27 to December 24,
+677 direct and none with “instagram” in session source / medium. Direct traffic
+may include unattributed Instagram visits. The public profile linked to the
+untagged homepage on December 25.
+
+The next exchange episode tests a practical promise. Give viewers one line to
+use today, explain why it works and invite them to follow for the next one.
+Three questions and three direct openings use different owned passages, the
+same voice, chat layout, spoken follow request and visible `leonlins.com/reply`.
+The six scripts and the copyable page share `specs/replies.json`. The episode
+has its own clock and starts only after an exchange has a seven-day reading.
+Existing rate, freshness, disclosure, approval, topic and storage limits apply.
+
+Review from the first publication through seven days after the last, closing
+admissions at 14 days or three per arm. Record account follower change, GA4
+sessions landing on /reply and sessions with abp_reply_copy or abp_reply_essay.
+Separate Instagram source sessions from other sources. The shared path cannot
+identify a particular Reel. Compare skips and watch time at the same age only
+as diagnostics. Refresh the baseline at launch. Check that the page and events
+work before interpreting a blank report. If neither followers nor qualified
+visits increase, stop this format and review distribution and the profile
+promise before creating more. If both increase, replicate on fresh sources
+before expanding. If only one improves, address the weaker step first.

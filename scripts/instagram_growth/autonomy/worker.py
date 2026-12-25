@@ -210,9 +210,14 @@ def series_plan(state, previous, rejected, now):
                and m['concept_id'] not in state.get('receipts', {})]
     if len(pending) >= 3:
         return [], quarantine, slots
-    if plan:
-        return plan, quarantine, slots
-    for slug in series.BRIEFS:
+    # Follow the original exchange series only after a full observation window.
+    measured = any(renewal.script(m).get('visual') == 'exchange'
+                   and m['concept_id'] + '-7d' in state.get('observations', {})
+                   for m in previous)
+    replies = series.REPLIES if measured else ()
+    for slug in (*replies, *series.BRIEFS):
+        if slug not in series.REPLIES and plan:
+            return plan, quarantine, slots
         try:
             item = series.build(slug)
             if item['concept_id'] in seen or item['concept_id'] in rejected:

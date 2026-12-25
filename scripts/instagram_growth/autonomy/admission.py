@@ -11,7 +11,7 @@ from scripts.instagram_growth.autonomy import policy
 
 PUBLIC_KEY = Path(__file__).with_name('public-key.pem')
 HOST = 'kveensoemz2j3t8d.public.blob.vercel-storage.com'
-RUNTIME_FILES = ('autonomy/series.py','specs/visual-series.json','autonomy/policy.py','autonomy/admission.py','autonomy/creative.py','autonomy/renewal.py','autonomy/research.py','autonomy/research-fixture-public.pem','factory/render.py','factory/source_typography.py','factory/audio.py','factory/transcribe.py','factory/gpu_guard.py','factory/run.py','factory/verify.py','factory/presenter.py','specs/standalone-v3.json')
+RUNTIME_FILES = ('autonomy/series.py','specs/visual-series.json','specs/replies.json','autonomy/policy.py','autonomy/admission.py','autonomy/creative.py','autonomy/renewal.py','autonomy/research.py','autonomy/research-fixture-public.pem','factory/render.py','factory/source_typography.py','factory/audio.py','factory/transcribe.py','factory/gpu_guard.py','factory/run.py','factory/verify.py','factory/presenter.py','specs/standalone-v3.json')
 # Frozen protected-main V1 releases, still reconstructed without creative fields.
 LEGACY_POLICY_DIGEST='f8956d04b7646b748acf01d36fb51b4aee23be29ba051c571f26f475566a85dd'
 LEGACY_RUNTIME_DIGEST='46d3f4fae1c219e6f42e3a2b5b9318f6518deca7068bd8908bca29e7c0ed21a6'
@@ -212,6 +212,13 @@ def verify_manifest(item):
     prior_writing = (admission.get('policy_digest') == '46cf724bc5b501fbe1b8a84b8adf55c877c64d065a6ea04655d61b40617bbf58'
                      and admission.get('runtime_digest') == '0ec4728c1d8f6c5151b1c8c31a4d855bef4e18cb0f9430c064b63e789cec4bfb')
     compatible = (compatible or prior_editorial or prior_research or prior_writing) and treatment.get('factor') != 'visual_hook'
+    # Protected main #174 predates the reply episode. Its envelopes must
+    # still reconstruct, and cannot authorize new reply scripts.
+    if treatment.get('control', {}).get('audience') == 'better_replies':
+        compatible = False
+    elif (admission.get('policy_digest') == '1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb'
+          and admission.get('runtime_digest') == 'e3d9e4320b4894cdff8752d9484e653836e1f0ed6deccf872cd8a4c79b824751'):
+        compatible = True
     if item.get('ai_generated') is not True:
         raise policy.Quarantine('missing_ai_disclosure')
     if not compatible and admission['runtime_digest']!=runtime_digest():raise policy.Quarantine('stale_or_changed_auto_policy')

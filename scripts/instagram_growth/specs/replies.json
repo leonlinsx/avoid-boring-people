@@ -1,0 +1,122 @@
+{
+  "reply-feedback": {
+    "source_file": "src/content/blog/2020_01_11_feedback/index.md",
+    "source_sha256": "91a9d0e512c9f37a9acd1d22cda31f4585a8b9402f6c1ab8e2bc778a615941e2",
+    "paragraph": 14,
+    "layout": "exchange",
+    "arm": 0,
+    "subject": "feedback",
+    "narration": [
+      "Vague feedback again?",
+      "Your manager says you need more confidence. Ask for a scene you can replay.",
+      "In the meeting today, what could I have said differently?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "Be more confident.",
+      "In the meeting?",
+      "What would I say?"
+    ],
+    "why": "A specific moment gives you something to rehearse before the next meeting."
+  },
+  "reply-friends": {
+    "source_file": "src/content/blog/2019_08_18_friends/index.md",
+    "source_sha256": "927a41d27f036c8bdb9243f1c9cfacc1a96ee050e3ba65e65b8ed9c3c664a562",
+    "paragraph": 4,
+    "layout": "exchange",
+    "arm": 1,
+    "subject": "small talk",
+    "narration": [
+      "Skip the usual small talk.",
+      "Your friend says work is fine. You want to hear about the rest of their life.",
+      "What do you wish people asked you about more often?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "How’s work?",
+      "Same as always.",
+      "What should I ask?"
+    ],
+    "why": "Let your friend choose which part of their life deserves a longer conversation."
+  },
+  "reply-nonviolent": {
+    "source_file": "src/content/blog/2021_01_06_nonviolent/index.md",
+    "source_sha256": "ab385e3db1f9d407d011a7b1a1869b90ad552d52dff05dba828867b2b782c47d",
+    "paragraph": 8,
+    "layout": "exchange",
+    "arm": 1,
+    "subject": "accusation",
+    "narration": [
+      "Drop the accusation.",
+      "You want to text your friend, you always ignore me. Start with what actually happened.",
+      "I sent the invite yesterday. Can you let me know by lunch?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "You ignore me.",
+      "About the invite?",
+      "Can you reply by lunch?"
+    ],
+    "why": "The invitation and the deadline are facts your friend can respond to."
+  },
+  "reply-premortem": {
+    "source_file": "src/content/blog/2019_11_23_premortem/index.md",
+    "source_sha256": "7bc7593741c98b86ef78ac07b7086bf773091fef32f653890ee0c81252a43255",
+    "paragraph": 7,
+    "layout": "exchange",
+    "arm": 0,
+    "subject": "plan",
+    "narration": [
+      "Everyone loves the plan?",
+      "Your team is about to launch. Give the doubters a way to speak up.",
+      "Imagine we had to cancel the launch. What went wrong first?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "All good?",
+      "Looks fine.",
+      "How did it fail?"
+    ],
+    "why": "Starting from a failed launch makes room for an objection before anyone has to defend it."
+  },
+  "reply-secret": {
+    "source_file": "src/content/blog/2019_10_12_secret/index.md",
+    "source_sha256": "d64c0ba7070818e68be344fcb4146ce72540f99fe2925d4395f37835e4902c3c",
+    "paragraph": 1,
+    "layout": "exchange",
+    "arm": 0,
+    "subject": "first day",
+    "narration": [
+      "First day on the job?",
+      "Your new teammate asks if you have questions. Try asking about the rules nobody writes down.",
+      "What do you wish someone had told you on your first day?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "Any questions?",
+      "Just one.",
+      "What surprised you?"
+    ],
+    "why": "An experienced colleague may have forgotten which parts of the job took time to learn."
+  },
+  "reply-no": {
+    "source_file": "src/content/blog/2020_02_12_no/index.md",
+    "source_sha256": "72931589cd8d53126553f8231f70fa7ca4c25614b1d09260165fd3b3dcbd72f9",
+    "paragraph": 10,
+    "layout": "exchange",
+    "arm": 1,
+    "subject": "introduction",
+    "narration": [
+      "Give your introduction a second line.",
+      "You introduce two guests at dinner. They smile and go quiet. Give them something in common.",
+      "You both just moved here. What have you discovered so far?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "Meet Jo.",
+      "Hi, Jo!",
+      "Both new in town?"
+    ],
+    "why": "A shared starting point lets either guest pick up the conversation."
+  }
+}

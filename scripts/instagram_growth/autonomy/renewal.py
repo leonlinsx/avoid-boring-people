@@ -51,10 +51,10 @@ def config(value):
     if set(value) != {'protocol', 'factor', 'arm', 'evidence', 'control'}:
         raise policy.Quarantine('renewal_protocol_fields')
     if value['factor'] == 'visual_hook':
-        from .series import TOPICS, control
+        from .series import TOPICS, control, REPLY_CONTROL
         if (value['protocol'] != PROTOCOL or type(value['arm']) is not int
                 or value['arm'] not in (0, 1) or value['evidence'] is not None
-                or value['control'] not in [control(layout) for layout in TOPICS]):
+                or value['control'] not in [REPLY_CONTROL, *[control(layout) for layout in TOPICS]]):
             raise policy.Quarantine('invalid_visual_series')
         return value
     if value['factor'] == 'writing_hook':

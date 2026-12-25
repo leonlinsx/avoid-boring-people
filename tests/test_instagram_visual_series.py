@@ -76,3 +76,42 @@ def test_require_bound_copy_media_and_meta_disclosure(tmp_path, monkeypatch):
     item['graphic_labels'][0] = 'Invented'
     with pytest.raises(policy.Quarantine):
         policy.verify_script(item)
+
+
+def test_replies_follow_measured_exchange_with_separate_clock_and_fixed_copy(tmp_path, monkeypatch):
+    from scripts.instagram_growth.autonomy import creative
+    monkeypatch.setattr(policy, 'discover', lambda: ([], []))
+    old = series.build('friends')
+    now = datetime.now(timezone.utc)
+    state = {'receipts': {old['concept_id']: dict(status='published', published_at=(now-timedelta(days=20)).isoformat())},
+             'observations': {old['concept_id']+'-7d': {}}}
+    history = [dict(old, video_sha256=old['concept_id'])]
+    replies = [series.build(key) for key in series.REPLIES]
+    assert len({x['source_file'] for x in replies}) == 6
+    assert Counter(x['hook_structure'] for x in replies) == {'question': 3, 'claim': 3}
+    for index, item in enumerate(replies):
+        at = now + timedelta(days=index*2)
+        assert worker.series_plan(state, history, (), at)[0] == [item]
+        policy.verify_script(item)
+        assert item['label'].endswith('?') == (item['hook_structure'] == 'question')
+        assert item['scenes'][2]['narration'] in creative.caption(item)
+        assert 'leonlins.com/reply' in creative.caption(item)
+        assert item['scenes'][3]['narration'].endswith('Follow for more ways to answer awkward messages.')
+        history.append(dict(item, video_sha256=item['concept_id']))
+        state['receipts'][item['concept_id']] = dict(status='published', published_at=at.isoformat())
+    report = scorecard.renewable_results([], history, state, now+timedelta(days=11))
+    episode, = [e for e in report['episodes'] if e['episode_id'] == replies[0]['creative_trial']['episode_id']]
+    assert episode['status'] == 'arm_complete' and episode['winner'] is None
+    assert all(a['published_claims'] == 3 for a in episode['arms'].values())
+    with pytest.raises(policy.Quarantine, match='episode_closed'):
+        renewal.exposure(replies[-1], history, state, now=now+timedelta(days=14))
+
+    key = keys(tmp_path, monkeypatch)
+    item = replies[0]
+    meta = metadata(item)
+    meta.update(concept=item, captions=dict(model_revision='fixture', words=[dict(end=2)] * 6))
+    signed = admission.admit(item, meta, item['text'], key)
+    admission.verify_manifest(signed)
+    signed['admission']['runtime_digest'] = 'e3d9e4320b4894cdff8752d9484e653836e1f0ed6deccf872cd8a4c79b824751'
+    with pytest.raises(policy.Quarantine, match='stale_or_changed'):
+        admission.verify_manifest(admission.seal(signed, key))
