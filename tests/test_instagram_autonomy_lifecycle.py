@@ -221,3 +221,25 @@ def test_launcher_pins_main_ref_and_drops_unrelated_credentials(tmp_path,monkeyp
     monkeypatch.setattr(sys,'argv',['launcher','--limit','2']);runpy.run_path(str(launcher),run_name='__main__')
     assert len(calls)==1 and calls[0][1]['cwd']==root/'checkouts'/head
     assert 'unrelated-fixture-credential' not in calls[0][1]['env'].values()
+
+
+def test_limited_worker_leaves_pending_upload_for_next_month(tmp_path, monkeypatch):
+    key = keys(tmp_path, monkeypatch)
+    key.chmod(0o600)
+    config = tmp_path/'config.json'
+    config.write_text(json.dumps(dict(root=str(tmp_path), enabled=True, signing_key=str(key),
+                                      validated_gpu_workload_digest=worker.gpu_workload_digest())))
+    monkeypatch.setenv('ABP_AUTO_CONFIG', str(config))
+    monkeypatch.delenv('CREDENTIALS_DIRECTORY', raising=False)
+    monkeypatch.setattr(worker.sys, 'argv', ['worker'])
+    state = dict(account='avoidboringpeople', auto_canary_verified=True, receipts={})
+    monkeypatch.setattr(worker.requests, 'get', lambda *args, **kw: SimpleNamespace(
+        raise_for_status=lambda: None, json=lambda: state))
+    monkeypatch.setattr(worker, 'recover', lambda *args, **kw: pytest.fail('no upload capacity'))
+    def run(command, **kw):
+        assert command == ['node', 'scripts/instagram_growth/autonomy/storage.mjs', 'capacity']
+        return SimpleNamespace(stdout=json.dumps(dict(uploads=0, generated_at='2026-12-25T05:30:00Z')))
+    monkeypatch.setattr(worker.subprocess, 'run', run)
+    worker.main()
+    report = json.loads((tmp_path/'status.json').read_text())
+    assert report['pause_reason'] == 'monthly_operation_budget' and report['newly_hosted'] == 0

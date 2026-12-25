@@ -363,6 +363,17 @@ def main():
         if state.get('account')!='avoidboringpeople':raise RuntimeError('wrong durable account')
         state,_=retention.restore(state,retention.public_read)
         if not (args.canary or args.dry_run) and not state.get('auto_canary_verified'):raise RuntimeError('automatic canary not verified')
+        if not args.dry_run and not args.canary:
+            result=subprocess.run(['node','scripts/instagram_growth/autonomy/storage.mjs','capacity'],
+                                  check=True,stdout=subprocess.PIPE,text=True,timeout=300)
+            capacity=json.loads(result.stdout)
+            if capacity['uploads']==0:
+                report={'status':'supply_limited','pause_reason':'monthly_operation_budget',
+                        'feed_generated_at':capacity['generated_at'],'newly_hosted':0}
+                write(root/'status.json',report)
+                print(json.dumps(report),flush=True)
+                return
+            args.limit=min(args.limit,capacity['uploads'])
         recovered=[] if args.dry_run else recover(root,key,budget,ledger,args.limit,graphics=graphics)
         cycle={}
         # Owner-authorized creative trials run by default in existing guarded graphics mode.

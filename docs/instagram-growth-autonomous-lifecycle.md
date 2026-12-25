@@ -49,9 +49,14 @@ service's nonzero exit. Source exhaustion stays visible and never loosens policy
 The helper checks the exact existing team/store, active Hobby status, public-store
 availability, provider quota flag and a 750 MiB shared-store ceiling. Autonomous
 uploads reserve at most 256 MiB and 900 conservative operation allowances per
-calendar month. Each upload attempt reserves twelve operations before any write;
+calendar month. Each upload attempt reserves sixteen operations before any write;
 this is a conservative local allowance, not measured provider billing. A full
-inventory refreshes its signed heartbeat at most daily. The feed has at most 64
+inventory refreshes its signed heartbeat at most daily. The factory protects
+five operations per remaining six-day interval through UTC month-end. When
+upload capacity runs out, it leaves pending work intact and reports
+`supply_limited`. At six days it can refresh only the last signed feed after
+checking the live quota, exact origin bytes and strong ETag, then verifying
+the conditional write. Uploads resume on the next eligible monthly budget. The feed has at most 64
 active entries. [Evidence-preserving retention](instagram-growth-retention.md)
 separates this bounded handoff from immutable Git archives, restores full history
 before decisions, and collects only redundant archive-proven pending indices.
