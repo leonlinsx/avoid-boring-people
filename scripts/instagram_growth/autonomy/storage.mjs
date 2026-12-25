@@ -163,7 +163,9 @@ async function capacity(){
  const bytes=Buffer.from(stable(feed));
  if(bytes.length>450000||storage.size_bytes+bytes.length>750*1024*1024)throw Error('Heartbeat storage limit');
  const committed=await put('instagram/reels/auto/feed.json',bytes,{...auth,access:'public',contentType:'application/json',addRandomSuffix:false,cacheControlMaxAge:60,ifMatch:current.etag});
- const verified=await origin(feedUrl,450000);
+ // The SDK bypasses cache only for private reads. Bind the public
+ // readback URL to this write so a cached pre-write feed cannot mask it.
+ const verified=await origin(feedUrl+'?v='+sha(bytes),450000);
  if(!verified||verified.etag!==committed.etag||!verified.bytes.equals(bytes))throw Error('Heartbeat readback mismatch');
  await saveUsage({...reserved,feed_snapshot:{etag:committed.etag,feed}});
  return {uploads:0,generated_at:feed.generated_at};
