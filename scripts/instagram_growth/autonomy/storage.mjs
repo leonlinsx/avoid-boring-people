@@ -28,20 +28,51 @@ async function quota(){
  return {checked_at:new Date().toISOString(),team:TEAM,store:STORE,plan:'hobby',status:'active',size_bytes:store.size,objects:store.count,usage_quota_exceeded:false,
    transfer_usage:'Unavailable from Hobby billing API; not zero. Provider hard free limit applies.',cost_bound:'Hobby has no paid overage; never upgrade automatically.'};
 }
-const usageFile=path.join(config.root,`usage-${new Date().toISOString().slice(0,7)}.json`);
+const now=new Date(),day=now.toISOString().slice(0,10),month=day.slice(0,7);
+const usageFile=path.join(config.root,`usage-${month}.json`);
+// One local, non-renewing owner grant. It cannot reset counters, lift the
+// byte limit or authorize another plan. No grant is consulted after December.
+let ceiling=900;
+if(month==='2026-12'){
+ try{
+  const grant=JSON.parse(await fs.readFile(path.join(config.root,'operation-grant-2026-12.json'),'utf8'));
+  if(grant.account!=='avoidboringpeople'||grant.month!==month||grant.operations!==112)throw Error('Invalid operation grant');
+  ceiling+=grant.operations;
+ }catch(error){if(error.code!=='ENOENT')throw error;}
+}
+const monthEnd=Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,1);
+const heartbeatReserve=5*Math.ceil((monthEnd-now)/(6*86400000));
+// Bank unused days, but do not let expensive recovery borrow from later weeks.
+const days=new Date(monthEnd-1).getUTCDate();
+const released=ceiling>900?ceiling:Math.floor(ceiling*now.getUTCDate()/days);
+const uploadLimit=Math.min(released,ceiling-heartbeatReserve);
+const byteLimit=256*1024*1024;
 async function saveUsage(usage){
  const pending=usageFile+'.tmp';await fs.writeFile(pending,JSON.stringify(usage),{mode:0o600});await fs.rename(pending,usageFile);
 }
 async function readUsage(){
  let usage={bytes_reserved:0,operations_reserved:0};try{usage=JSON.parse(await fs.readFile(usageFile,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
  if(!Number.isSafeInteger(usage.bytes_reserved)||usage.bytes_reserved<0||!Number.isSafeInteger(usage.operations_reserved)||usage.operations_reserved<0)throw Error('Invalid durable usage ledger');
+ if(usage.attempts!==undefined&&(!usage.attempts||typeof usage.attempts!=='object'||Array.isArray(usage.attempts)||
+    Object.values(usage.attempts).some(n=>!Number.isSafeInteger(n)||n<1||n>2)))throw Error('Invalid upload attempts');
  return usage;
 }
-async function reserve(bytes,operations=12){
+async function reserve(bytes,operations,concept){
  const usage=await readUsage();
  // Conservative allowance for HEAD, immutable writes and public verification;
  // not a claim of measured provider billing or transfer usage.
- if(usage.bytes_reserved+bytes>256*1024*1024||usage.operations_reserved+operations>(process.argv[2]==='capacity'?900:900-heartbeatReserve))throw Error('Monthly autonomous allowance circuit breaker');
+ if(process.argv[2]==='capacity'){
+  if(usage.heartbeat_attempt_day===day)throw Error('Heartbeat requires review before another daily attempt');
+  usage.heartbeat_attempt_day=day;
+ }
+ if(concept){
+  if(usage.last_attempt_day===day)throw Error('Daily upload already reserved');
+  usage.attempts??={};
+  if(usage.attempts[concept]>=2)throw Error('Upload requires review');
+  usage.attempts[concept]=(usage.attempts[concept]??0)+1;
+  usage.last_attempt_day=day;
+ }
+ if(usage.bytes_reserved+bytes>byteLimit||usage.operations_reserved+operations>(process.argv[2]==='capacity'?ceiling:uploadLimit))throw Error('Monthly autonomous allowance circuit breaker');
  usage.bytes_reserved+=bytes;usage.operations_reserved+=operations;await fs.mkdir(config.root,{recursive:true,mode:0o700});
  await saveUsage(usage);return usage;
 }
@@ -127,29 +158,38 @@ const keyPath=process.env.CREDENTIALS_DIRECTORY?path.join(process.env.CREDENTIAL
 const key=crypto.createPrivateKey(await fs.readFile(keyPath));
 return function signed(body){return {...body,auto_signature:crypto.sign(null,Buffer.from(stable(body)),key).toString('base64')};}
 }
-// Leave five operations per six days through UTC rollover. The consumer
-// rejects feeds after eight days, leaving two days for timer delays.
-const now=new Date();
-const monthEnd=Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,1);
-const heartbeatReserve=5*Math.ceil((monthEnd-now)/(6*86400000));
 async function capacity(){
  const usage=await readUsage();
- const available=900-usage.operations_reserved-heartbeatReserve;
- // A batch may also clean up the bounded pending index (at most 65).
- if(available>=16)return {uploads:Math.max(1,Math.floor((available-65)/16))};
- // Only renew the exact last committed signed snapshot. Never promote
- // pending uploads, change membership or claim new production here.
- const snapshot=usage.feed_snapshot;
- if(!snapshot)throw Error('Missing heartbeat checkpoint');
+ const blocked=Object.keys(usage.attempts??{}).filter(k=>usage.attempts[k]>=2);
+ const reason=usage.last_attempt_day===day?'daily_upload_reserved':
+   usage.bytes_reserved+10*1024*1024+128000>byteLimit?'monthly_byte_budget':
+   usage.operations_reserved+16>ceiling-heartbeatReserve?'monthly_operation_budget':
+   usage.operations_reserved+16>uploadLimit?'daily_operation_budget':null;
+ const report={uploads:reason?0:1,reason,blocked,operations_reserved:usage.operations_reserved,operation_limit:ceiling};
+ // A month change resets only spending. Carry forward the last signed
+ // checkpoint so even an idle measurement week can refresh the feed.
+ let snapshot=usage.feed_snapshot;
+ if(!snapshot){
+  const prior=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),0)).toISOString().slice(0,7);
+  try{snapshot=JSON.parse(await fs.readFile(path.join(config.root,`usage-${prior}.json`),'utf8')).feed_snapshot;}
+  catch(error){if(error.code!=='ENOENT')throw error;}
+ }
+ if(!snapshot){
+  if(reason)throw Error('Missing heartbeat checkpoint');
+  return report;
+ }
  const previous=authenticated(snapshot.feed);
  const age=Date.now()-Date.parse(previous.generated_at);
  if(!Number.isFinite(age)||age < -300000||previous.artifact_type!=='abp_auto_feed_v1'||previous.account!=='avoidboringpeople'||!Array.isArray(previous.items)||!previous.items.length||previous.items.length>64)throw Error('Invalid heartbeat checkpoint');
  previous.items.forEach(entry);
  // Skip a redundant final refresh if even the next timer after rollover
  // is comfortably within the consumer's eight-day window.
- if(age<6*86400000||age+(monthEnd-now)<7.5*86400000)return {uploads:0,generated_at:previous.generated_at};
+ if(age<6*86400000||age+(monthEnd-now)<7.5*86400000)return {...report,generated_at:previous.generated_at};
  // Two quota reads, origin read, conditional write and origin readback.
  const reserved=await reserve(0,5);
+ if(reserved.operations_reserved+16>uploadLimit&&!reason){
+  report.uploads=0;report.reason='daily_operation_budget';
+ }
  const storage=await quota();
  const oidcToken=await getVercelOidcToken({project:PROJECT,team:TEAM});auth={storeId:STORE,oidcToken};
  const current=await origin(feedUrl,450000);
@@ -157,7 +197,7 @@ async function capacity(){
  const body={...previous};delete body.auto_signature;
  const signed=await signer();
  const feed=signed({...body,generated_at:new Date().toISOString(),storage,
-   factory:{...body.factory,status:'supply_limited',pause_reason:'monthly_operation_budget',newly_hosted:0},
+   factory:{...body.factory,status:'supply_limited',pause_reason:reason??'scheduled_heartbeat',newly_hosted:0},
    usage:{bytes_reserved:reserved.bytes_reserved,operations_reserved:reserved.operations_reserved}});
  authenticated(feed);
  const bytes=Buffer.from(stable(feed));
@@ -168,7 +208,7 @@ async function capacity(){
  const verified=await origin(feedUrl+'?v='+sha(bytes),450000);
  if(!verified||verified.etag!==committed.etag||!verified.bytes.equals(bytes))throw Error('Heartbeat readback mismatch');
  await saveUsage({...reserved,feed_snapshot:{etag:committed.etag,feed}});
- return {uploads:0,generated_at:feed.generated_at};
+ return {...report,operations_reserved:reserved.operations_reserved,generated_at:feed.generated_at};
 }
 if(process.argv[2]==='capacity')console.log(JSON.stringify(await capacity()));
 else if(process.argv[2]==='upload')await upload();
@@ -184,12 +224,14 @@ if(m.review_status!=='AUTO_ADMITTED'||m.account!=='avoidboringpeople'||m.trial!=
 const data=await fs.readFile(input.local_video);if(data.length>10*1024*1024||sha(data)!==m.video_sha256)throw Error('Media bytes changed');
 const pathname=`instagram/reels/auto/${m.concept_id}/${m.video_sha256}.mp4`;
 if(m.video_url!==`https://${HOST}/${pathname}`)throw Error('Unexpected public destination');
+// Debit an attempt before provider work, including failures and crash recovery.
+await reserve(0,16,m.concept_id);
 const quotaEvidence=await quota();
 if(quotaEvidence.size_bytes+data.length+2*encoded.length+514000>750*1024*1024)throw Error('Insufficient reserved storage including metadata');
 const oidcToken=await getVercelOidcToken({project:PROJECT,team:TEAM});auth={storeId:STORE,oidcToken};
 const acknowledged=await archiveAcknowledgments();
 let existing;try{existing=await head(m.video_url,auth);}catch(error){if(error.constructor?.name!=='BlobNotFoundError')throw error;}
-let usage=await reserve((existing?0:data.length)+2*encoded.length,16);
+let usage=await reserve((existing?0:data.length)+2*encoded.length,0);
 if(!existing)await put(pathname,data,{...auth,access:'public',contentType:'video/mp4',addRandomSuffix:false,allowOverwrite:false});
 const remote=await fetch(m.video_url,{redirect:'error',cache:'no-store'});if(!remote.ok||sha(Buffer.from(await remote.arrayBuffer()))!==m.video_sha256)throw Error('Public video hash mismatch');
 // Keep Python's exact number representation (0.0, not JS's 0) so the
@@ -274,7 +316,8 @@ if(!acknowledged.retired.has(manifestHash)){
  if(!saved)await put(pendingPath,encoded,{...auth,access:'public',contentType:'application/json',addRandomSuffix:false,allowOverwrite:false});
 }
 // Defer optional index deletion before spending heartbeat headroom.
-cleanup.splice(Math.max(0,900-usage.operations_reserved-heartbeatReserve));
+// 16 base + at most 6 cleanup per day leaves room for heartbeat and recovery.
+cleanup.splice(ceiling>900?0:Math.max(0,Math.min(6,uploadLimit-usage.operations_reserved)));
 if(cleanup.length)usage=await reserve(0,cleanup.length);
 const usageEvidence={bytes_reserved:usage.bytes_reserved,operations_reserved:usage.operations_reserved};
 const body={artifact_type:'abp_auto_feed_v1',account:'avoidboringpeople',generated_at:new Date().toISOString(),items:entries,factory:input.factory,storage:quotaEvidence,usage:usageEvidence,retention:{format:'abp_active_feed_v1',archive_head:acknowledged.archive_head,retired_envelopes:acknowledged.retired.size,active_envelopes:entries.length,headroom:64-entries.length,media_retirement:'DISABLED'}};
@@ -284,6 +327,7 @@ if(!committed.etag)throw Error('Feed write lacks committed ETag');
 // Only archived duplicate pending-index copies are collectible. Never delete
 // an immutable envelope, an archive, or any original MP4.
 for(const url of cleanup)await del(url,auth);
+delete usage.attempts[m.concept_id];
 await saveUsage({...usage,feed_snapshot:{etag:committed.etag,feed}});
 console.log(JSON.stringify({status:'AUTO_HOSTED',concept_id:m.concept_id,video_url:m.video_url,manifest_url:manifestUrl,manifest_sha256:manifestHash,feed_url:feedUrl,reused:!!existing,storage:quotaEvidence,usage:usageEvidence}));
 }

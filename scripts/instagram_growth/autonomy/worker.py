@@ -133,7 +133,6 @@ def finish_upload(root,pending):
     saved=json.loads(result.stdout)
     validate_upload_receipt(m,saved)
     write(receipt,saved);write(admitted,m)
-    write(root/'heartbeat.json',{'at':datetime.now(timezone.utc).isoformat()})
     return True
 
 
@@ -143,14 +142,18 @@ def validate_upload_receipt(manifest,receipt):
         raise RuntimeError('upload receipt does not bind the admitted envelope')
 
 
-def recover(root,key,budget,ledger,limit,graphics=False,*,state=None):
+def recover(root,key,budget,ledger,limit,graphics=False,*,state=None,blocked=()):
     """Resume persisted uploads and untouched paired members; never rerender."""
     completed=[];known=set();quarantined=failed_concepts(root)
     history = [row['manifest'] for row in (state or {}).get('auto_inventory', {}).values()]
     now = datetime.now(timezone.utc)
+    # Once the original exchange has results, keep its unhosted drafts
+    # archived locally instead of reviving the old series ahead of replies.
+    measured = exchange_measured(state or {}, history)
     for pending in sorted((root/'runs').glob('*/*-upload.json')):
         m=json.loads(pending.read_text())['manifest'];known.add(m['concept_id'])
-        if m['concept_id'] in renewal.HELD_DRAFTS:continue
+        if m['concept_id'] in renewal.HELD_DRAFTS or m['concept_id'] in blocked:continue
+        if measured and m['script'].get('visual') == 'exchange' and learning.path_for(m) is None:continue
         if graphics and m['script']['presenter']:continue
         if len(completed)>=limit:continue
         if state and learning.closed(m, history, state, now):continue
@@ -162,7 +165,8 @@ def recover(root,key,budget,ledger,limit,graphics=False,*,state=None):
         for item in members:
             concept=item['concept_id']
             if graphics and item['presenter']:continue
-            if concept in renewal.HELD_DRAFTS:continue
+            if concept in renewal.HELD_DRAFTS or concept in blocked:continue
+            if measured and item.get('visual') == 'exchange' and learning.path_for(item) is None:continue
             if state and learning.closed(item, history, state, now):continue
             if concept in known or (root/'admitted'/f'{concept}.json').exists():continue
             if len(completed)>=limit or budget['attempted']>=40:return completed
@@ -207,6 +211,12 @@ def writing_plan(state, previous, rejected, now):
     return [], quarantine, slots
 
 
+def exchange_measured(state, previous):
+    return any(renewal.script(m).get('visual') == 'exchange'
+               and m['concept_id'] + '-7d' in state.get('observations', {})
+               for m in previous)
+
+
 def series_plan(state, previous, rejected, now, *, report=None, cycle=None):
     from . import series
     plan, quarantine, slots = writing_plan(state, previous, rejected, now)
@@ -214,9 +224,7 @@ def series_plan(state, previous, rejected, now, *, report=None, cycle=None):
     pending = [m for m in previous if m.get('creative_trial', {}).get('factor') in ('writing_hook', 'visual_hook')
                and m['concept_id'] not in state.get('receipts', {})
                and not learning.closed(m, previous, state, now)]
-    measured = any(renewal.script(m).get('visual') == 'exchange'
-                   and m['concept_id'] + '-7d' in state.get('observations', {})
-                   for m in previous)
+    measured = exchange_measured(state, previous)
     if measured:
         decision = learning.decide(state, previous, now, report)
         slots['learning'] = decision
@@ -384,18 +392,19 @@ def main():
         if state.get('account')!='avoidboringpeople':raise RuntimeError('wrong durable account')
         state,_=retention.restore(state,retention.public_read)
         if not (args.canary or args.dry_run) and not state.get('auto_canary_verified'):raise RuntimeError('automatic canary not verified')
+        capacity={}
         if not args.dry_run and not args.canary:
             result=subprocess.run(['node','scripts/instagram_growth/autonomy/storage.mjs','capacity'],
                                   check=True,stdout=subprocess.PIPE,text=True,timeout=300)
             capacity=json.loads(result.stdout)
             if capacity['uploads']==0:
-                report={'status':'supply_limited','pause_reason':'monthly_operation_budget',
+                report={'status':'supply_limited','pause_reason':capacity.get('reason') or 'monthly_operation_budget','capacity':capacity,
                         'feed_generated_at':capacity['generated_at'],'newly_hosted':0}
                 write(root/'status.json',report)
                 print(json.dumps(report),flush=True)
                 return
             args.limit=min(args.limit,capacity['uploads'])
-        recovered=[] if args.dry_run else recover(root,key,budget,ledger,args.limit,graphics=graphics,state=state)
+        recovered=[] if args.dry_run else recover(root,key,budget,ledger,args.limit,graphics=graphics,state=state,blocked=capacity.get('blocked', ()))
         cycle={}
         # Owner-authorized creative trials run by default in existing guarded graphics mode.
         # An explicit local false is still an operator opt-out; research remains separately gated.
@@ -433,6 +442,8 @@ def main():
                  'allocation':slots['planned_counts'],'growth_context_available':slots.get('growth_context_available',False),
                  'exploitation':'Only fresh reproducible multi-article patterns with positive account follower context earn bounded replication; otherwise exploration.',
                  'software_spend_usd':0,'electricity_cost':'Not metered; unavailable','gpu':'RTX 5070 Ti 16GB','gpu_busy_policy':'Never terminate unrelated processes'}
+        if capacity.get('blocked'):
+            factory['upload_review'] = capacity['blocked']
         if 'learning' in slots:
             factory['learning'] = slots['learning']
         if experimental:
@@ -517,20 +528,8 @@ def main():
             if action.startswith(('await_', 'review_', 'retire_')):
                 factory.update(status='supply_limited', pause_reason=action)
         write(run/'factory-report.json',factory);write(root/'status.json',factory)
-        # Refresh signed heartbeat even when inventory is full; all data are from
-        # a previously signed immutable admission, never a fabricated new approval.
-        heartbeat=json.loads((root/'heartbeat.json').read_text()) if (root/'heartbeat.json').exists() else None
-        refresh_due=not heartbeat or (datetime.now(timezone.utc)-datetime.fromisoformat(heartbeat['at'])).total_seconds()>=86400
-        local=sorted(path for path in (root/'admitted').glob('*.json') if (root/'uploads'/path.name).is_file())
-        # finish_upload has just refreshed the signed feed. A second immediate
-        # CAS can observe a stale CDN ETag and incorrectly fail a successful run.
-        uploaded = bool(admitted or recovered)
-        if not args.dry_run and local and (failures or refresh_due or (uploaded and not config.get('visual_series'))):
-            m=admission.verify_manifest(json.loads(local[-1].read_text()))
-            video=root/'heartbeat.mp4';video.write_bytes(promotion.fetch(m['video_url'],policy.POLICY['max_bytes']))
-            request=run/'heartbeat.json';write(request,upload_request(m,video,factory))
-            subprocess.run(['node','scripts/instagram_growth/autonomy/storage.mjs','upload',str(request)],check=True,timeout=300)
-            write(root/'heartbeat.json',{'at':datetime.now(timezone.utc).isoformat()})
+        # Capacity maintains the signed heartbeat even on idle days. Never
+        # download and resubmit an old video just to signal liveness.
         print(json.dumps(factory,indent=2),flush=True)
         if failures:raise RuntimeError('automatic factory quarantined failures; inspect durable report')
 

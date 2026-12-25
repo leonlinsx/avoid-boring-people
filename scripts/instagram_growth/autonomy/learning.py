@@ -14,7 +14,7 @@ def key(item):
 
 def path_for(item):
     name = key(item)
-    if name in series.REPLIES:
+    if name in series.REPLIES or name in series.ORIGINAL_REPLIES:
         return '/reply'
     if name.startswith(('try-site-', 'try-follow-', 'try-practice-')):
         return '/try'
@@ -93,10 +93,25 @@ def diagnose(state, rows):
     for item, metrics in measured:
         by_layout.setdefault(item['visual'], []).append(metrics['reach'])
     layout_reach = {k: median(v) for k, v in by_layout.items() if len(v) >= 2}
-    skips = [m['reels_skip_rate'] for _, m in measured
-             if m['reach'] and type(m.get('reels_skip_rate')) in (int, float)
-             and 0 <= m['reels_skip_rate'] <= 100]
-    return dict(median_skip=median(skips) if skips else None, layout_reach=layout_reach, measured=len(reach), median_reach=median(reach) if reach else None,
+    # With enough independent examples, use the opening's own skip signal
+    # before reach. Do not treat an unshown video as zero skips.
+    skips, by_hook = [], {}
+    for item, metrics in measured:
+        rate = metrics.get('reels_skip_rate')
+        if not metrics['reach'] or type(rate) not in (int, float) or not 0 <= rate <= 100:
+            continue
+        skips.append(rate)
+        if metrics['reach'] >= 10:
+            by_hook.setdefault(item['hook_structure'], {})[item['source_url']] = rate
+    skip_rates = {k: median(v.values()) for k, v in by_hook.items() if len(v) >= 2}
+    basis = 'reach' if preferred else None
+    if (set(skip_rates) == {'claim', 'question'}
+            and abs(skip_rates['claim'] - skip_rates['question']) >= 10):
+        preferred = min(skip_rates, key=skip_rates.get)
+        basis = 'skip_rate'
+    return dict(median_skip=median(skips) if skips else None, hook_skip=skip_rates,
+                hook_basis=basis, layout_reach=layout_reach, measured=len(reach),
+                median_reach=median(reach) if reach else None,
                 low_distribution=len(reach) >= BATCH and median(reach) < 20,
                 exploratory_hook=preferred, winner=None)
 

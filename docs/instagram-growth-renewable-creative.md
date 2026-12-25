@@ -179,6 +179,13 @@ exhaustion review the evidence before authoring another set. Never replay.
 
 ## Starting from zero followers
 
+The six conversation videos open on an incoming message and a crossed-out
+reflex response. The alternative stays visible through the explanation.
+Compare direct openings with questions. When each has at least two distinct
+articles reaching ten accounts apiece, a median skip difference of at least
+ten percentage points guides which opening to test first next time. Use
+reach only as a fallback. These exploratory thresholds do not prove growth.
+
 The active visual series counts distinct published receipts for the six replies
 and their exercise follow-ups. Generated files and pending uploads earn no
 credit. The planner reserves at most the remaining places in a set of six,

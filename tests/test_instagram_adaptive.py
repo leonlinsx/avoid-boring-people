@@ -128,3 +128,53 @@ def test_expired_draft_cannot_consume_slot():
     del state['receipts'][history[-1]['concept_id']]
     assert learning.closed(history[-1], history, state, now)
     assert not learning.closed(history[-1], history, state, now-DAY)
+
+
+def test_skip_rate_guides_openings_only_with_repeated_exposure():
+    state, history, now = cohort()
+    for m in history:
+        point = state['observations'][m['concept_id']+'-7d']['metrics']
+        claim = m['hook_structure'] == 'claim'
+        point.update(reach=35 if claim else 20, reels_skip_rate=90 if claim else 55)
+    decision = learning.decide(state, history, now)
+    assert decision['hook_basis'] == 'skip_rate'
+    assert decision['exploratory_hook'] == 'question' and decision['winner'] is None
+    for point in state['observations'].values():
+        point['metrics']['reach'] //= 4
+    decision = learning.decide(state, history, now)
+    assert decision['hook_basis'] == 'reach' and not decision['hook_skip']
+
+
+def test_older_runtime_cannot_admit_new_rehearsal(tmp_path, monkeypatch):
+    key = keys(tmp_path, monkeypatch)
+    for name in ('reply-feedback', 'reply-live-feedback'):
+        item = series.build(name)
+        meta = metadata(item)
+        meta.update(concept=item, captions=dict(model_revision='fixture', words=[dict(end=2)] * 10))
+        signed = admission.admit(item, meta, item['text'], key)
+        signed['admission']['runtime_digest'] = 'e79550ec5d8647f732164676a8c72683f4298c27e99c06ddce6f7efb530e8cae'
+        historical = admission.seal(signed, key)
+        if name.startswith('reply-live-'):
+            with pytest.raises(policy.Quarantine, match='stale_or_changed'):
+                admission.verify_manifest(historical)
+        else:
+            admission.verify_manifest(historical)
+
+
+def test_recovery_skips_retired_exchange_and_exhausted_attempts(tmp_path, monkeypatch):
+    import json
+    run = tmp_path/'runs'/'fixture'
+    run.mkdir(parents=True)
+    previous = series.build('friends')
+    state = dict(auto_inventory={'prior': dict(manifest=previous)},
+                 observations={previous['concept_id']+'-7d': {}})
+    old = series.build('no')
+    blocked, fresh = [series.build(k) for k in list(series.REPLIES)[:2]]
+    for i, item in enumerate([old, blocked, fresh]):
+        pending = dict(concept_id=item['concept_id'], script=item)
+        (run/f'{i}-upload.json').write_text(json.dumps(dict(manifest=pending)))
+    recovered = []
+    monkeypatch.setattr(worker, 'finish_upload', lambda root, path: recovered.append(path.name) or True)
+    assert worker.recover(tmp_path, None, {}, None, 1, state=state,
+                          blocked=[blocked['concept_id']]) == [fresh['concept_id']]
+    assert recovered == ['2-upload.json']

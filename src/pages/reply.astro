@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import replies from '../../scripts/instagram_growth/specs/replies.json';
+import replies from '../../scripts/instagram_growth/specs/live-replies.json';
 ---
 
 <BaseLayout
@@ -21,7 +21,7 @@ import replies from '../../scripts/instagram_growth/specs/replies.json';
         </button>
         <span role="status" />
         <p>{why}</p>
-        <a href={'/writing/' + key.slice('reply-'.length)}>
+        <a href={'/writing/' + key.slice('reply-live-'.length)}>
           Read the essay behind this reply →
         </a>
       </section>

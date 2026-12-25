@@ -62,7 +62,11 @@ def main():
         record(root, batch, now, window, args.counts)
     decision = learning.decide(state, items, now, read(root))
     decision['days_since_post'] = learning.stalled(state, now)
-    decision['operations_reserved'] = json.loads((root / f'usage-{now:%Y-%m}.json').read_text())['operations_reserved'] if (root / f'usage-{now:%Y-%m}.json').exists() else 0
+    ledger = root / f'usage-{now:%Y-%m}.json'
+    usage = json.loads(ledger.read_text()) if ledger.exists() else {}
+    decision['operations_reserved'] = usage.get('operations_reserved', 0)
+    decision['last_upload_attempt_day'] = usage.get('last_attempt_day')
+    decision['upload_review'] = [k for k, n in usage.get('attempts', {}).items() if n >= 2]
     print(json.dumps(decision, indent=2))
 
 

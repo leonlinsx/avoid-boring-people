@@ -10,7 +10,9 @@ TOPICS = {'exchange': 'communication', 'fork': 'choices', 'trace': 'turning poin
 BRIEFS = json.loads((Path(__file__).parents[1] / 'specs/visual-series.json').read_text())
 
 
-REPLIES = json.loads((Path(__file__).parents[1] / 'specs/replies.json').read_text())
+ORIGINAL_REPLIES = json.loads((Path(__file__).parents[1] / 'specs/replies.json').read_text())
+REPLIES = json.loads((Path(__file__).parents[1] / 'specs/live-replies.json').read_text())
+LIVE_CONTROL = dict(layout='exchange', structure='question', audience='rehearsal')
 REPLY_CONTROL = dict(layout='exchange', structure='question', audience='better_replies')
 
 
@@ -30,9 +32,10 @@ def control(layout):
 
 def build(slug):
     key = slug
-    reply = key in REPLIES
+    live = key in REPLIES
+    reply = live or key in ORIGINAL_REPLIES
     if reply:
-        slug = key.removeprefix('reply-')
+        slug = key.removeprefix('reply-live-' if live else 'reply-')
     focus = None
     if key.startswith(('try-site-', 'try-follow-', 'try-practice-')):
         _, focus, slug = key.split('-', 2)
@@ -40,7 +43,9 @@ def build(slug):
             raise policy.Quarantine('unknown_series_source')
     if slug not in BRIEFS:
         raise policy.Quarantine('unknown_series_source')
-    brief = REPLIES[key] if reply else BRIEFS[slug]
+    brief = ORIGINAL_REPLIES['reply-'+slug] if reply else BRIEFS[slug]
+    if live:
+        brief = {**brief, **REPLIES[key]}
     path = Path(brief['source_file'])
     if not path.is_file() or policy.sha(path.read_bytes()) != brief['source_sha256']:
         raise policy.Quarantine('series_source_changed')
@@ -54,6 +59,8 @@ def build(slug):
     layout, lines, labels = brief['layout'], brief['narration'], brief['labels']
     value = dict(protocol=renewal.PROTOCOL, factor='visual_hook', control=REPLY_CONTROL.copy() if reply else control(layout),
                  arm=brief['arm'], evidence=None)
+    if live:
+        value['control'] = LIVE_CONTROL.copy()
     if focus:
         value['control'] = field_control(layout, focus)
         lines = list(lines)
