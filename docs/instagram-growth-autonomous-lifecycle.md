@@ -50,14 +50,31 @@ The helper checks the exact existing team/store, active Hobby status, public-sto
 availability, provider quota flag and a 750 MiB shared-store ceiling. Autonomous
 uploads reserve at most 256 MiB and 900 conservative operation allowances per
 calendar month. Each upload attempt reserves sixteen operations before any write;
-this is a conservative local allowance, not measured provider billing. A full
-inventory refreshes its signed heartbeat at most daily. The factory protects
+this is a conservative local allowance, not measured provider billing. Unused daily shares
+accumulate within the UTC month. The worker admits at most one storage upload
+attempt per UTC day, including recovery. It reserves before provider calls.
+After two unsuccessful days for the same asset it reports that asset for review
+and skips its recovery for the rest of the month. Keep its signed evidence.
+There are at most six optional index removals per upload. All worker paths use
+`scheduled-upload`. Separate manual archive restoration retains its original
+monthly ceiling and may restore multiple immutable artifacts together. Idle runs refresh the
+signed snapshot at six days without uploading old videos. A new month inherits
+the signed checkpoint and starts with a fresh allowance. The factory protects
 five operations per remaining six-day interval through UTC month-end. When
 upload capacity runs out, it leaves pending work intact and reports
 `supply_limited`. At six days it can refresh only the last signed feed after
 checking the live quota, exact origin bytes and strong ETag, then verifying
 the conditional write. Uploads resume on the next eligible monthly budget. The feed has at most 64
-active entries. [Evidence-preserving retention](instagram-growth-retention.md)
+active entries.
+
+The owner authorized one local exception for December 2026. Only the producer's
+matching month and account grant can add 112 operation reservations once to the
+ceiling. It leaves all existing debits intact, defers optional cleanup and
+expires at midnight UTC on January 1. Byte, Hobby, storage and posting limits
+stay unchanged. A daily reservation is an attempt, not a guaranteed post.
+Never reset the ledger to clear a hold.
+
+[Evidence-preserving retention](instagram-growth-retention.md)
 separates this bounded handoff from immutable Git archives, restores full history
 before decisions, and collects only redundant archive-proven pending indices.
 Original public media and signed envelopes are never deleted.

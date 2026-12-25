@@ -11,7 +11,7 @@ from scripts.instagram_growth.autonomy import policy
 
 PUBLIC_KEY = Path(__file__).with_name('public-key.pem')
 HOST = 'kveensoemz2j3t8d.public.blob.vercel-storage.com'
-RUNTIME_FILES = ('autonomy/series.py','specs/visual-series.json','specs/replies.json','autonomy/policy.py','autonomy/admission.py','autonomy/creative.py','autonomy/renewal.py','autonomy/research.py','autonomy/research-fixture-public.pem','factory/render.py','factory/source_typography.py','factory/audio.py','factory/transcribe.py','factory/gpu_guard.py','factory/run.py','factory/verify.py','factory/presenter.py','specs/standalone-v3.json')
+RUNTIME_FILES = ('autonomy/series.py','specs/visual-series.json','specs/replies.json','specs/live-replies.json','autonomy/policy.py','autonomy/admission.py','autonomy/creative.py','autonomy/renewal.py','autonomy/research.py','autonomy/research-fixture-public.pem','factory/render.py','factory/source_typography.py','factory/audio.py','factory/transcribe.py','factory/gpu_guard.py','factory/run.py','factory/verify.py','factory/presenter.py','specs/standalone-v3.json')
 # Frozen protected-main V1 releases, still reconstructed without creative fields.
 LEGACY_POLICY_DIGEST='f8956d04b7646b748acf01d36fb51b4aee23be29ba051c571f26f475566a85dd'
 LEGACY_RUNTIME_DIGEST='46d3f4fae1c219e6f42e3a2b5b9318f6518deca7068bd8908bca29e7c0ed21a6'
@@ -224,6 +224,12 @@ def verify_manifest(item):
         compatible = False
     elif (admission.get('policy_digest') == '1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb'
           and admission.get('runtime_digest') == '5804f85290e77a51ca8145823f474b3ef171ea15063a58954e15f7da7ca5c86f'):
+        compatible = True
+    # Preserve #176 scripts, but its renderer cannot sign the new rehearsals.
+    if treatment.get('control', {}).get('audience') == 'rehearsal':
+        compatible = False
+    elif (admission.get('policy_digest') == '1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb'
+          and admission.get('runtime_digest') == 'e79550ec5d8647f732164676a8c72683f4298c27e99c06ddce6f7efb530e8cae'):
         compatible = True
     if item.get('ai_generated') is not True:
         raise policy.Quarantine('missing_ai_disclosure')

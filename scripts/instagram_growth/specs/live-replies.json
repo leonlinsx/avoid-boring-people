@@ -1,0 +1,92 @@
+{
+  "reply-live-feedback": {
+    "narration": [
+      "Your boss wants more confidence?",
+      "Before you say okay, ask for a replay.",
+      "In that meeting, where would you have jumped in? What would you have said?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "Be more confident.",
+      "Got it.",
+      "Try this"
+    ],
+    "why": "Now you have a sentence to practice before the next meeting.",
+    "subject": "boss"
+  },
+  "reply-live-friends": {
+    "narration": [
+      "Your friend says work is fine.",
+      "You can feel the conversation ending. Try this instead.",
+      "What have you been looking forward to that we never talk about?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "Work’s fine.",
+      "Cool.",
+      "Try this"
+    ],
+    "why": "You just gave them permission to talk about something outside their job.",
+    "subject": "work"
+  },
+  "reply-live-nonviolent": {
+    "narration": [
+      "Delete the angry text.",
+      "Your friend still hasn’t answered the dinner invite. Try this.",
+      "I’m booking the table at six. Should I save you a seat?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "Still no reply.",
+      "You always ignore me.",
+      "Try this"
+    ],
+    "why": "Now your friend can answer with one word, and you know how many seats to book.",
+    "subject": "angry text"
+  },
+  "reply-live-premortem": {
+    "narration": [
+      "Everyone ready to launch?",
+      "The launch meeting goes quiet. Give the team a different question.",
+      "It’s Friday. We just cancelled the launch. What did we miss on Monday?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "Ready to launch?",
+      "Looks good.",
+      "Try this"
+    ],
+    "why": "Now someone can name a risk without being the first person to vote against the plan.",
+    "subject": "launch"
+  },
+  "reply-live-secret": {
+    "narration": [
+      "New job, no questions yet?",
+      "When your manager asks, borrow this one.",
+      "What’s one thing everyone here knows that I won’t find in the handbook?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "Any questions?",
+      "None yet.",
+      "Try this"
+    ],
+    "why": "You might learn who makes the real decision before your first project even starts.",
+    "subject": "job"
+  },
+  "reply-live-no": {
+    "narration": [
+      "Your friends just met. Nobody speaks.",
+      "Give them a reason to keep talking when you walk away.",
+      "You both moved here last month. Where do you go when you miss home?",
+      "Follow for more ways to answer awkward messages."
+    ],
+    "labels": [
+      "Meet Jo.",
+      "Hi, Jo!",
+      "Try this"
+    ],
+    "why": "Now they can trade stories instead of trying to remember each other’s names.",
+    "subject": "friends"
+  }
+}

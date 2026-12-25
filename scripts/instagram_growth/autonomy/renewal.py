@@ -51,8 +51,8 @@ def config(value):
     if set(value) != {'protocol', 'factor', 'arm', 'evidence', 'control'}:
         raise policy.Quarantine('renewal_protocol_fields')
     if value['factor'] == 'visual_hook':
-        from .series import TOPICS, control, REPLY_CONTROL, field_control
-        controls = [REPLY_CONTROL] + [control(layout) for layout in TOPICS]
+        from .series import TOPICS, control, REPLY_CONTROL, LIVE_CONTROL, field_control
+        controls = [REPLY_CONTROL, LIVE_CONTROL] + [control(layout) for layout in TOPICS]
         controls.extend(field_control(layout, focus) for layout in TOPICS for focus in ('site', 'follow', 'practice'))
         if (value['protocol'] != PROTOCOL or type(value['arm']) is not int
                 or value['arm'] not in (0, 1) or value['evidence'] is not None

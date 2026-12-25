@@ -144,6 +144,48 @@ def caption_groups(words,maximum=5):
   if w['word'].endswith(('.', '?', '!')):groups.append(buf);buf=[]
  if buf:groups.append(buf)
  return groups
+def rehearsal(d,item,stage,t,starts):
+    # Start mid-conversation, cross out the reflex answer, then leave the
+    # complete alternative on screen long enough to read without sound.
+    bg,cream,accent='#14152a','#fff6e7','#c4b5ff'
+    d.rectangle((0,0,W,H),fill=bg)
+    text(d,'WORDS TO BORROW',110,285,28,accent)
+    text(d,'AI VOICE',761,285,26,MUTED)
+    wrap(d,item['label'],110,370,86,775,cream)
+    first,reflex,_=item['graphic_labels']
+    width=int(font(51).getlength(first))+84
+    card(d,(110,630,110+width,753),'#363657')
+    text(d,first,150,654,51,cream)
+    if stage<2:
+        width=int(font(60).getlength(reflex))+88
+        y=832+int(48*(1-ease(t*3)))
+        card(d,(884-width,y,884,y+138),cream)
+        text(d,reflex,928-width,y+29,60,bg)
+        fraction=ease(max(0,t-.45)*2)
+        if fraction:
+            d.line((906-width,y+84,906-width+int((width-44)*fraction),y+62), '#ff685a',10)
+        if stage==1:
+            text(d,'TRY THIS INSTEAD',110,1070,34,GREEN)
+            for i in range(3):
+                x=481+i*32
+                h=1097+8*math.sin(7*t-i)
+                d.ellipse((x,h,x+13,h+13),GREEN)
+    else:
+        y=807+int(35*(1-ease((t-starts[2])*4)))
+        text(d,'TRY THIS',110,y,30,GREEN)
+        words=item['scenes'][2]['narration'].split()
+        lines=[]
+        for word in words:
+            if not lines or font(49).getlength(lines[-1]+' '+word)>680:
+                lines.append(word)
+            else:
+                lines[-1]+=' '+word
+        assert len(lines)<=5
+        card(d,(110,y+62,887,y+119+len(lines)*62),GREEN)
+        for i,line in enumerate(lines):
+            text(d,line,147,y+80+i*62,49,bg)
+
+
 def illustration(d,item,stage,elapsed,t):
     layout=item['visual']
     bg,accent,ink={
@@ -256,7 +298,9 @@ def render(item,preview=False):
     od.line((0,y,W,y),fill=(4,12,16,min(235,alpha)))
    im=Image.alpha_composite(im.convert('RGBA'),overlay).convert('RGB');d=ImageDraw.Draw(im)
   series=item.get('template_parameters',{}).get('series')
-  if series:
+  if series and series.startswith('reply-live-'):
+   rehearsal(d,item,stage,t,starts)
+  elif series:
    # Resolve each drawing against the actual spoken example, before the final prompt.
    cues=[0,starts[1]+(starts[2]-starts[1])*.56,starts[2]+(starts[3]-starts[2])*.48]
    step=max(i for i,cue in enumerate(cues) if t>=cue)
