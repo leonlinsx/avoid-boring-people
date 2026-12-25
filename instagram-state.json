@@ -390,6 +390,8 @@
       "gpu_fault_latched": true,
       "growth_context_available": false,
       "head": "8a2e8a9da8e3d63d5f8a8bb7c0fc3840dd8afe2e",
+      "newly_hosted": 0,
+      "pause_reason": "monthly_operation_budget",
       "policy": "ABP-AUTO-OWNED-COMMENTARY-1",
       "production_mode": "graphics_gpu",
       "quarantined": 0,
@@ -405,11 +407,12 @@
       },
       "software_spend_usd": 0,
       "source_quarantined": 3026,
-      "started_at": "2026-12-16T11:30:39.577313+00:00"
+      "started_at": "2026-12-16T11:30:39.577313+00:00",
+      "status": "supply_limited"
     },
-    "feed_generated_at": "2026-12-16T17:30:40.732Z",
+    "feed_generated_at": "2026-12-25T04:42:49.910Z",
     "newly_promoted": 0,
-    "promoted_at": "2026-12-24T16:27:27.071779+00:00",
+    "promoted_at": "2026-12-25T10:23:55.039474+00:00",
     "quarantined": [],
     "retention": {
       "active_envelopes": 25,
@@ -423,11 +426,11 @@
       "retired_envelopes": 8
     },
     "storage": {
-      "checked_at": "2026-12-16T17:30:39.793Z",
+      "checked_at": "2026-12-25T04:42:49.762Z",
       "cost_bound": "Hobby has no paid overage; never upgrade automatically.",
-      "objects": 285,
+      "objects": 307,
       "plan": "hobby",
-      "size_bytes": 91284139,
+      "size_bytes": 92660722,
       "status": "active",
       "store": "store_kvEENsOeMZ2J3t8D",
       "team": "team_cilwkczruho74HBIaE1IlQIt",
@@ -436,7 +439,7 @@
     },
     "usage": {
       "bytes_reserved": 8393666,
-      "operations_reserved": 895
+      "operations_reserved": 900
     }
   },
   "auto_inventory": {
