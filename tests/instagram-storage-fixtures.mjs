@@ -36,7 +36,8 @@ async function scenario(name, supplied) {
     const objects = new Map(), puts = [], lines = [];
     const feedUrl = `https://${host}/instagram/reels/auto/feed.json`;
     let requests=0;
-    const recovery=['stale_feed','checkpoint','stale_checkpoint','checkpoint_tamper','registry_forged','registry_hash','registry_duplicate','registry_overflow'].includes(name);
+    const heartbeat=name.startsWith('heartbeat');
+    const recovery=heartbeat||['stale_feed','checkpoint','stale_checkpoint','checkpoint_tamper','registry_forged','registry_hash','registry_duplicate','registry_overflow'].includes(name);
     const prior=[];
     if(recovery){
       for(const id of ['earlier-one','earlier-two']){
@@ -56,11 +57,20 @@ async function scenario(name, supplied) {
         if(name==='checkpoint')objects.set(`https://${host}/instagram/reels/auto/registry-bootstrap-v1.json`,{data:Buffer.from(stable(sign({artifact_type:'abp_registry_bootstrap_v1',account:'avoidboringpeople',items:prior}))),etag:'bootstrap'});
       }
     }
+    const usagePath=path.join(root,`usage-${new Date().toISOString().slice(0,7)}.json`);
+    if(heartbeat){
+      const feed=sign({artifact_type:'abp_auto_feed_v1',account:'avoidboringpeople',items:prior,
+        generated_at:new Date(Date.now()-(name==='heartbeat_recent'?1:9)*86400000).toISOString(),factory:{status:'healthy'}});
+      objects.set(feedUrl,{data:Buffer.from(stable(feed)),etag:'current'});
+      if(name==='heartbeat_forged')feed.auto_signature=Buffer.alloc(64).toString('base64');
+      await fs.writeFile(usagePath,JSON.stringify({bytes_reserved:123,operations_reserved:name==='heartbeat_exhausted'?896:895,
+        feed_snapshot:{etag:name==='heartbeat_changed'?'older':'current',feed}}));
+    }
     if(name==='bytes')objects.set(m.video_url,{data:Buffer.from('changed'),etag:'video'});
     if(['cas','weak_etag'].includes(name))objects.set(feedUrl,{data:Buffer.from(stable(sign({artifact_type:'abp_auto_feed_v1',account:'avoidboringpeople',items:[]}))),etag:'"old"'});
     class BlobNotFoundError extends Error {}
     const context = vm.createContext({Buffer,URL,Date,console:{log:line=>lines.push(line)},
-      process:{argv:['node','storage','upload',input],env:{ABP_AUTO_CONFIG:config}},
+      process:{argv:['node','storage',heartbeat?'capacity':'upload',input],env:{ABP_AUTO_CONFIG:config}},
       fetch:async(url,options)=>{
         requests++;assert.equal(options.redirect,'error');
         const u=new URL(url);u.search='';
@@ -117,6 +127,30 @@ async function scenario(name, supplied) {
       const exports=modules[specifier];assert.ok(exports,`Unexpected import ${specifier}`);
       return new vm.SyntheticModule(Object.keys(exports),function(){for(const [key,value]of Object.entries(exports))this.setExport(key,value);},{context});
     });
+    if(heartbeat){
+      if(name==='heartbeat'||name==='heartbeat_recent'){
+        await module.evaluate();
+        const report=JSON.parse(lines[0]),ledger=JSON.parse(await fs.readFile(usagePath,'utf8'));
+        assert.equal(report.uploads,0);
+        assert.equal(puts.length,name==='heartbeat'?1:0);
+        assert.equal(ledger.operations_reserved,name==='heartbeat'?900:895);
+        assert.equal(ledger.bytes_reserved,123);
+        const {auto_signature,...body}=JSON.parse(objects.get(feedUrl).data);
+        assert.ok(crypto.verify(null,Buffer.from(stable(body)),publicKey,Buffer.from(auto_signature,'base64')));
+        assert.deepEqual(body.items,prior);
+        assert.equal(body.generated_at,report.generated_at);
+        if(name==='heartbeat'){
+          assert.equal(puts[0].options.ifMatch,'current');
+          assert.equal(body.factory.pause_reason,'monthly_operation_budget');
+          assert.equal(body.usage.operations_reserved,900);
+          assert.ok(Date.now()-Date.parse(body.generated_at)<60000);
+        }
+      }else{
+        await assert.rejects(module.evaluate(),{heartbeat_changed:/origin mismatch/,heartbeat_exhausted:/allowance circuit/,heartbeat_forged:/signature/}[name]);
+        assert.equal(puts.length,0);
+      }
+      return;
+    }
     if(['valid','stale_feed','checkpoint','stale_checkpoint'].includes(name)){
       await module.evaluate();const receipt=JSON.parse(lines[0]);
       assert.equal(receipt.status,'AUTO_HOSTED');
@@ -147,6 +181,6 @@ async function scenario(name, supplied) {
     }
   }finally{await fs.rm(root,{recursive:true,force:true});}
 }
-for(const name of ['valid','forged','paid','quota','budget','invalid_budget','byte_budget','metadata_headroom','bytes','cas','weak_etag','stale_feed','checkpoint','stale_checkpoint','checkpoint_tamper','registry_forged','registry_hash','registry_duplicate','registry_overflow','recovery_budget','checkpoint_crash'])await scenario(name);
+for(const name of ['heartbeat','heartbeat_recent','heartbeat_forged','heartbeat_changed','heartbeat_exhausted','valid','forged','paid','quota','budget','invalid_budget','byte_budget','metadata_headroom','bytes','cas','weak_etag','stale_feed','checkpoint','stale_checkpoint','checkpoint_tamper','registry_forged','registry_hash','registry_duplicate','registry_overflow','recovery_budget','checkpoint_crash'])await scenario(name);
 if(process.argv[2])await scenario('valid',JSON.parse(await fs.readFile(process.argv[2],'utf8')));
 console.log('PASS: signed upload, immutable bytes, no-paid/budget gates and CAS conflict; provider I/O faked');

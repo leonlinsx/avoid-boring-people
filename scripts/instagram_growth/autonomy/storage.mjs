@@ -32,12 +32,16 @@ const usageFile=path.join(config.root,`usage-${new Date().toISOString().slice(0,
 async function saveUsage(usage){
  const pending=usageFile+'.tmp';await fs.writeFile(pending,JSON.stringify(usage),{mode:0o600});await fs.rename(pending,usageFile);
 }
-async function reserve(bytes,operations=12){
+async function readUsage(){
  let usage={bytes_reserved:0,operations_reserved:0};try{usage=JSON.parse(await fs.readFile(usageFile,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
  if(!Number.isSafeInteger(usage.bytes_reserved)||usage.bytes_reserved<0||!Number.isSafeInteger(usage.operations_reserved)||usage.operations_reserved<0)throw Error('Invalid durable usage ledger');
+ return usage;
+}
+async function reserve(bytes,operations=12){
+ const usage=await readUsage();
  // Conservative allowance for HEAD, immutable writes and public verification;
  // not a claim of measured provider billing or transfer usage.
- if(usage.bytes_reserved+bytes>256*1024*1024||usage.operations_reserved+operations>900)throw Error('Monthly autonomous allowance circuit breaker');
+ if(usage.bytes_reserved+bytes>256*1024*1024||usage.operations_reserved+operations>(process.argv[2]==='capacity'?900:900-heartbeatReserve))throw Error('Monthly autonomous allowance circuit breaker');
  usage.bytes_reserved+=bytes;usage.operations_reserved+=operations;await fs.mkdir(config.root,{recursive:true,mode:0o700});
  await saveUsage(usage);return usage;
 }
@@ -105,7 +109,70 @@ function entry(value){
  return value;
 }
 if(process.argv[2]==='quota'){console.log(JSON.stringify(await quota()));process.exit(0);}
-if(process.argv[2]!=='upload')throw Error('Expected quota or upload');
+const feedUrl=`https://${HOST}/instagram/reels/auto/feed.json`;
+let auth;
+async function origin(url,limit){
+ // The public CDN can return a weak ETag for compressed JSON. Read identity
+ // bytes so the same response can supply the strong validator used by CAS.
+ const value=await get(url,{...auth,access:'public',useCache:false,headers:{'accept-encoding':'identity'}});
+ if(!value)return null;
+ if(value.statusCode!==200||!value.blob.etag||value.blob.size>limit)throw Error('Invalid origin evidence');
+ const chunks=[];let size=0;
+ for await(const chunk of value.stream){size+=chunk.length;if(size>limit)throw Error('Origin byte budget');chunks.push(chunk);}
+ return {bytes:Buffer.concat(chunks),etag:value.blob.etag};
+}
+
+async function signer(){
+const keyPath=process.env.CREDENTIALS_DIRECTORY?path.join(process.env.CREDENTIALS_DIRECTORY,'auto-admission-key'):config.signing_key;
+const key=crypto.createPrivateKey(await fs.readFile(keyPath));
+return function signed(body){return {...body,auto_signature:crypto.sign(null,Buffer.from(stable(body)),key).toString('base64')};}
+}
+// Leave five operations per six days through UTC rollover. The consumer
+// rejects feeds after eight days, leaving two days for timer delays.
+const now=new Date();
+const monthEnd=Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,1);
+const heartbeatReserve=5*Math.ceil((monthEnd-now)/(6*86400000));
+async function capacity(){
+ const usage=await readUsage();
+ const available=900-usage.operations_reserved-heartbeatReserve;
+ // A batch may also clean up the bounded pending index (at most 65).
+ if(available>=16)return {uploads:Math.max(1,Math.floor((available-65)/16))};
+ // Only renew the exact last committed signed snapshot. Never promote
+ // pending uploads, change membership or claim new production here.
+ const snapshot=usage.feed_snapshot;
+ if(!snapshot)throw Error('Missing heartbeat checkpoint');
+ const previous=authenticated(snapshot.feed);
+ const age=Date.now()-Date.parse(previous.generated_at);
+ if(!Number.isFinite(age)||age < -300000||previous.artifact_type!=='abp_auto_feed_v1'||previous.account!=='avoidboringpeople'||!Array.isArray(previous.items)||!previous.items.length||previous.items.length>64)throw Error('Invalid heartbeat checkpoint');
+ previous.items.forEach(entry);
+ // Skip a redundant final refresh if even the next timer after rollover
+ // is comfortably within the consumer's eight-day window.
+ if(age<6*86400000||age+(monthEnd-now)<7.5*86400000)return {uploads:0,generated_at:previous.generated_at};
+ // Two quota reads, origin read, conditional write and origin readback.
+ const reserved=await reserve(0,5);
+ const storage=await quota();
+ const oidcToken=await getVercelOidcToken({project:PROJECT,team:TEAM});auth={storeId:STORE,oidcToken};
+ const current=await origin(feedUrl,450000);
+ if(!current||current.etag.startsWith('W/')||current.etag!==snapshot.etag||!current.bytes.equals(Buffer.from(stable(previous))))throw Error('Heartbeat origin mismatch');
+ const body={...previous};delete body.auto_signature;
+ const signed=await signer();
+ const feed=signed({...body,generated_at:new Date().toISOString(),storage,
+   factory:{...body.factory,status:'supply_limited',pause_reason:'monthly_operation_budget',newly_hosted:0},
+   usage:{bytes_reserved:reserved.bytes_reserved,operations_reserved:reserved.operations_reserved}});
+ authenticated(feed);
+ const bytes=Buffer.from(stable(feed));
+ if(bytes.length>450000||storage.size_bytes+bytes.length>750*1024*1024)throw Error('Heartbeat storage limit');
+ const committed=await put('instagram/reels/auto/feed.json',bytes,{...auth,access:'public',contentType:'application/json',addRandomSuffix:false,cacheControlMaxAge:60,ifMatch:current.etag});
+ const verified=await origin(feedUrl,450000);
+ if(!verified||verified.etag!==committed.etag||!verified.bytes.equals(bytes))throw Error('Heartbeat readback mismatch');
+ await saveUsage({...reserved,feed_snapshot:{etag:committed.etag,feed}});
+ return {uploads:0,generated_at:feed.generated_at};
+}
+if(process.argv[2]==='capacity')console.log(JSON.stringify(await capacity()));
+else if(process.argv[2]==='upload')await upload();
+else throw Error('Expected quota, capacity or upload');
+
+async function upload(){
 const input=JSON.parse(await fs.readFile(process.argv[3],'utf8'));
 if(typeof input.signing_payload!=='string'||typeof input.manifest_json!=='string')throw Error('Exact Python canonical envelope bytes required');
 const m=authenticated(input.manifest,input.signing_payload);
@@ -117,7 +184,7 @@ const pathname=`instagram/reels/auto/${m.concept_id}/${m.video_sha256}.mp4`;
 if(m.video_url!==`https://${HOST}/${pathname}`)throw Error('Unexpected public destination');
 const quotaEvidence=await quota();
 if(quotaEvidence.size_bytes+data.length+2*encoded.length+514000>750*1024*1024)throw Error('Insufficient reserved storage including metadata');
-const oidcToken=await getVercelOidcToken({project:PROJECT,team:TEAM});const auth={storeId:STORE,oidcToken};
+const oidcToken=await getVercelOidcToken({project:PROJECT,team:TEAM});auth={storeId:STORE,oidcToken};
 const acknowledged=await archiveAcknowledgments();
 let existing;try{existing=await head(m.video_url,auth);}catch(error){if(error.constructor?.name!=='BlobNotFoundError')throw error;}
 let usage=await reserve((existing?0:data.length)+2*encoded.length,16);
@@ -131,24 +198,11 @@ if(verified.status===404){await put(manifestPath,encoded,{...auth,access:'public
 else if(!verified.ok||sha(Buffer.from(await verified.arrayBuffer()))!==manifestHash)throw Error('Existing public manifest hash mismatch');
 const confirmation=await fetch(manifestUrl+'?v='+Date.now(),{redirect:'error',cache:'no-store'});
 if(!confirmation.ok||sha(Buffer.from(await confirmation.arrayBuffer()))!==manifestHash)throw Error('Public manifest hash mismatch');
-const feedUrl=`https://${HOST}/instagram/reels/auto/feed.json`;
-async function origin(url,limit){
- // The public CDN can return a weak ETag for compressed JSON. Read identity
- // bytes so the same response can supply the strong validator used by CAS.
- const value=await get(url,{...auth,access:'public',useCache:false,headers:{'accept-encoding':'identity'}});
- if(!value)return null;
- if(value.statusCode!==200||!value.blob.etag||value.blob.size>limit)throw Error('Invalid origin evidence');
- const chunks=[];let size=0;
- for await(const chunk of value.stream){size+=chunk.length;if(size>limit)throw Error('Origin byte budget');chunks.push(chunk);}
- return {bytes:Buffer.concat(chunks),etag:value.blob.etag};
-}
 // Freeze the pre-retention legacy registry exactly once. It remains immutable
 // and bounded; future recovery never scans the lifetime envelope namespace.
 const bootstrapUrl=`https://${HOST}/instagram/reels/auto/registry-bootstrap-v1.json`;
 let bootstrap=await origin(bootstrapUrl,64000);
-const keyPath=process.env.CREDENTIALS_DIRECTORY?path.join(process.env.CREDENTIALS_DIRECTORY,'auto-admission-key'):config.signing_key;
-const key=crypto.createPrivateKey(await fs.readFile(keyPath));
-function signed(body){return {...body,auto_signature:crypto.sign(null,Buffer.from(stable(body)),key).toString('base64')};}
+const signed=await signer();
 if(!bootstrap){
  usage=await reserve(0,1);
  const registry=await list({...auth,prefix:'instagram/reels/auto/manifests/',limit:65});
@@ -217,6 +271,8 @@ if(!acknowledged.retired.has(manifestHash)){
  if(saved&&!saved.bytes.equals(encoded))throw Error('Immutable pending bytes changed');
  if(!saved)await put(pendingPath,encoded,{...auth,access:'public',contentType:'application/json',addRandomSuffix:false,allowOverwrite:false});
 }
+// Defer optional index deletion before spending heartbeat headroom.
+cleanup.splice(Math.max(0,900-usage.operations_reserved-heartbeatReserve));
 if(cleanup.length)usage=await reserve(0,cleanup.length);
 const usageEvidence={bytes_reserved:usage.bytes_reserved,operations_reserved:usage.operations_reserved};
 const body={artifact_type:'abp_auto_feed_v1',account:'avoidboringpeople',generated_at:new Date().toISOString(),items:entries,factory:input.factory,storage:quotaEvidence,usage:usageEvidence,retention:{format:'abp_active_feed_v1',archive_head:acknowledged.archive_head,retired_envelopes:acknowledged.retired.size,active_envelopes:entries.length,headroom:64-entries.length,media_retirement:'DISABLED'}};
@@ -228,3 +284,4 @@ if(!committed.etag)throw Error('Feed write lacks committed ETag');
 for(const url of cleanup)await del(url,auth);
 await saveUsage({...usage,feed_snapshot:{etag:committed.etag,feed}});
 console.log(JSON.stringify({status:'AUTO_HOSTED',concept_id:m.concept_id,video_url:m.video_url,manifest_url:manifestUrl,manifest_sha256:manifestHash,feed_url:feedUrl,reused:!!existing,storage:quotaEvidence,usage:usageEvidence}));
+}
