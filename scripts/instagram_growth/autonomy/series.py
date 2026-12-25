@@ -10,14 +10,22 @@ TOPICS = {'exchange': 'communication', 'fork': 'choices', 'trace': 'turning poin
 BRIEFS = json.loads((Path(__file__).parents[1] / 'specs/visual-series.json').read_text())
 
 
+REPLIES = json.loads((Path(__file__).parents[1] / 'specs/replies.json').read_text())
+REPLY_CONTROL = dict(layout='exchange', structure='question', audience='better_replies')
+
+
 def control(layout):
     return dict(layout=layout, structure='question', audience='essay_readers')
 
 
 def build(slug):
+    key = slug
+    reply = key in REPLIES
+    if reply:
+        slug = key.removeprefix('reply-')
     if slug not in BRIEFS:
         raise policy.Quarantine('unknown_series_source')
-    brief = BRIEFS[slug]
+    brief = REPLIES[key] if reply else BRIEFS[slug]
     path = Path(brief['source_file'])
     if not path.is_file() or policy.sha(path.read_bytes()) != brief['source_sha256']:
         raise policy.Quarantine('series_source_changed')
@@ -29,7 +37,7 @@ def build(slug):
     anchor = body.split('\n\n')[brief['paragraph']]
     claim = 'claim-' + policy.sha({'source': str(path), 'paragraph': policy.clean(anchor)})[:24]
     layout, lines, labels = brief['layout'], brief['narration'], brief['labels']
-    value = dict(protocol=renewal.PROTOCOL, factor='visual_hook', control=control(layout),
+    value = dict(protocol=renewal.PROTOCOL, factor='visual_hook', control=REPLY_CONTROL.copy() if reply else control(layout),
                  arm=brief['arm'], evidence=None)
     structure = renewal.specification(value)['structure']
     topic = TOPICS[layout]
@@ -47,8 +55,13 @@ def build(slug):
                 hook_type=structure, hook_structure=structure, cta_type='practice',
                 experiment_bucket='exploration', pair_role='graphics',
                 research_origin='article_first_control', research_evidence_id=None,
-                template_parameters=dict(series=slug, hook=0),
+                template_parameters=dict(series=key, hook=0),
                 creative_trial=dict(owned_site_campaign=None, max_posts_per_arm=renewal.MAX_POSTS,
                                     block=dict(topic=topic, source_article=source),
                                     primary_outcomes=['account_net_followers', 'qualified_owned_site_outcomes']))
+    if reply:
+        item['audience'].update(position='better_replies', intended_viewer='People looking for words in awkward conversations', promised_payoff=lines[2])
+        item['standalone_context']['payoff'] = lines[2]
+        item['scenes'][3]['narration'] = brief['why'] + ' ' + lines[3]
+        item['cta_type'] = 'follow'
     return policy.validate(renewal.finalize(item, value))

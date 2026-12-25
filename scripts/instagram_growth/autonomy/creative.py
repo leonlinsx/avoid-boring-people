@@ -102,6 +102,11 @@ def apply(item,value):
 
 def caption(item):
     source=item['source_url'];disclosure='AI-generated narration'+(' and fictional presenter.' if item['presenter'] else '. Original graphics.')
+    if item.get('template_parameters', {}).get('series', '').startswith('reply-'):
+        return (item['scenes'][2]['narration'] + '\n\nFollow @avoidboringpeople for more ways to answer awkward messages.'
+                '\nCopy all six replies at leonlins.com/reply'
+                '\n\nInspired by Leon Lin’s essay at ' + source +
+                '\n\nAI-generated narration and script. Original motion graphics.')
     if item.get('template_parameters', {}).get('series'):
         return (item['label'] + '\n\n' + item['scenes'][-1]['narration'] +
                 '\n\nInspired by Leon Lin’s essay at ' + source +

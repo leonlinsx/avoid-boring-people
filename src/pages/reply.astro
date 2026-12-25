@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import replies from '../../scripts/instagram_growth/specs/replies.json';
+---
+
+<BaseLayout
+  title="Six replies for awkward conversations | Avoid Boring People"
+  description="Words to borrow for vague feedback, a late reply, a quiet dinner table and more."
+  noindex={true}
+>
+  <h1>Six replies for awkward conversations</h1>
+  <p>Borrow a line, then change the details to sound like you.</p>
+  {
+    Object.entries(replies).map(([key, { narration, why }]) => (
+      <section>
+        <h2>{narration[0]}</h2>
+        <p>{narration[1]}</p>
+        <blockquote>{narration[2]}</blockquote>
+        <button type="button" hidden>
+          Copy reply
+        </button>
+        <span role="status" />
+        <p>{why}</p>
+        <a href={'/writing/' + key.slice('reply-'.length)}>
+          Read the essay behind this reply →
+        </a>
+      </section>
+    ))
+  }
+  <p>
+    For more conversations like these, follow <a
+      href="https://www.instagram.com/avoidboringpeople/">@avoidboringpeople</a
+    >.
+  </p>
+</BaseLayout>
+
+<script>
+  for (const section of document.querySelectorAll('main section')) {
+    const button = section.querySelector('button');
+    const reply = section.querySelector('blockquote')?.textContent;
+    const status = section.querySelector('[role=status]');
+    if (!button || !reply || !status) continue;
+    const track = (event: string) => {
+      const { gtag } = window as Window & {
+        gtag?: (type: string, event: string) => void;
+      };
+      gtag?.('event', event);
+    };
+    section
+      .querySelector('a')
+      ?.addEventListener('click', () => track('abp_reply_essay'));
+    if (!navigator.clipboard) continue;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(reply);
+      } catch {
+        status.textContent = 'Select the text above to copy it.';
+        return;
+      }
+      status.textContent = 'Copied';
+      track('abp_reply_copy');
+    });
+  }
+</script>
+
+<style>
+  section {
+    border-top: 1px solid var(--color-border);
+    padding: 1.5rem 0;
+  }
+  h2 {
+    margin-top: 0;
+  }
+  blockquote {
+    margin: 1rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--color-link);
+    background: var(--color-quote);
+    color: var(--color-text);
+    font-size: 1.2rem;
+    line-height: 1.55;
+  }
+  button {
+    background: var(--color-link);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: white;
+    cursor: pointer;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+  span {
+    margin-left: 0.5rem;
+  }
+</style>

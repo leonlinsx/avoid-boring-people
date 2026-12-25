@@ -283,7 +283,10 @@ def render(item,preview=False):
     active=word['start']<=t<=word['end']
     text(d,word['word'],x,y,49,GREEN if active else WHITE)
     x+=width+d.textlength(' ',font=font(49))
-  text(d,'LEONLINS.COM' if series else 'LEONLINS.COM / '+name.upper(),110,1430,20,MUTED)
+  if series and series.startswith('reply-'):
+   text(d,'Copy all six   /   leonlins.com/reply',110,1416,35,GREEN)
+  else:
+   text(d,'LEONLINS.COM' if series else 'LEONLINS.COM / '+name.upper(),110,1430,20,MUTED)
   d.rounded_rectangle((110,1510,900,1516),radius=3,fill=PANEL)
   d.rounded_rectangle((110,1510,110+max(3,int(790*t/dur)),1516),radius=3,fill=GREEN)
   return im
