@@ -107,7 +107,14 @@ async function scenario(name, supplied) {
           return {hasMore:name==='registry_overflow',blobs:[...objects].filter(([url])=>url.includes('/manifests/')).map(([url,row])=>({url,pathname:new URL(url).pathname.slice(1),size:row.data.length}))};
         },
         get:async(url,options)=>{
-          assert.equal(options.useCache,false);const row=objects.get(url);
+          assert.equal(options.useCache,false);
+          if(name==='heartbeat'&&puts.length){
+            // The public CDN may still serve the previous feed on its bare URL.
+            if(url===feedUrl)return null;
+            assert.equal(url,feedUrl+'?v='+sha(objects.get(feedUrl).data));
+            url=feedUrl;
+          }
+          const row=objects.get(url);
           if(!row)return null;
           const weak=url===feedUrl&&(name==='weak_etag'||options.headers?.['accept-encoding']!=='identity');
           return {statusCode:200,blob:{etag:weak?'W/'+row.etag:row.etag,size:row.data.length},stream:{async *[Symbol.asyncIterator](){yield row.data;}}};
