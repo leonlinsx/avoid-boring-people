@@ -4828,15 +4828,15 @@
   },
   "last_account": {
     "account": "avoidboringpeople",
-    "captured_at": "2026-12-17T14:24:31.116775+00:00",
+    "captured_at": "2026-12-26T00:21:58.925743+00:00",
     "followers_count": 0,
-    "media_count": 75
+    "media_count": 82
   },
   "last_measurement_at": "2026-12-25T22:11:10.987161+00:00",
   "last_published_at": "2026-12-17T14:25:48.502036+00:00",
   "last_quota": {
     "limit": 50,
-    "usage": 2
+    "usage": 0
   },
   "legacy_manifests": {},
   "measurement_gaps": {
