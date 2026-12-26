@@ -358,17 +358,17 @@
         "editorial": {
           "ordered_candidates": [
             {
-              "claim_id": "claim-eb1ce50a73610356a5407121",
+              "claim_id": "claim-dde2dc37973685c448c9fb08",
               "dimensions": {
                 "audience_relevance": 0,
                 "counterintuitiveness": 0,
                 "curiosity": 0,
                 "narrative_payoff": 0,
-                "practical_relevance": 1,
+                "practical_relevance": 0,
                 "specificity": 0
               },
               "interpretation": "Editorial ordering only; not factual admission or predicted audience response.",
-              "score": 1,
+              "score": 0,
               "unresolved_context_penalty": 0,
               "version": "ABP-PASSAGE-RANK-1"
             }
@@ -377,13 +377,11 @@
           "version": "ABP-PASSAGE-RANK-1"
         },
         "eligible_episodes": [
-          "episode-8c775934b81bcefd16a83568"
+          "episode-b37f1805ce823f5b1b537d3f"
         ],
         "eligible_treatments": 1,
         "new_claims": 1,
-        "rejection_reasons": {
-          "claim_planning_spacing": 1
-        },
+        "rejection_reasons": {},
         "renewal": "History-derived single-variable episodes; saturation reduces cadence; no automatic replay.",
         "research_routing": {
           "candidate_controls": 0,
@@ -393,7 +391,7 @@
         },
         "reused_claims": 0
       },
-      "elapsed_seconds": 13.79,
+      "elapsed_seconds": 14.81,
       "electricity_cost": "Not metered; unavailable",
       "eligible_source_units": 1,
       "exploitation": "Only fresh reproducible multi-article patterns with positive account follower context earn bounded replication; otherwise exploration.",
@@ -401,9 +399,22 @@
       "gpu_busy_policy": "Never terminate unrelated processes",
       "gpu_fault_latched": true,
       "growth_context_available": false,
-      "head": "8a2e8a9da8e3d63d5f8a8bb7c0fc3840dd8afe2e",
-      "newly_hosted": 0,
-      "pause_reason": "monthly_operation_budget",
+      "head": "f997a5ffc782d8c8d4be8d430b5862f0ea9c5efd",
+      "learning": {
+        "action": "pilot",
+        "exploratory_hook": null,
+        "follower_delta": null,
+        "hook_basis": null,
+        "hook_skip": {},
+        "layout_reach": {},
+        "low_distribution": false,
+        "measured": 0,
+        "median_reach": null,
+        "median_skip": null,
+        "published": 0,
+        "site": "unknown",
+        "winner": null
+      },
       "policy": "ABP-AUTO-OWNED-COMMENTARY-1",
       "production_mode": "graphics_gpu",
       "quarantined": 0,
@@ -418,31 +429,30 @@
         "token_expires_at": "2027-01-27T23:52:12+00:00"
       },
       "software_spend_usd": 0,
-      "source_quarantined": 3026,
-      "started_at": "2026-12-16T11:30:39.577313+00:00",
-      "status": "supply_limited"
+      "source_quarantined": 3025,
+      "started_at": "2026-12-25T23:39:11.811367+00:00"
     },
-    "feed_generated_at": "2026-12-25T04:42:49.910Z",
-    "newly_promoted": 0,
-    "promoted_at": "2026-12-25T22:49:47.425235+00:00",
+    "feed_generated_at": "2026-12-25T23:39:29.044Z",
+    "newly_promoted": 1,
+    "promoted_at": "2026-12-26T00:21:53.094732+00:00",
     "quarantined": [],
     "retention": {
-      "active_envelopes": 25,
+      "active_envelopes": 18,
       "archive_head": {
-        "path": "instagram-archives/b33d521ceb9333a48a96ab726a785d1d961a8c15729bff13ee76fcd70be47f60.json",
-        "sha256": "b33d521ceb9333a48a96ab726a785d1d961a8c15729bff13ee76fcd70be47f60"
+        "path": "instagram-archives/7ef626a1e7cbd9812158ad3ff73ed2d4c71f91bc1466d0b15996a4d1cd53cb09.json",
+        "sha256": "7ef626a1e7cbd9812158ad3ff73ed2d4c71f91bc1466d0b15996a4d1cd53cb09"
       },
       "format": "abp_active_feed_v1",
-      "headroom": 39,
+      "headroom": 46,
       "media_retirement": "DISABLED",
-      "retired_envelopes": 8
+      "retired_envelopes": 16
     },
     "storage": {
-      "checked_at": "2026-12-25T04:42:49.762Z",
+      "checked_at": "2026-12-25T23:39:27.500Z",
       "cost_bound": "Hobby has no paid overage; never upgrade automatically.",
       "objects": 307,
       "plan": "hobby",
-      "size_bytes": 92660722,
+      "size_bytes": 92660807,
       "status": "active",
       "store": "store_kvEENsOeMZ2J3t8D",
       "team": "team_cilwkczruho74HBIaE1IlQIt",
@@ -450,11 +460,283 @@
       "usage_quota_exceeded": false
     },
     "usage": {
-      "bytes_reserved": 8393666,
-      "operations_reserved": 900
+      "bytes_reserved": 9062247,
+      "operations_reserved": 916
     }
   },
   "auto_inventory": {
+    "abpa-07faef099377127a3b009f69": {
+      "envelope_sha256": "659e87b109f0d8514ed837d29105b1a608d649fc25c73a8c4d9f0fe3195b8cd0",
+      "envelope_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/manifests/659e87b109f0d8514ed837d29105b1a608d649fc25c73a8c4d9f0fe3195b8cd0.json",
+      "manifest": {
+        "account": "avoidboringpeople",
+        "admission": {
+          "arithmetic": "NOT_APPLICABLE_NUMERIC_CLAIMS_EXCLUDED",
+          "claim_id": "claim-dde2dc37973685c448c9fb08",
+          "context": "HYPOTHETICAL_EXERCISE_WITH_CAPTION_CREDIT",
+          "factual_text_sha256": "8fc4cccfc4fea54de67b36851a3ecb8729a3b21f80fd4b75d2b4a3307e1f2fc6",
+          "human_approval_required": false,
+          "policy_digest": "1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb",
+          "policy_version": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "quality": {
+            "checks": [
+              "decode",
+              "ffprobe",
+              "faststart",
+              "source_anchor_and_hash",
+              "caption_exact_text_and_measured_word_timings",
+              "audio_clipping"
+            ],
+            "duration_seconds": 15.139,
+            "independent_asr_word_error_rate": 0.0,
+            "loudness_lufs": -16.15,
+            "presenter_peak_allocated_mib": null,
+            "presenter_seconds": null,
+            "qa_digest": "17c4e7dfa970cfd2fe84934cb1d37fa0334d0f12fe4082c62fb21713df50a019",
+            "qualifications_audible": true,
+            "render_seconds": 7.794950406998396,
+            "status": "PASS",
+            "text_bounds": [
+              109,
+              292,
+              870,
+              1457
+            ],
+            "true_peak_dbtp": -1.62,
+            "voice_peak_allocated_mib": 837.31787109375,
+            "voice_seconds": 0.396890597010497
+          },
+          "rights": "OWNED_NONQUOTED_PROSE_ONLY",
+          "runtime_digest": "05091617411c0c1946f2f1eb645a88600fee48fc6acd58b42de5ed5c60459446",
+          "source_fidelity": "FIXED_ESSAY_ILLUSTRATION"
+        },
+        "admitted_at": "2026-12-25T23:39:26.617990+00:00",
+        "admitted_by": "ABP-AUTO-OWNED-COMMENTARY-1",
+        "ai_generated": true,
+        "artifact_type": "abp_auto_manifest_v1",
+        "audience": {
+          "intended_viewer": "People looking for words in awkward conversations",
+          "position": "better_replies",
+          "promised_payoff": "In that meeting, where would you have jumped in? What would you have said?",
+          "specific_problem": "Before you say okay, ask for a replay."
+        },
+        "auto_signature": "Wl5PhuVsKmUHRScAv/Hcl8dZ84NCnLBf6kXAS0+fo73yI3uuhlv4pmctAlAdZ48wL0EKCsvBTbv1FPtuMXg7DQ==",
+        "caption": "In that meeting, where would you have jumped in? What would you have said?\n\nFollow @avoidboringpeople for more ways to answer awkward messages.\nCopy all six replies at leonlins.com/reply\n\nInspired by Leon Lin\u2019s essay at https://leonlins.com/writing/feedback\n\nAI-generated narration and script. Original motion graphics.",
+        "caption_strategy": "source_question",
+        "claim_id": "claim-dde2dc37973685c448c9fb08",
+        "concept_id": "abpa-07faef099377127a3b009f69",
+        "creative_format": "narrated_motion_graphics",
+        "creative_spec_hash": "cf99803fb65ba2e9b30be8696fb4848efd91e97895d03d1e6ebd95ec8251d4f4",
+        "creative_trial": {
+          "arm": "control",
+          "block": {
+            "source_article": "https://leonlins.com/writing/feedback",
+            "topic": "communication"
+          },
+          "control": {
+            "audience": "rehearsal",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "episode_id": "episode-b37f1805ce823f5b1b537d3f",
+          "factor": "visual_hook",
+          "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+          "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+          "max_posts_per_arm": 3,
+          "measurement_receipt_keys": [
+            "concept_id-24h",
+            "concept_id-48h",
+            "concept_id-7d"
+          ],
+          "owned_site_campaign": null,
+          "primary_outcomes": [
+            "account_net_followers",
+            "qualified_owned_site_outcomes"
+          ],
+          "primary_variable": "opening",
+          "protocol": "ABP-CREATIVE-002",
+          "specification": {
+            "audience": "rehearsal",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "stop_conditions": {
+            "days_after_first_publication": 14,
+            "max_distinct_claims_per_arm": 3,
+            "unsafe_or_saturated_supply": "defer; never relax QA"
+          },
+          "unit": "distinct_owned_claim_graphics_only"
+        },
+        "cta_type": "follow",
+        "duration_seconds": 15.139,
+        "experiment_bucket": "exploration",
+        "experiment_hypothesis": "episode-b37f1805ce823f5b1b537d3f / visual_hook / control",
+        "format": "REELS",
+        "graduation_strategy": null,
+        "hook_structure": "question",
+        "model_provenance": {
+          "alignment_model_revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+          "fictional_portrait_sha256": null,
+          "presenter_model_revision": null,
+          "rights": "Kokoro Apache2; Lato OFL1.1; original graphics; fictional portrait; FlashHead Pro DiT/WanVAE Apache2; no external clips/music",
+          "voice_engine": "kokoro==0.9.4",
+          "voice_model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+        },
+        "pair_id": "autopair-39db9bc4a5790a6089ed",
+        "pair_role": "graphics",
+        "presentation_signature": {
+          "audience": "rehearsal",
+          "layout": "exchange",
+          "structure": "question"
+        },
+        "release_after": "2026-12-25T23:39:26.617995+00:00",
+        "research_evidence_id": null,
+        "research_origin": "article_first_control",
+        "review_status": "AUTO_ADMITTED",
+        "script": {
+          "audience": {
+            "intended_viewer": "People looking for words in awkward conversations",
+            "position": "better_replies",
+            "promised_payoff": "In that meeting, where would you have jumped in? What would you have said?",
+            "specific_problem": "Before you say okay, ask for a replay."
+          },
+          "auto_policy": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "caption_strategy": "source_question",
+          "caption_words": 5,
+          "claim_id": "claim-dde2dc37973685c448c9fb08",
+          "concept_id": "abpa-07faef099377127a3b009f69",
+          "copyright_basis": "owned_nonquoted_commentary",
+          "creative_spec_hash": "cf99803fb65ba2e9b30be8696fb4848efd91e97895d03d1e6ebd95ec8251d4f4",
+          "creative_trial": {
+            "arm": "control",
+            "block": {
+              "source_article": "https://leonlins.com/writing/feedback",
+              "topic": "communication"
+            },
+            "control": {
+              "audience": "rehearsal",
+              "layout": "exchange",
+              "structure": "question"
+            },
+            "episode_id": "episode-b37f1805ce823f5b1b537d3f",
+            "factor": "visual_hook",
+            "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+            "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+            "max_posts_per_arm": 3,
+            "measurement_receipt_keys": [
+              "concept_id-24h",
+              "concept_id-48h",
+              "concept_id-7d"
+            ],
+            "owned_site_campaign": null,
+            "primary_outcomes": [
+              "account_net_followers",
+              "qualified_owned_site_outcomes"
+            ],
+            "primary_variable": "opening",
+            "protocol": "ABP-CREATIVE-002",
+            "specification": {
+              "audience": "rehearsal",
+              "layout": "exchange",
+              "structure": "question"
+            },
+            "stop_conditions": {
+              "days_after_first_publication": 14,
+              "max_distinct_claims_per_arm": 3,
+              "unsafe_or_saturated_supply": "defer; never relax QA"
+            },
+            "unit": "distinct_owned_claim_graphics_only"
+          },
+          "cta_type": "follow",
+          "experiment_bucket": "exploration",
+          "experiment_hypothesis": "episode-b37f1805ce823f5b1b537d3f / visual_hook / control",
+          "graphic_labels": [
+            "Be more confident.",
+            "Got it.",
+            "Try this"
+          ],
+          "hook_structure": "question",
+          "hook_type": "question",
+          "label": "Your boss wants more confidence?",
+          "pair_id": "autopair-39db9bc4a5790a6089ed",
+          "pair_role": "graphics",
+          "presentation_signature": {
+            "audience": "rehearsal",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "presenter": false,
+          "research_evidence_id": null,
+          "research_origin": "article_first_control",
+          "scenes": [
+            {
+              "detail": "communication",
+              "headline": "Your boss wants more confidence?",
+              "narration": "Your boss wants more confidence?"
+            },
+            {
+              "detail": "communication",
+              "headline": "Be more confident.",
+              "narration": "Before you say okay, ask for a replay."
+            },
+            {
+              "detail": "communication",
+              "headline": "Got it.",
+              "narration": "In that meeting, where would you have jumped in? What would you have said?"
+            },
+            {
+              "detail": "communication",
+              "headline": "Try this",
+              "narration": "Now you have a sentence to practice before the next meeting. Follow for more ways to answer awkward messages."
+            }
+          ],
+          "source_anchor": "_LL: I've always preferred asking for examples whenever feedback is given, and will now be double checking on the interpretation piece explicitly as well. Just like arranging an effective meeting, making sure that expectations are on the same page after the feedback convo is key._",
+          "source_claim_id": "claim-dde2dc37973685c448c9fb08",
+          "source_date": "2020-01-11",
+          "source_file": "src/content/blog/2020_01_11_feedback/index.md",
+          "source_sha256": "91a9d0e512c9f37a9acd1d22cda31f4585a8b9402f6c1ab8e2bc778a615941e2",
+          "source_url": "https://leonlins.com/writing/feedback",
+          "standalone_context": {
+            "payoff": "In that meeting, where would you have jumped in? What would you have said?",
+            "situation": "Before you say okay, ask for a replay.",
+            "subject": "boss"
+          },
+          "template_parameters": {
+            "creative": {
+              "arm": 0,
+              "control": {
+                "audience": "rehearsal",
+                "layout": "exchange",
+                "structure": "question"
+              },
+              "evidence": null,
+              "factor": "visual_hook",
+              "protocol": "ABP-CREATIVE-002"
+            },
+            "hook": 0,
+            "series": "reply-live-feedback"
+          },
+          "text": "Your boss wants more confidence? Before you say okay, ask for a replay. In that meeting, where would you have jumped in? What would you have said? Now you have a sentence to practice before the next meeting. Follow for more ways to answer awkward messages.",
+          "topic": "communication",
+          "treatment_id": "treatment-6491e770ad9d37f206665886",
+          "visual": "exchange",
+          "voice": "af_heart"
+        },
+        "source_anchor": "_LL: I've always preferred asking for examples whenever feedback is given, and will now be double checking on the interpretation piece explicitly as well. Just like arranging an effective meeting, making sure that expectations are on the same page after the feedback convo is key._",
+        "source_claim_id": "claim-dde2dc37973685c448c9fb08",
+        "source_file": "src/content/blog/2020_01_11_feedback/index.md",
+        "source_sha256": "91a9d0e512c9f37a9acd1d22cda31f4585a8b9402f6c1ab8e2bc778a615941e2",
+        "source_url": "https://leonlins.com/writing/feedback",
+        "treatment_id": "treatment-6491e770ad9d37f206665886",
+        "trial": false,
+        "video_path": "downloads/acdf624c58f8aca4d04d8f4e7952a67d9fdbc4d13baf2206ae7746f553aaff46.mp4",
+        "video_sha256": "acdf624c58f8aca4d04d8f4e7952a67d9fdbc4d13baf2206ae7746f553aaff46",
+        "video_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/abpa-07faef099377127a3b009f69/acdf624c58f8aca4d04d8f4e7952a67d9fdbc4d13baf2206ae7746f553aaff46.mp4",
+        "visual_style": "exchange",
+        "voice": "af_heart"
+      },
+      "promoted_at": "2026-12-26T00:21:53.094732+00:00"
+    },
     "abpa-099324d87b450db2fa540020": {
       "envelope_sha256": "07813850fcd89fccf30ff9043279956f1baec7dc4a298525e47f690efdde27fe",
       "envelope_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/manifests/07813850fcd89fccf30ff9043279956f1baec7dc4a298525e47f690efdde27fe.json",
