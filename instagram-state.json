@@ -370,18 +370,18 @@
         "editorial": {
           "ordered_candidates": [
             {
-              "claim_id": "claim-dde2dc37973685c448c9fb08",
+              "claim_id": "claim-55038eed9cd3f041be42b29b",
               "dimensions": {
-                "audience_relevance": 0,
-                "counterintuitiveness": 0,
-                "curiosity": 0,
+                "audience_relevance": 1,
+                "counterintuitiveness": 1,
+                "curiosity": 1,
                 "narrative_payoff": 0,
                 "practical_relevance": 0,
-                "specificity": 0
+                "specificity": 1
               },
               "interpretation": "Editorial ordering only; not factual admission or predicted audience response.",
-              "score": 0,
-              "unresolved_context_penalty": 0,
+              "score": 1,
+              "unresolved_context_penalty": 3,
               "version": "ABP-PASSAGE-RANK-1"
             }
           ],
@@ -403,7 +403,7 @@
         },
         "reused_claims": 0
       },
-      "elapsed_seconds": 14.81,
+      "elapsed_seconds": 14.29,
       "electricity_cost": "Not metered; unavailable",
       "eligible_source_units": 1,
       "exploitation": "Only fresh reproducible multi-article patterns with positive account follower context earn bounded replication; otherwise exploration.",
@@ -423,7 +423,7 @@
         "measured": 0,
         "median_reach": null,
         "median_skip": null,
-        "published": 0,
+        "published": 1,
         "site": "unknown",
         "winner": null
       },
@@ -442,29 +442,29 @@
       },
       "software_spend_usd": 0,
       "source_quarantined": 3025,
-      "started_at": "2026-12-25T23:39:11.811367+00:00"
+      "started_at": "2026-12-26T05:30:45.575982+00:00"
     },
-    "feed_generated_at": "2026-12-25T23:39:29.044Z",
-    "newly_promoted": 0,
-    "promoted_at": "2026-12-26T02:57:40.869865+00:00",
+    "feed_generated_at": "2026-12-26T05:31:02.454Z",
+    "newly_promoted": 1,
+    "promoted_at": "2026-12-26T09:50:45.282961+00:00",
     "quarantined": [],
     "retention": {
-      "active_envelopes": 18,
+      "active_envelopes": 19,
       "archive_head": {
         "path": "instagram-archives/7ef626a1e7cbd9812158ad3ff73ed2d4c71f91bc1466d0b15996a4d1cd53cb09.json",
         "sha256": "7ef626a1e7cbd9812158ad3ff73ed2d4c71f91bc1466d0b15996a4d1cd53cb09"
       },
       "format": "abp_active_feed_v1",
-      "headroom": 46,
+      "headroom": 45,
       "media_retirement": "DISABLED",
       "retired_envelopes": 16
     },
     "storage": {
-      "checked_at": "2026-12-25T23:39:27.500Z",
+      "checked_at": "2026-12-26T05:31:01.073Z",
       "cost_bound": "Hobby has no paid overage; never upgrade automatically.",
-      "objects": 307,
+      "objects": 310,
       "plan": "hobby",
-      "size_bytes": 92660807,
+      "size_bytes": 93327511,
       "status": "active",
       "store": "store_kvEENsOeMZ2J3t8D",
       "team": "team_cilwkczruho74HBIaE1IlQIt",
@@ -472,8 +472,8 @@
       "usage_quota_exceeded": false
     },
     "usage": {
-      "bytes_reserved": 9062247,
-      "operations_reserved": 916
+      "bytes_reserved": 9756849,
+      "operations_reserved": 932
     }
   },
   "auto_inventory": {
@@ -1720,6 +1720,278 @@
         "voice": "af_heart"
       },
       "promoted_at": "2026-12-13T00:02:43.311366+00:00"
+    },
+    "abpa-4187dcb07b6f0bebc0337773": {
+      "envelope_sha256": "8f4b1b2109ab8ba2d68fe9a47b5f83e83ab877c51ae567d8295fd0434ac1a365",
+      "envelope_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/manifests/8f4b1b2109ab8ba2d68fe9a47b5f83e83ab877c51ae567d8295fd0434ac1a365.json",
+      "manifest": {
+        "account": "avoidboringpeople",
+        "admission": {
+          "arithmetic": "NOT_APPLICABLE_NUMERIC_CLAIMS_EXCLUDED",
+          "claim_id": "claim-55038eed9cd3f041be42b29b",
+          "context": "HYPOTHETICAL_EXERCISE_WITH_CAPTION_CREDIT",
+          "factual_text_sha256": "225ec6a4472c7b5c044b214b06e5168d2ae36efbf1c32e6cbcd3132af2307912",
+          "human_approval_required": false,
+          "policy_digest": "1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb",
+          "policy_version": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "quality": {
+            "checks": [
+              "decode",
+              "ffprobe",
+              "faststart",
+              "source_anchor_and_hash",
+              "caption_exact_text_and_measured_word_timings",
+              "audio_clipping"
+            ],
+            "duration_seconds": 16.142,
+            "independent_asr_word_error_rate": 0.0,
+            "loudness_lufs": -16.2,
+            "presenter_peak_allocated_mib": null,
+            "presenter_seconds": null,
+            "qa_digest": "9fa2a5077727933c328bf971f71ac45044216b729c8ad1333fccf4b909c118cf",
+            "qualifications_audible": true,
+            "render_seconds": 7.2334740700316615,
+            "status": "PASS",
+            "text_bounds": [
+              109,
+              292,
+              870,
+              1457
+            ],
+            "true_peak_dbtp": -1.96,
+            "voice_peak_allocated_mib": 851.9306640625,
+            "voice_seconds": 0.398435206967406
+          },
+          "rights": "OWNED_NONQUOTED_PROSE_ONLY",
+          "runtime_digest": "05091617411c0c1946f2f1eb645a88600fee48fc6acd58b42de5ed5c60459446",
+          "source_fidelity": "FIXED_ESSAY_ILLUSTRATION"
+        },
+        "admitted_at": "2026-12-26T05:30:59.857079+00:00",
+        "admitted_by": "ABP-AUTO-OWNED-COMMENTARY-1",
+        "ai_generated": true,
+        "artifact_type": "abp_auto_manifest_v1",
+        "audience": {
+          "intended_viewer": "People looking for words in awkward conversations",
+          "position": "better_replies",
+          "promised_payoff": "What have you been looking forward to that we never talk about?",
+          "specific_problem": "You can feel the conversation ending. Try this instead."
+        },
+        "auto_signature": "nx5B/XhW+7b5EbC4LSH6RoAuc6RgEZkS2H9/Cs96oaga3rnWEnorQjCX/oBkNk2XSuJFbBdfveLiAatlhIdDDA==",
+        "caption": "What have you been looking forward to that we never talk about?\n\nFollow @avoidboringpeople for more ways to answer awkward messages.\nCopy all six replies at leonlins.com/reply\n\nInspired by Leon Lin\u2019s essay at https://leonlins.com/writing/friends\n\nAI-generated narration and script. Original motion graphics.",
+        "caption_strategy": "source_question",
+        "claim_id": "claim-55038eed9cd3f041be42b29b",
+        "concept_id": "abpa-4187dcb07b6f0bebc0337773",
+        "creative_format": "narrated_motion_graphics",
+        "creative_spec_hash": "2fd8f7a8a6a8bd8a003587c54fb1f5e1c940c7497e75c0378ba0c47b1fef25eb",
+        "creative_trial": {
+          "arm": "treatment",
+          "block": {
+            "source_article": "https://leonlins.com/writing/friends",
+            "topic": "communication"
+          },
+          "control": {
+            "audience": "rehearsal",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "episode_id": "episode-b37f1805ce823f5b1b537d3f",
+          "factor": "visual_hook",
+          "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+          "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+          "max_posts_per_arm": 3,
+          "measurement_receipt_keys": [
+            "concept_id-24h",
+            "concept_id-48h",
+            "concept_id-7d"
+          ],
+          "owned_site_campaign": null,
+          "primary_outcomes": [
+            "account_net_followers",
+            "qualified_owned_site_outcomes"
+          ],
+          "primary_variable": "opening",
+          "protocol": "ABP-CREATIVE-002",
+          "specification": {
+            "audience": "rehearsal",
+            "layout": "exchange",
+            "structure": "claim"
+          },
+          "stop_conditions": {
+            "days_after_first_publication": 14,
+            "max_distinct_claims_per_arm": 3,
+            "unsafe_or_saturated_supply": "defer; never relax QA"
+          },
+          "unit": "distinct_owned_claim_graphics_only"
+        },
+        "cta_type": "follow",
+        "duration_seconds": 16.142,
+        "experiment_bucket": "exploration",
+        "experiment_hypothesis": "episode-b37f1805ce823f5b1b537d3f / visual_hook / treatment",
+        "format": "REELS",
+        "graduation_strategy": null,
+        "hook_structure": "claim",
+        "model_provenance": {
+          "alignment_model_revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+          "fictional_portrait_sha256": null,
+          "presenter_model_revision": null,
+          "rights": "Kokoro Apache2; Lato OFL1.1; original graphics; fictional portrait; FlashHead Pro DiT/WanVAE Apache2; no external clips/music",
+          "voice_engine": "kokoro==0.9.4",
+          "voice_model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+        },
+        "pair_id": "autopair-e35997d9da4b56487bf2",
+        "pair_role": "graphics",
+        "presentation_signature": {
+          "audience": "rehearsal",
+          "layout": "exchange",
+          "structure": "claim"
+        },
+        "release_after": "2026-12-26T05:30:59.857084+00:00",
+        "research_evidence_id": null,
+        "research_origin": "article_first_control",
+        "review_status": "AUTO_ADMITTED",
+        "script": {
+          "audience": {
+            "intended_viewer": "People looking for words in awkward conversations",
+            "position": "better_replies",
+            "promised_payoff": "What have you been looking forward to that we never talk about?",
+            "specific_problem": "You can feel the conversation ending. Try this instead."
+          },
+          "auto_policy": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "caption_strategy": "source_question",
+          "caption_words": 5,
+          "claim_id": "claim-55038eed9cd3f041be42b29b",
+          "concept_id": "abpa-4187dcb07b6f0bebc0337773",
+          "copyright_basis": "owned_nonquoted_commentary",
+          "creative_spec_hash": "2fd8f7a8a6a8bd8a003587c54fb1f5e1c940c7497e75c0378ba0c47b1fef25eb",
+          "creative_trial": {
+            "arm": "treatment",
+            "block": {
+              "source_article": "https://leonlins.com/writing/friends",
+              "topic": "communication"
+            },
+            "control": {
+              "audience": "rehearsal",
+              "layout": "exchange",
+              "structure": "question"
+            },
+            "episode_id": "episode-b37f1805ce823f5b1b537d3f",
+            "factor": "visual_hook",
+            "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+            "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+            "max_posts_per_arm": 3,
+            "measurement_receipt_keys": [
+              "concept_id-24h",
+              "concept_id-48h",
+              "concept_id-7d"
+            ],
+            "owned_site_campaign": null,
+            "primary_outcomes": [
+              "account_net_followers",
+              "qualified_owned_site_outcomes"
+            ],
+            "primary_variable": "opening",
+            "protocol": "ABP-CREATIVE-002",
+            "specification": {
+              "audience": "rehearsal",
+              "layout": "exchange",
+              "structure": "claim"
+            },
+            "stop_conditions": {
+              "days_after_first_publication": 14,
+              "max_distinct_claims_per_arm": 3,
+              "unsafe_or_saturated_supply": "defer; never relax QA"
+            },
+            "unit": "distinct_owned_claim_graphics_only"
+          },
+          "cta_type": "follow",
+          "experiment_bucket": "exploration",
+          "experiment_hypothesis": "episode-b37f1805ce823f5b1b537d3f / visual_hook / treatment",
+          "graphic_labels": [
+            "Work\u2019s fine.",
+            "Cool.",
+            "Try this"
+          ],
+          "hook_structure": "claim",
+          "hook_type": "claim",
+          "label": "Your friend says work is fine.",
+          "pair_id": "autopair-e35997d9da4b56487bf2",
+          "pair_role": "graphics",
+          "presentation_signature": {
+            "audience": "rehearsal",
+            "layout": "exchange",
+            "structure": "claim"
+          },
+          "presenter": false,
+          "research_evidence_id": null,
+          "research_origin": "article_first_control",
+          "scenes": [
+            {
+              "detail": "communication",
+              "headline": "Your friend says work is fine.",
+              "narration": "Your friend says work is fine."
+            },
+            {
+              "detail": "communication",
+              "headline": "Work\u2019s fine.",
+              "narration": "You can feel the conversation ending. Try this instead."
+            },
+            {
+              "detail": "communication",
+              "headline": "Cool.",
+              "narration": "What have you been looking forward to that we never talk about?"
+            },
+            {
+              "detail": "communication",
+              "headline": "Try this",
+              "narration": "You just gave them permission to talk about something outside their job. Follow for more ways to answer awkward messages."
+            }
+          ],
+          "source_anchor": "Recognising this issue, one thing I like to ask people I'm getting to know is \"what do you wish more people knew about you, or asked you about?\" It's a slight breach of comfort, but gives people the opportunity to talk about something they are proud of but worry might be a slight overshare at whatever stage our relationship currently is. It's a free pass to chat about something they like without seeming conceited. [And everyone likes to talk about themselves.](https://en.wikipedia.org/wiki/How_to_Win_Friends_and_Influence_People 'wiki friends')",
+          "source_claim_id": "claim-55038eed9cd3f041be42b29b",
+          "source_date": "2019-08-18",
+          "source_file": "src/content/blog/2019_08_18_friends/index.md",
+          "source_sha256": "927a41d27f036c8bdb9243f1c9cfacc1a96ee050e3ba65e65b8ed9c3c664a562",
+          "source_url": "https://leonlins.com/writing/friends",
+          "standalone_context": {
+            "payoff": "What have you been looking forward to that we never talk about?",
+            "situation": "You can feel the conversation ending. Try this instead.",
+            "subject": "work"
+          },
+          "template_parameters": {
+            "creative": {
+              "arm": 1,
+              "control": {
+                "audience": "rehearsal",
+                "layout": "exchange",
+                "structure": "question"
+              },
+              "evidence": null,
+              "factor": "visual_hook",
+              "protocol": "ABP-CREATIVE-002"
+            },
+            "hook": 0,
+            "series": "reply-live-friends"
+          },
+          "text": "Your friend says work is fine. You can feel the conversation ending. Try this instead. What have you been looking forward to that we never talk about? You just gave them permission to talk about something outside their job. Follow for more ways to answer awkward messages.",
+          "topic": "communication",
+          "treatment_id": "treatment-b129d9a09a3e69f59a963c9b",
+          "visual": "exchange",
+          "voice": "af_heart"
+        },
+        "source_anchor": "Recognising this issue, one thing I like to ask people I'm getting to know is \"what do you wish more people knew about you, or asked you about?\" It's a slight breach of comfort, but gives people the opportunity to talk about something they are proud of but worry might be a slight overshare at whatever stage our relationship currently is. It's a free pass to chat about something they like without seeming conceited. [And everyone likes to talk about themselves.](https://en.wikipedia.org/wiki/How_to_Win_Friends_and_Influence_People 'wiki friends')",
+        "source_claim_id": "claim-55038eed9cd3f041be42b29b",
+        "source_file": "src/content/blog/2019_08_18_friends/index.md",
+        "source_sha256": "927a41d27f036c8bdb9243f1c9cfacc1a96ee050e3ba65e65b8ed9c3c664a562",
+        "source_url": "https://leonlins.com/writing/friends",
+        "treatment_id": "treatment-b129d9a09a3e69f59a963c9b",
+        "trial": false,
+        "video_path": "downloads/9e149533fb13c1b9df74d8fa8739e33f2605cc0f2e954a179c085f36220f9e89.mp4",
+        "video_sha256": "9e149533fb13c1b9df74d8fa8739e33f2605cc0f2e954a179c085f36220f9e89",
+        "video_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/abpa-4187dcb07b6f0bebc0337773/9e149533fb13c1b9df74d8fa8739e33f2605cc0f2e954a179c085f36220f9e89.mp4",
+        "visual_style": "exchange",
+        "voice": "af_heart"
+      },
+      "promoted_at": "2026-12-26T09:50:45.282961+00:00"
     },
     "abpa-540dfe92c958813ed07c3054": {
       "envelope_sha256": "1376536fcd4921cf1a1f1c08003d390ff07cf0f77736be341c7f40cb9aa03e6e",
