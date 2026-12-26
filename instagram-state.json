@@ -5789,10 +5789,11 @@
     "abpa-07faef099377127a3b009f69": {
       "ai_generated": true,
       "concept_id": "abpa-07faef099377127a3b009f69",
+      "container_id": "18143000839753300",
       "created_at": "2026-12-26T00:22:01.050890+00:00",
       "sha256": "acdf624c58f8aca4d04d8f4e7952a67d9fdbc4d13baf2206ae7746f553aaff46",
       "source_url": "https://leonlins.com/writing/feedback",
-      "status": "reserved",
+      "status": "container_created",
       "trial": false
     },
     "abpa-099324d87b450db2fa540020": {
