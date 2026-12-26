@@ -6289,7 +6289,7 @@
       "created_at": "2026-12-26T09:50:53.033945+00:00",
       "sha256": "9e149533fb13c1b9df74d8fa8739e33f2605cc0f2e954a179c085f36220f9e89",
       "source_url": "https://leonlins.com/writing/friends",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-540dfe92c958813ed07c3054": {
