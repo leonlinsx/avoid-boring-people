@@ -5421,7 +5421,7 @@
     "media_count": 84
   },
   "last_measurement_at": "2026-12-27T06:34:31.850509+00:00",
-  "last_published_at": "2026-12-26T09:53:08.942458+00:00",
+  "last_published_at": "2026-12-27T07:09:47.855420+00:00",
   "last_quota": {
     "limit": 50,
     "usage": 1
@@ -6936,16 +6936,56 @@
     },
     "abpa-c480d632753b20290f147e32": {
       "ai_generated": true,
+      "auto_admission": {
+        "envelope_sha256": "d32955a0cec4ea86968b3442d2f6e478f992aa593742f3b58243becd51a7777d",
+        "policy": "ABP-AUTO-OWNED-COMMENTARY-1"
+      },
       "concept_id": "abpa-c480d632753b20290f147e32",
       "container_id": "18143246632753300",
       "created_at": "2026-12-27T07:08:34.781592+00:00",
+      "initial_insights": {
+        "availability": {
+          "comments": "available",
+          "ig_reels_avg_watch_time": "available",
+          "likes": "available",
+          "reach": "available",
+          "reels_skip_rate": "available",
+          "saved": "available",
+          "shares": "available",
+          "views": "available"
+        },
+        "captured_at": "2026-12-27T07:09:50.236746+00:00",
+        "media_id": "18029346686933921",
+        "metrics": {
+          "comments": 0,
+          "follows": null,
+          "ig_reels_avg_watch_time": 0,
+          "likes": 0,
+          "reach": 0,
+          "reels_skip_rate": 0,
+          "saved": 0,
+          "shares": 0,
+          "views": 0
+        }
+      },
       "media_id": "18029346686933921",
       "permalink": "https://www.instagram.com/reel/DhcWy_aJnQQ/",
       "published_at": "2026-12-27T07:09:47.855420+00:00",
       "sha256": "aa72c87f56f9db72379fb9b23f8bdacfd9c9bc554a5ba55126fa4c4d3b72ec58",
       "source_url": "https://leonlins.com/writing/nonviolent",
       "status": "published",
-      "trial": false
+      "trial": false,
+      "verified_media": {
+        "id": "18029346686933921",
+        "is_ai_generated": true,
+        "is_shared_to_feed": true,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DhcWy_aJnQQ/",
+        "timestamp": "2026-12-27T07:09:40+0000",
+        "username": "avoidboringpeople",
+        "visibility_caveat": "API media existence/ownership verified; algorithmic distribution and native Trial visibility require their own evidence"
+      }
     },
     "abpa-d67cbfd2a8892aea3a728638": {
       "ai_generated": true,
