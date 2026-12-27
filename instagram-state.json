@@ -6934,6 +6934,15 @@
         "visibility_caveat": "API media existence/ownership verified; algorithmic distribution and native Trial visibility require their own evidence"
       }
     },
+    "abpa-c480d632753b20290f147e32": {
+      "ai_generated": true,
+      "concept_id": "abpa-c480d632753b20290f147e32",
+      "created_at": "2026-12-27T07:08:34.781592+00:00",
+      "sha256": "aa72c87f56f9db72379fb9b23f8bdacfd9c9bc554a5ba55126fa4c4d3b72ec58",
+      "source_url": "https://leonlins.com/writing/nonviolent",
+      "status": "reserved",
+      "trial": false
+    },
     "abpa-d67cbfd2a8892aea3a728638": {
       "ai_generated": true,
       "auto_admission": {
