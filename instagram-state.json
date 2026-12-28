@@ -5712,15 +5712,15 @@
   },
   "last_account": {
     "account": "avoidboringpeople",
-    "captured_at": "2026-12-27T07:08:32.907663+00:00",
+    "captured_at": "2026-12-28T06:17:02.329346+00:00",
     "followers_count": 0,
-    "media_count": 84
+    "media_count": 86
   },
   "last_measurement_at": "2026-12-28T03:18:34.351207+00:00",
   "last_published_at": "2026-12-27T07:09:47.855420+00:00",
   "last_quota": {
     "limit": 50,
-    "usage": 1
+    "usage": 2
   },
   "legacy_manifests": {},
   "measurement_gaps": {
