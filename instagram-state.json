@@ -424,17 +424,17 @@
         "editorial": {
           "ordered_candidates": [
             {
-              "claim_id": "claim-188747b36b65347c45f35f00",
+              "claim_id": "claim-2c089a06ac3403fabcc939ae",
               "dimensions": {
-                "audience_relevance": 1,
-                "counterintuitiveness": 0,
+                "audience_relevance": 0,
+                "counterintuitiveness": 1,
                 "curiosity": 1,
-                "narrative_payoff": 2,
+                "narrative_payoff": 0,
                 "practical_relevance": 0,
                 "specificity": 0
               },
               "interpretation": "Editorial ordering only; not factual admission or predicted audience response.",
-              "score": 4,
+              "score": 2,
               "unresolved_context_penalty": 0,
               "version": "ABP-PASSAGE-RANK-1"
             }
@@ -459,7 +459,7 @@
         },
         "reused_claims": 0
       },
-      "elapsed_seconds": 14.33,
+      "elapsed_seconds": 15.59,
       "electricity_cost": "Not metered; unavailable",
       "eligible_source_units": 1,
       "exploitation": "Only fresh reproducible multi-article patterns with positive account follower context earn bounded replication; otherwise exploration.",
@@ -467,7 +467,7 @@
       "gpu_busy_policy": "Never terminate unrelated processes",
       "gpu_fault_latched": true,
       "growth_context_available": false,
-      "head": "f997a5ffc782d8c8d4be8d430b5862f0ea9c5efd",
+      "head": "38a802ade0580636183bead50f66bb4721bedff7",
       "learning": {
         "action": "pilot",
         "exploratory_hook": null,
@@ -479,7 +479,7 @@
         "measured": 0,
         "median_reach": null,
         "median_skip": null,
-        "published": 2,
+        "published": 3,
         "site": "unknown",
         "winner": null
       },
@@ -498,29 +498,29 @@
       },
       "software_spend_usd": 0,
       "source_quarantined": 3026,
-      "started_at": "2026-12-27T05:30:45.837911+00:00"
+      "started_at": "2026-12-28T05:30:46.158041+00:00"
     },
-    "feed_generated_at": "2026-12-27T05:31:02.584Z",
-    "newly_promoted": 0,
-    "promoted_at": "2026-12-27T23:48:34.465635+00:00",
+    "feed_generated_at": "2026-12-28T05:31:04.244Z",
+    "newly_promoted": 1,
+    "promoted_at": "2026-12-28T06:16:57.911152+00:00",
     "quarantined": [],
     "retention": {
-      "active_envelopes": 20,
+      "active_envelopes": 21,
       "archive_head": {
         "path": "instagram-archives/7ef626a1e7cbd9812158ad3ff73ed2d4c71f91bc1466d0b15996a4d1cd53cb09.json",
         "sha256": "7ef626a1e7cbd9812158ad3ff73ed2d4c71f91bc1466d0b15996a4d1cd53cb09"
       },
       "format": "abp_active_feed_v1",
-      "headroom": 44,
+      "headroom": 43,
       "media_retirement": "DISABLED",
       "retired_envelopes": 16
     },
     "storage": {
-      "checked_at": "2026-12-27T05:31:01.361Z",
+      "checked_at": "2026-12-28T05:31:02.904Z",
       "cost_bound": "Hobby has no paid overage; never upgrade automatically.",
-      "objects": 313,
+      "objects": 322,
       "plan": "hobby",
-      "size_bytes": 94022401,
+      "size_bytes": 95125957,
       "status": "active",
       "store": "store_kvEENsOeMZ2J3t8D",
       "team": "team_cilwkczruho74HBIaE1IlQIt",
@@ -528,8 +528,8 @@
       "usage_quota_exceeded": false
     },
     "usage": {
-      "bytes_reserved": 10442577,
-      "operations_reserved": 948
+      "bytes_reserved": 11250813,
+      "operations_reserved": 964
     }
   },
   "auto_inventory": {
@@ -3743,6 +3743,278 @@
         "voice": "af_heart"
       },
       "promoted_at": "2026-11-27T03:56:56.398508+00:00"
+    },
+    "abpa-9b0aa83eddd350b1b3a4eb9a": {
+      "envelope_sha256": "de195d6226ab3fd730c9e4fe4cdfc58c73e5fc761c140d68f2271ba84c1f282e",
+      "envelope_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/manifests/de195d6226ab3fd730c9e4fe4cdfc58c73e5fc761c140d68f2271ba84c1f282e.json",
+      "manifest": {
+        "account": "avoidboringpeople",
+        "admission": {
+          "arithmetic": "NOT_APPLICABLE_NUMERIC_CLAIMS_EXCLUDED",
+          "claim_id": "claim-2c089a06ac3403fabcc939ae",
+          "context": "HYPOTHETICAL_EXERCISE_WITH_CAPTION_CREDIT",
+          "factual_text_sha256": "cae06831e1f26ac58d409af40fe9be92d40aa9d290f6cf16aa4eac61859ab109",
+          "human_approval_required": false,
+          "policy_digest": "1a9263e4b3066de9e13667206cbd9a43065d38108439177adbbf4a53491fb6eb",
+          "policy_version": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "quality": {
+            "checks": [
+              "decode",
+              "ffprobe",
+              "faststart",
+              "source_anchor_and_hash",
+              "caption_exact_text_and_measured_word_timings",
+              "audio_clipping"
+            ],
+            "duration_seconds": 17.975,
+            "independent_asr_word_error_rate": 0.0,
+            "loudness_lufs": -16.17,
+            "presenter_peak_allocated_mib": null,
+            "presenter_seconds": null,
+            "qa_digest": "f34cd72c37d0fba3ba27a7d8d403fb3ad41dbf1496a654d3c23a348907a42184",
+            "qualifications_audible": true,
+            "render_seconds": 8.525352735014167,
+            "status": "PASS",
+            "text_bounds": [
+              110,
+              292,
+              870,
+              1457
+            ],
+            "true_peak_dbtp": -1.98,
+            "voice_peak_allocated_mib": 887.1962890625,
+            "voice_seconds": 0.41996783000649884
+          },
+          "rights": "OWNED_NONQUOTED_PROSE_ONLY",
+          "runtime_digest": "05091617411c0c1946f2f1eb645a88600fee48fc6acd58b42de5ed5c60459446",
+          "source_fidelity": "FIXED_ESSAY_ILLUSTRATION"
+        },
+        "admitted_at": "2026-12-28T05:31:01.741755+00:00",
+        "admitted_by": "ABP-AUTO-OWNED-COMMENTARY-1",
+        "ai_generated": true,
+        "artifact_type": "abp_auto_manifest_v1",
+        "audience": {
+          "intended_viewer": "People looking for words in awkward conversations",
+          "position": "better_replies",
+          "promised_payoff": "It\u2019s Friday. We just cancelled the launch. What did we miss on Monday?",
+          "specific_problem": "The launch meeting goes quiet. Give the team a different question."
+        },
+        "auto_signature": "0Q4YPQ0n51vHR0HSclYYt8xWYMrRSB+GoK/UXYTaOXouInMBxfYyr7pxnK4bpgUCOQ6AKtVvY+ARDsexHSVrAQ==",
+        "caption": "It\u2019s Friday. We just cancelled the launch. What did we miss on Monday?\n\nFollow @avoidboringpeople for more ways to answer awkward messages.\nCopy all six replies at leonlins.com/reply\n\nInspired by Leon Lin\u2019s essay at https://leonlins.com/writing/premortem\n\nAI-generated narration and script. Original motion graphics.",
+        "caption_strategy": "source_question",
+        "claim_id": "claim-2c089a06ac3403fabcc939ae",
+        "concept_id": "abpa-9b0aa83eddd350b1b3a4eb9a",
+        "creative_format": "narrated_motion_graphics",
+        "creative_spec_hash": "cf99803fb65ba2e9b30be8696fb4848efd91e97895d03d1e6ebd95ec8251d4f4",
+        "creative_trial": {
+          "arm": "control",
+          "block": {
+            "source_article": "https://leonlins.com/writing/premortem",
+            "topic": "communication"
+          },
+          "control": {
+            "audience": "rehearsal",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "episode_id": "episode-b37f1805ce823f5b1b537d3f",
+          "factor": "visual_hook",
+          "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+          "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+          "max_posts_per_arm": 3,
+          "measurement_receipt_keys": [
+            "concept_id-24h",
+            "concept_id-48h",
+            "concept_id-7d"
+          ],
+          "owned_site_campaign": null,
+          "primary_outcomes": [
+            "account_net_followers",
+            "qualified_owned_site_outcomes"
+          ],
+          "primary_variable": "opening",
+          "protocol": "ABP-CREATIVE-002",
+          "specification": {
+            "audience": "rehearsal",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "stop_conditions": {
+            "days_after_first_publication": 14,
+            "max_distinct_claims_per_arm": 3,
+            "unsafe_or_saturated_supply": "defer; never relax QA"
+          },
+          "unit": "distinct_owned_claim_graphics_only"
+        },
+        "cta_type": "follow",
+        "duration_seconds": 17.975,
+        "experiment_bucket": "exploration",
+        "experiment_hypothesis": "episode-b37f1805ce823f5b1b537d3f / visual_hook / control",
+        "format": "REELS",
+        "graduation_strategy": null,
+        "hook_structure": "question",
+        "model_provenance": {
+          "alignment_model_revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+          "fictional_portrait_sha256": null,
+          "presenter_model_revision": null,
+          "rights": "Kokoro Apache2; Lato OFL1.1; original graphics; fictional portrait; FlashHead Pro DiT/WanVAE Apache2; no external clips/music",
+          "voice_engine": "kokoro==0.9.4",
+          "voice_model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987"
+        },
+        "pair_id": "autopair-b54645793f83e391fc10",
+        "pair_role": "graphics",
+        "presentation_signature": {
+          "audience": "rehearsal",
+          "layout": "exchange",
+          "structure": "question"
+        },
+        "release_after": "2026-12-28T05:31:01.741760+00:00",
+        "research_evidence_id": null,
+        "research_origin": "article_first_control",
+        "review_status": "AUTO_ADMITTED",
+        "script": {
+          "audience": {
+            "intended_viewer": "People looking for words in awkward conversations",
+            "position": "better_replies",
+            "promised_payoff": "It\u2019s Friday. We just cancelled the launch. What did we miss on Monday?",
+            "specific_problem": "The launch meeting goes quiet. Give the team a different question."
+          },
+          "auto_policy": "ABP-AUTO-OWNED-COMMENTARY-1",
+          "caption_strategy": "source_question",
+          "caption_words": 5,
+          "claim_id": "claim-2c089a06ac3403fabcc939ae",
+          "concept_id": "abpa-9b0aa83eddd350b1b3a4eb9a",
+          "copyright_basis": "owned_nonquoted_commentary",
+          "creative_spec_hash": "cf99803fb65ba2e9b30be8696fb4848efd91e97895d03d1e6ebd95ec8251d4f4",
+          "creative_trial": {
+            "arm": "control",
+            "block": {
+              "source_article": "https://leonlins.com/writing/premortem",
+              "topic": "communication"
+            },
+            "control": {
+              "audience": "rehearsal",
+              "layout": "exchange",
+              "structure": "question"
+            },
+            "episode_id": "episode-b37f1805ce823f5b1b537d3f",
+            "factor": "visual_hook",
+            "hypothesis": "Within this layout, a direct opening reduces skips compared with a question.",
+            "limitations": "Existing control observations may be reused, never regenerated. Incomplete evidence ends an episode without a growth winner.",
+            "max_posts_per_arm": 3,
+            "measurement_receipt_keys": [
+              "concept_id-24h",
+              "concept_id-48h",
+              "concept_id-7d"
+            ],
+            "owned_site_campaign": null,
+            "primary_outcomes": [
+              "account_net_followers",
+              "qualified_owned_site_outcomes"
+            ],
+            "primary_variable": "opening",
+            "protocol": "ABP-CREATIVE-002",
+            "specification": {
+              "audience": "rehearsal",
+              "layout": "exchange",
+              "structure": "question"
+            },
+            "stop_conditions": {
+              "days_after_first_publication": 14,
+              "max_distinct_claims_per_arm": 3,
+              "unsafe_or_saturated_supply": "defer; never relax QA"
+            },
+            "unit": "distinct_owned_claim_graphics_only"
+          },
+          "cta_type": "follow",
+          "experiment_bucket": "exploration",
+          "experiment_hypothesis": "episode-b37f1805ce823f5b1b537d3f / visual_hook / control",
+          "graphic_labels": [
+            "Ready to launch?",
+            "Looks good.",
+            "Try this"
+          ],
+          "hook_structure": "question",
+          "hook_type": "question",
+          "label": "Everyone ready to launch?",
+          "pair_id": "autopair-b54645793f83e391fc10",
+          "pair_role": "graphics",
+          "presentation_signature": {
+            "audience": "rehearsal",
+            "layout": "exchange",
+            "structure": "question"
+          },
+          "presenter": false,
+          "research_evidence_id": null,
+          "research_origin": "article_first_control",
+          "scenes": [
+            {
+              "detail": "communication",
+              "headline": "Everyone ready to launch?",
+              "narration": "Everyone ready to launch?"
+            },
+            {
+              "detail": "communication",
+              "headline": "Ready to launch?",
+              "narration": "The launch meeting goes quiet. Give the team a different question."
+            },
+            {
+              "detail": "communication",
+              "headline": "Looks good.",
+              "narration": "It\u2019s Friday. We just cancelled the launch. What did we miss on Monday?"
+            },
+            {
+              "detail": "communication",
+              "headline": "Try this",
+              "narration": "Now someone can name a risk without being the first person to vote against the plan. Follow for more ways to answer awkward messages."
+            }
+          ],
+          "source_anchor": "Everyone likes to assume that things will go exactly as planned despite noone actually believing they will. Premortems are a fantastic way to discover previously unanticipated problems, particularly issues that a \"lower ranking\" team member might be hesitant to raise. By reducing the barrier to contributing, team members feel that their opinions will be listened to and not brushed off.",
+          "source_claim_id": "claim-2c089a06ac3403fabcc939ae",
+          "source_date": "2019-11-23",
+          "source_file": "src/content/blog/2019_11_23_premortem/index.md",
+          "source_sha256": "7bc7593741c98b86ef78ac07b7086bf773091fef32f653890ee0c81252a43255",
+          "source_url": "https://leonlins.com/writing/premortem",
+          "standalone_context": {
+            "payoff": "It\u2019s Friday. We just cancelled the launch. What did we miss on Monday?",
+            "situation": "The launch meeting goes quiet. Give the team a different question.",
+            "subject": "launch"
+          },
+          "template_parameters": {
+            "creative": {
+              "arm": 0,
+              "control": {
+                "audience": "rehearsal",
+                "layout": "exchange",
+                "structure": "question"
+              },
+              "evidence": null,
+              "factor": "visual_hook",
+              "protocol": "ABP-CREATIVE-002"
+            },
+            "hook": 0,
+            "series": "reply-live-premortem"
+          },
+          "text": "Everyone ready to launch? The launch meeting goes quiet. Give the team a different question. It\u2019s Friday. We just cancelled the launch. What did we miss on Monday? Now someone can name a risk without being the first person to vote against the plan. Follow for more ways to answer awkward messages.",
+          "topic": "communication",
+          "treatment_id": "treatment-34a6547c4bbd0144aa4093da",
+          "visual": "exchange",
+          "voice": "af_heart"
+        },
+        "source_anchor": "Everyone likes to assume that things will go exactly as planned despite noone actually believing they will. Premortems are a fantastic way to discover previously unanticipated problems, particularly issues that a \"lower ranking\" team member might be hesitant to raise. By reducing the barrier to contributing, team members feel that their opinions will be listened to and not brushed off.",
+        "source_claim_id": "claim-2c089a06ac3403fabcc939ae",
+        "source_file": "src/content/blog/2019_11_23_premortem/index.md",
+        "source_sha256": "7bc7593741c98b86ef78ac07b7086bf773091fef32f653890ee0c81252a43255",
+        "source_url": "https://leonlins.com/writing/premortem",
+        "treatment_id": "treatment-34a6547c4bbd0144aa4093da",
+        "trial": false,
+        "video_path": "downloads/9e8309f294ad04999e2b33b2bc6c389d6736cc526ac995a934100af729d63300.mp4",
+        "video_sha256": "9e8309f294ad04999e2b33b2bc6c389d6736cc526ac995a934100af729d63300",
+        "video_url": "https://kveensoemz2j3t8d.public.blob.vercel-storage.com/instagram/reels/auto/abpa-9b0aa83eddd350b1b3a4eb9a/9e8309f294ad04999e2b33b2bc6c389d6736cc526ac995a934100af729d63300.mp4",
+        "visual_style": "exchange",
+        "voice": "af_heart"
+      },
+      "promoted_at": "2026-12-28T06:16:57.911152+00:00"
     },
     "abpa-ab6f0a346969817eeb72867a": {
       "envelope_sha256": "1385b335493cc0a5a26f40ac273d799d155589a218d95113a31a336c8c10ed22",
