@@ -7244,7 +7244,7 @@
       "created_at": "2026-12-28T06:17:04.010664+00:00",
       "sha256": "9e8309f294ad04999e2b33b2bc6c389d6736cc526ac995a934100af729d63300",
       "source_url": "https://leonlins.com/writing/premortem",
-      "status": "container_created",
+      "status": "publish_attempted",
       "trial": false
     },
     "abpa-beb2dde56ebd3d7ef9f018d2": {
