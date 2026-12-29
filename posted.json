@@ -1670,6 +1670,52 @@
     "2020_02_26_time/index.md": {
       "_legacy": {
         "global_count": 2
+      },
+      "bluesky": {
+        "count": 1,
+        "last_mode": "evergreen",
+        "last_posted_at": "2026-12-29T21:28:58Z",
+        "model": "deepseek/deepseek-flash",
+        "remote_id": "at://did:plc:ltwk4fb4zybqmyf2k5yd4lvx/app.bsky.feed.post/3n5tlx7rpd42u",
+        "remote_url": "at://did:plc:ltwk4fb4zybqmyf2k5yd4lvx/app.bsky.feed.post/3n5tlx7rpd42u"
+      },
+      "farcaster": {
+        "count": 1,
+        "last_mode": "evergreen",
+        "last_posted_at": "2026-12-29T21:29:00Z",
+        "model": "deepseek/deepseek-flash",
+        "remote_id": "0x12a9ab78ded8b57727329216b1533b204bb5b997"
+      },
+      "instagram": {
+        "count": 1,
+        "last_mode": "evergreen",
+        "last_posted_at": "2026-12-29T21:37:11Z",
+        "model": "deepseek/deepseek-flash",
+        "remote_id": "17976318737961359",
+        "remote_url": "https://www.instagram.com/p/DhjDpyJiRtk/"
+      },
+      "mastodon": {
+        "count": 1,
+        "last_mode": "evergreen",
+        "last_posted_at": "2026-12-29T21:28:59Z",
+        "model": "deepseek/deepseek-flash",
+        "remote_id": "117871721786995298",
+        "remote_url": "https://mastodon.social/@leonlins/117871721786995298"
+      },
+      "nostr": {
+        "count": 1,
+        "last_mode": "evergreen",
+        "last_posted_at": "2026-12-29T21:29:16Z",
+        "model": "deepseek/deepseek-flash",
+        "remote_id": "6160ea90046134aacab5b146ea0d31c4998708dc17dadc927adce0a0f42dd889"
+      },
+      "threads": {
+        "count": 1,
+        "last_mode": "evergreen",
+        "last_posted_at": "2026-12-29T21:29:33Z",
+        "model": "deepseek/deepseek-flash",
+        "remote_id": "18126626716947279",
+        "remote_url": "https://www.threads.com/@leon.lin.s/post/DhjC4U-iVyC"
       }
     },
     "2020_03_04_pace/index.md": {
