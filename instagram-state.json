@@ -384,6 +384,12 @@
       "captured_at": "2026-12-30T18:01:55.866913+00:00",
       "followers_count": 0,
       "media_count": 88
+    },
+    "20261231T000150Z": {
+      "account": "avoidboringpeople",
+      "captured_at": "2026-12-31T00:01:51.195847+00:00",
+      "followers_count": 0,
+      "media_count": 88
     }
   },
   "archive_head": {
@@ -4870,7 +4876,7 @@
     "followers_count": 0,
     "media_count": 86
   },
-  "last_measurement_at": "2026-12-30T18:01:55.118881+00:00",
+  "last_measurement_at": "2026-12-31T00:01:50.570091+00:00",
   "last_published_at": "2026-12-28T06:18:20.211013+00:00",
   "last_quota": {
     "limit": 50,
@@ -4916,7 +4922,7 @@
   },
   "measurement_health": {
     "attempted": 0,
-    "checked_at": "2026-12-30T18:01:55.118881+00:00",
+    "checked_at": "2026-12-31T00:01:50.570091+00:00",
     "failures": [],
     "new_snapshots": 0,
     "remaining_due": 0,
